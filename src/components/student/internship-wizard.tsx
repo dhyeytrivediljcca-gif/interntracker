@@ -200,8 +200,8 @@ export function InternshipWizard({
   useEffect(() => {
     const query = companySearch.trim();
     if (!query) {
-      setCompanyResults([]);
-      return;
+      const clearTimer = setTimeout(() => setCompanyResults([]), 0);
+      return () => clearTimeout(clearTimer);
     }
     const timer = setTimeout(() => {
       fetch(`/api/companies/search?q=${encodeURIComponent(query)}`)

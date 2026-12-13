@@ -103,12 +103,15 @@ export function AppShell({
   const profileMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("interntracker:sidebar-collapsed");
-      if (saved === "true") setCollapsed(true);
-    } catch {
-      // ignore storage errors
-    }
+    const raf = window.requestAnimationFrame(() => {
+      try {
+        const saved = localStorage.getItem("interntracker:sidebar-collapsed");
+        if (saved === "true") setCollapsed(true);
+      } catch {
+        // ignore storage errors
+      }
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {

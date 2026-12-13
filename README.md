@@ -41,7 +41,10 @@ Copy `.env.example` to `.env` and configure values for your environment:
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `DATABASE_URL` | Yes | PostgreSQL connection string |
+| `DATABASE_URL` | Yes | PostgreSQL connection string (for Supabase, use Transaction Pooler `6543` with `?pgbouncer=true`) |
+| `DIRECT_URL` | Yes | Direct / Session Pooler PostgreSQL connection string (`5432`) used by Prisma CLI migrations |
+| `NEXT_PUBLIC_SUPABASE_URL` | Optional | Supabase Project URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Optional | Supabase Publishable Key |
 | `AUTH_SECRET` | Yes | Random 32+ byte secret (`npx auth secret` or `openssl rand -base64 32`) |
 | `AUTH_URL` | Yes | Base application URL (e.g. `http://localhost:3000`) |
 | `NEXT_PUBLIC_APP_URL` | Yes | Public URL used in password reset & verification links |
@@ -100,6 +103,19 @@ Copy `.env.example` to `.env` and configure values for your environment:
    ```
 
 ---
+
+## Deployment & Supabase Setup
+
+### Connecting Supabase PostgreSQL
+1. Open your Supabase project dashboard (**Connect** → **ORMs** → **Prisma** or **Project Settings → Database**).
+2. Copy the **Transaction Pooler** connection string (`port 6543`, `?pgbouncer=true`) into `DATABASE_URL` and the **Session Pooler** connection string (`port 5432`) into `DIRECT_URL` inside `.env` (using your database password; URL-encode any special characters).
+   > **Tip:** Using the **Session Pooler (`pooler.supabase.com:5432`)** for `DIRECT_URL` works over both IPv4 and IPv6 networks.
+3. Apply the Prisma schema, database triggers, and seed data to Supabase:
+   ```bash
+   npx prisma generate
+   npx prisma migrate deploy
+   npm run db:seed
+   ```
 
 ## Deployment Instructions
 

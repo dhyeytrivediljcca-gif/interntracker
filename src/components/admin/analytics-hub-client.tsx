@@ -84,19 +84,29 @@ export function AnalyticsHubClient({
     : academicYears.flatMap((y) => y.semesters);
 
   useEffect(() => {
+    let active = true;
     const p = new URLSearchParams();
     if (academicYearId) p.set("academicYearId", academicYearId);
     if (semesterId) p.set("semesterId", semesterId);
     if (companyId) p.set("companyId", companyId);
     if (status) p.set("status", status);
 
-    setLoading(true);
-    fetch(`/api/admin/analytics?${p.toString()}`)
-      .then((r) => r.json())
-      .then((res) => {
-        if (res?.charts) setCharts(res.charts);
-      })
-      .finally(() => setLoading(false));
+    queueMicrotask(() => {
+      if (!active) return;
+      setLoading(true);
+      fetch(`/api/admin/analytics?${p.toString()}`)
+        .then((r) => r.json())
+        .then((res) => {
+          if (active && res?.charts) setCharts(res.charts);
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+    });
+
+    return () => {
+      active = false;
+    };
   }, [academicYearId, semesterId, companyId, status]);
 
   const buildExportUrl = (type: string, format: "csv" | "xlsx") => {

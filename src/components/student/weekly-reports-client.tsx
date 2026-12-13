@@ -126,48 +126,57 @@ export function WeeklyReportsClient({
 
   useEffect(() => {
     if (!selectedSlot) return;
+    let active = true;
     const serverReport = selectedSlot.report;
-    let restoredFromLocal = false;
 
-    if (localDraftKey && !isLocked && !isSubmittedPendingReview) {
-      try {
-        const raw = localStorage.getItem(localDraftKey);
-        if (raw) {
-          const parsed = JSON.parse(raw) as {
-            tasksAssigned?: string;
-            activitiesPerformed?: string;
-            keyLearnings?: string;
-            additionalRemarks?: string;
-          };
-          setTasksAssigned(
-            parsed.tasksAssigned ?? serverReport?.tasksAssigned ?? ""
-          );
-          setActivitiesPerformed(
-            parsed.activitiesPerformed ??
-              serverReport?.activitiesPerformed ??
-              ""
-          );
-          setKeyLearnings(
-            parsed.keyLearnings ?? serverReport?.keyLearnings ?? ""
-          );
-          setAdditionalRemarks(
-            parsed.additionalRemarks ?? serverReport?.additionalRemarks ?? ""
-          );
-          restoredFromLocal = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      let restoredFromLocal = false;
+
+      if (localDraftKey && !isLocked && !isSubmittedPendingReview) {
+        try {
+          const raw = localStorage.getItem(localDraftKey);
+          if (raw) {
+            const parsed = JSON.parse(raw) as {
+              tasksAssigned?: string;
+              activitiesPerformed?: string;
+              keyLearnings?: string;
+              additionalRemarks?: string;
+            };
+            setTasksAssigned(
+              parsed.tasksAssigned ?? serverReport?.tasksAssigned ?? ""
+            );
+            setActivitiesPerformed(
+              parsed.activitiesPerformed ??
+                serverReport?.activitiesPerformed ??
+                ""
+            );
+            setKeyLearnings(
+              parsed.keyLearnings ?? serverReport?.keyLearnings ?? ""
+            );
+            setAdditionalRemarks(
+              parsed.additionalRemarks ?? serverReport?.additionalRemarks ?? ""
+            );
+            restoredFromLocal = true;
+          }
+        } catch {
+          // Ignore storage errors
         }
-      } catch {
-        // Ignore storage errors
       }
-    }
 
-    if (!restoredFromLocal) {
-      setTasksAssigned(serverReport?.tasksAssigned ?? "");
-      setActivitiesPerformed(serverReport?.activitiesPerformed ?? "");
-      setKeyLearnings(serverReport?.keyLearnings ?? "");
-      setAdditionalRemarks(serverReport?.additionalRemarks ?? "");
-    }
+      if (!restoredFromLocal) {
+        setTasksAssigned(serverReport?.tasksAssigned ?? "");
+        setActivitiesPerformed(serverReport?.activitiesPerformed ?? "");
+        setKeyLearnings(serverReport?.keyLearnings ?? "");
+        setAdditionalRemarks(serverReport?.additionalRemarks ?? "");
+      }
 
-    setAttachmentDoc(serverReport?.documents?.[0] ?? null);
+      setAttachmentDoc(serverReport?.documents?.[0] ?? null);
+    });
+
+    return () => {
+      active = false;
+    };
   }, [selectedSlot, localDraftKey, isLocked, isSubmittedPendingReview]);
 
   useEffect(() => {

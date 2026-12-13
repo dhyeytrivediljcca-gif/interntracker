@@ -32,9 +32,10 @@ export function BrandedLoader() {
 
   // Track real client hydration & font readiness
   useEffect(() => {
-    setHydrated(true);
-
     let active = true;
+    queueMicrotask(() => {
+      if (active) setHydrated(true);
+    });
     const fontFallback = window.setTimeout(() => {
       if (active) setFontsReady(true);
     }, 1500);
@@ -48,7 +49,9 @@ export function BrandedLoader() {
           if (active) setFontsReady(true);
         });
     } else {
-      setFontsReady(true);
+      queueMicrotask(() => {
+        if (active) setFontsReady(true);
+      });
     }
 
     // Never trap the user behind the loader if /api/auth/session stalls on offline/error
@@ -235,19 +238,22 @@ export function BrandedLoader() {
 
     if (pathname === "/") {
       outroStartedRef.current = false;
-      setIsExiting(false);
-      setStageOneDone(false);
-      setShowOverlay(true);
-      setRouteLoading(false);
+      queueMicrotask(() => {
+        setIsExiting(false);
+        setStageOneDone(false);
+        setShowOverlay(true);
+        setRouteLoading(false);
+      });
       return;
     }
 
     // Never show full branded loader on non-landing pages
-    setShowOverlay(false);
-    setIsExiting(false);
-    outroStartedRef.current = false;
-
-    setRouteLoading(true);
+    queueMicrotask(() => {
+      setShowOverlay(false);
+      setIsExiting(false);
+      outroStartedRef.current = false;
+      setRouteLoading(true);
+    });
     const timer = window.setTimeout(() => setRouteLoading(false), 320);
     return () => window.clearTimeout(timer);
   }, [pathname]);

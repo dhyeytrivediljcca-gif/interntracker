@@ -23,8 +23,8 @@ export function Reveal({
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (prefersReduced) {
-      setVisible(true);
-      return;
+      const raf = window.requestAnimationFrame(() => setVisible(true));
+      return () => window.cancelAnimationFrame(raf);
     }
 
     const observer = new IntersectionObserver(

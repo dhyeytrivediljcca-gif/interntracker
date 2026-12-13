@@ -95,6 +95,7 @@ export function AdminDashboardClient({
     : filterOptions.academicYears.flatMap((y) => y.semesters);
 
   useEffect(() => {
+    let active = true;
     const params = new URLSearchParams();
     if (academicYearId) params.set("academicYearId", academicYearId);
     if (semesterId) params.set("semesterId", semesterId);
@@ -102,15 +103,24 @@ export function AdminDashboardClient({
     if (companyId) params.set("companyId", companyId);
     if (status) params.set("status", status);
 
-    setLoading(true);
-    fetch(`/api/admin/analytics?${params.toString()}`)
-      .then((r) => r.json())
-      .then((res) => {
-        if (res?.kpis && res?.charts) {
-          setData(res);
-        }
-      })
-      .finally(() => setLoading(false));
+    queueMicrotask(() => {
+      if (!active) return;
+      setLoading(true);
+      fetch(`/api/admin/analytics?${params.toString()}`)
+        .then((r) => r.json())
+        .then((res) => {
+          if (active && res?.kpis && res?.charts) {
+            setData(res);
+          }
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+    });
+
+    return () => {
+      active = false;
+    };
   }, [academicYearId, semesterId, department, companyId, status]);
 
   const resetFilters = () => {

@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --text-primary: #172033;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --danger: #dc3545;
+  --danger-hover: #b91c1c;
+  --danger-soft: #fef2f2;
+  --success: #16a36a;
+  --success-soft: #ecfdf5;
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --border: #e5e7eb;
+  --ring: #2563eb;
+  --shadow-card: 0 1px 2px rgba(23, 32, 51, 0.04), 0 4px 12px -4px rgba(23, 32, 51, 0.03);
+  --shadow-card-hover: 0 2px 4px rgba(23, 32, 51, 0.05), 0 12px 24px -8px rgba(37, 99, 235, 0.09);
+  --shadow-float: 0 10px 30px -10px rgba(23, 32, 51, 0.14), 0 4px 10px -4px rgba(23, 32, 51, 0.05);
+}
+
+@theme inline {
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --color-surface: var(--bg-surface);
+  --color-primary: var(--primary);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  font-size: 14px;
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+table,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Aura-inspired subtle workspace atmosphere */
+.aura-canvas {
+  background-image:
+    radial-gradient(640px 260px at 92% -4%, rgba(37, 99, 235, 0.055), transparent 70%),
+    radial-gradient(480px 220px at 8% 0%, rgba(220, 53, 69, 0.02), transparent 70%);
+}
+
+.card-elevated {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.card-elevated-interactive:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-1px);
+}
+
+.surface-inset {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 2px rgba(23, 32, 51, 0.03);
+}
+
+/* Subtle scrollbar for tables and sidebars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

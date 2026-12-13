@@ -1,0 +1,159 @@
+"use client";
+
+import { Suspense, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { getSession, signIn } from "next-auth/react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { loginSchema, type LoginInput } from "@/lib/validations/auth";
+
+function LoginForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const registered = searchParams.get("registered");
+  const verified = searchParams.get("verified");
+  const callbackUrl = searchParams.get("callbackUrl");
+
+  const [serverError, setServerError] = useState<string | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginInput>({
+    resolver: zodResolver(loginSchema),
+  });
+
+  const onSubmit = async (values: LoginInput) => {
+    setServerError(null);
+    const res = await signIn("credentials", {
+      email: values.email,
+      password: values.password,
+      redirect: false,
+    });
+
+    if (res?.error) {
+      setServerError("Invalid email address or password.");
+      return;
+    }
+
+    const session = await getSession();
+    const role = session?.user?.role;
+    const isAdmin = role === "ADMIN" || role === "SUPER_ADMIN";
+    const destination =
+      callbackUrl &&
+      ((isAdmin && callbackUrl.startsWith("/admin")) ||
+        (!isAdmin && callbackUrl.startsWith("/student")))
+        ? callbackUrl
+        : isAdmin
+          ? "/admin/dashboard"
+          : "/student/dashboard";
+
+    router.push(destination);
+    router.refresh();
+  };
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-lg font-semibold text-[#172033]">Sign in</h1>
+        <p className="mt-0.5 text-xs text-[#64748B]">
+          Enter your college credentials to access your portal.
+        </p>
+      </div>
+
+      {registered ? (
+        <div className="flex items-start gap-2.5 rounded-lg border border-[#BBF7D0] bg-[#ECFDF5] p-3 text-xs text-[#16A36A]">
+          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+          <span>Account created successfully. Please sign in below.</span>
+        </div>
+      ) : null}
+
+      {verified === "success" ? (
+        <div className="flex items-start gap-2.5 rounded-lg border border-[#BBF7D0] bg-[#ECFDF5] p-3 text-xs text-[#16A36A]">
+          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+          <span>Email verified successfully.</span>
+        </div>
+      ) : null}
+
+      {serverError ? (
+        <div className="flex items-start gap-2.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545]">
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+          <span>{serverError}</span>
+        </div>
+      ) : null}
+
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <div className="space-y-1.5">
+          <Label htmlFor="email">Email Address</Label>
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            placeholder="name@college.edu"
+            {...register("email")}
+          />
+          {errors.email ? (
+            <p className="text-xs text-[#DC3545]">{errors.email.message}</p>
+          ) : null}
+        </div>
+
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between">
+            <Label htmlFor="password">Password</Label>
+            <Link
+              href="/forgot-password"
+              className="text-xs font-medium text-[#2563EB] hover:underline"
+            >
+              Forgot password?
+            </Link>
+          </div>
+          <Input
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            placeholder="••••••••"
+            {...register("password")}
+          />
+          {errors.password ? (
+            <p className="text-xs text-[#DC3545]">{errors.password.message}</p>
+          ) : null}
+        </div>
+
+        <Button type="submit" className="w-full" disabled={isSubmitting}>
+          {isSubmitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Signing in...
+            </>
+          ) : (
+            "Sign In"
+          )}
+        </Button>
+      </form>
+
+      <p className="text-center text-xs text-[#64748B]">
+        New student?{" "}
+        <Link
+          href="/register"
+          className="font-medium text-[#2563EB] hover:underline"
+        >
+          Create a student account
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="h-64 animate-pulse bg-[#F8FAFC] rounded-lg" />}>
+      <LoginForm />
+    </Suspense>
+  );
+}

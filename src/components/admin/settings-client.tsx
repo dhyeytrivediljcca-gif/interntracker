@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -370,9 +371,8 @@ export function AdminSettingsClient({
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="staffPassword">Initial Password</Label>
-                    <Input
+                    <PasswordInput
                       id="staffPassword"
-                      type="password"
                       placeholder="8+ chars (letters & numbers)"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}

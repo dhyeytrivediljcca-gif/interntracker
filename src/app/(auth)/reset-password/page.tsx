@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import {
   resetPasswordSchema,
@@ -85,9 +85,8 @@ function ResetPasswordForm() {
 
         <div className="space-y-1.5">
           <Label htmlFor="password">New Password</Label>
-          <Input
+          <PasswordInput
             id="password"
-            type="password"
             placeholder="At least 8 characters with letters & numbers"
             {...register("password")}
           />
@@ -98,9 +97,8 @@ function ResetPasswordForm() {
 
         <div className="space-y-1.5">
           <Label htmlFor="confirmPassword">Confirm New Password</Label>
-          <Input
+          <PasswordInput
             id="confirmPassword"
-            type="password"
             placeholder="Re-enter new password"
             {...register("confirmPassword")}
           />

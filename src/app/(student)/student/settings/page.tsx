@@ -13,7 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import {
   changePasswordSchema,
@@ -88,9 +88,8 @@ export default function StudentSettingsPage() {
 
                 <div className="space-y-1.5">
                   <Label htmlFor="currentPassword">Current Password</Label>
-                  <Input
+                  <PasswordInput
                     id="currentPassword"
-                    type="password"
                     {...register("currentPassword")}
                   />
                   {errors.currentPassword ? (
@@ -103,9 +102,8 @@ export default function StudentSettingsPage() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
                     <Label htmlFor="newPassword">New Password</Label>
-                    <Input
+                    <PasswordInput
                       id="newPassword"
-                      type="password"
                       {...register("newPassword")}
                     />
                     {errors.newPassword ? (
@@ -117,9 +115,8 @@ export default function StudentSettingsPage() {
 
                   <div className="space-y-1.5">
                     <Label htmlFor="confirmPassword">Confirm New Password</Label>
-                    <Input
+                    <PasswordInput
                       id="confirmPassword"
-                      type="password"
                       {...register("confirmPassword")}
                     />
                     {errors.confirmPassword ? (

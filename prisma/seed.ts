@@ -145,6 +145,26 @@ async function main() {
     include: { adminProfile: true },
   });
 
+  await prisma.user.upsert({
+    where: { email: "demo@interntracker.edu" },
+    update: process.env.SEED_DEFAULT_PASSWORD ? { passwordHash } : {},
+    create: {
+      name: "Demo Admin",
+      email: "demo@interntracker.edu",
+      passwordHash,
+      role: "ADMIN",
+      emailVerified: new Date(),
+      adminProfile: {
+        create: {
+          employeeCode: "FAC-DEMO",
+          department: "Training & Placement Cell",
+          designation: "Demo Coordinator",
+          contactNumber: "+91 98200 11099",
+        },
+      },
+    },
+  });
+
   // 4. Students
   const studentSeeds = [
     {
@@ -197,6 +217,15 @@ async function main() {
       email: "sneha.nair@student.edu",
       enrollmentNo: "2024CE004",
       contactNumber: "+91 98111 00006",
+      course: "B.Tech",
+      department: "Computer Engineering",
+      semesterId: sem6.id,
+    },
+    {
+      name: "Demo Student",
+      email: "student@interntracker.edu",
+      enrollmentNo: "2024DEMO01",
+      contactNumber: "+91 98111 00099",
       course: "B.Tech",
       department: "Computer Engineering",
       semesterId: sem6.id,
@@ -549,6 +578,8 @@ async function main() {
   console.info("\nSeed complete! Demo accounts created:");
   console.info("  Super Admin : superadmin@interntracker.edu");
   console.info("  Coordinator : coordinator@interntracker.edu");
+  console.info("  Demo Admin  : demo@interntracker.edu");
+  console.info("  Demo Student: student@interntracker.edu");
   console.info("  Student 1   : aarav.sharma@student.edu (Approved + Reports)");
   console.info("  Student 2   : ananya.iyer@student.edu (Submitted)");
   console.info("  Student 3   : sneha.nair@student.edu (Revision Required)");

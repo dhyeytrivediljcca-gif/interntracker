@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db/prisma";
+import { getAppUrl } from "@/config/site";
 import { sendEmail } from "@/lib/email";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
 import { forgotPasswordSchema } from "@/lib/validations/auth";
@@ -54,7 +55,7 @@ export async function POST(req: Request) {
         },
       });
 
-      const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+      const appUrl = getAppUrl(req);
       const resetUrl = `${appUrl}/reset-password?token=${rawToken}`;
 
       await sendEmail({

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/shared/providers";
+import { getAppUrl } from "@/config/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,14 +18,8 @@ const geistMono = Geist_Mono({
 });
 
 function resolveMetadataBase(): URL {
-  const raw =
-    process.env.NEXT_PUBLIC_APP_URL ||
-    process.env.AUTH_URL ||
-    (process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "http://localhost:3000");
   try {
-    return new URL(raw);
+    return new URL(getAppUrl());
   } catch {
     return new URL("http://localhost:3000");
   }

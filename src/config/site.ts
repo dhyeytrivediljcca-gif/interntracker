@@ -24,3 +24,34 @@ export const DESIGN_TOKENS = {
   successGreen: "#16A36A",
   border: "#E5E7EB",
 } as const;
+
+/**
+ * Resolves the canonical public application URL across Vercel, custom domains, and localhost.
+ */
+export function getAppUrl(req?: Request): string {
+  const envUrl =
+    process.env.NEXT_PUBLIC_APP_URL?.trim() ||
+    process.env.AUTH_URL?.trim() ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "") ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
+
+  if (envUrl) {
+    try {
+      return new URL(envUrl).origin;
+    } catch {
+      // fall through to request origin or localhost
+    }
+  }
+
+  if (req?.url) {
+    try {
+      return new URL(req.url).origin;
+    } catch {
+      // fall through
+    }
+  }
+
+  return "http://localhost:3000";
+}

@@ -41,21 +41,16 @@ Copy `.env.example` to `.env` and configure values for your environment:
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `DATABASE_URL` | Yes | PostgreSQL connection string (for Supabase, use Transaction Pooler `6543` with `?pgbouncer=true`) |
-| `DIRECT_URL` | Yes | Direct / Session Pooler PostgreSQL connection string (`5432`) used by Prisma CLI migrations |
-| `NEXT_PUBLIC_SUPABASE_URL` | Optional | Supabase Project URL |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Optional | Supabase Publishable Key |
-| `AUTH_SECRET` | Yes | Random 32+ byte secret (`npx auth secret` or `openssl rand -base64 32`) |
-| `AUTH_URL` | Yes | Base application URL (e.g. `http://localhost:3000`) |
-| `NEXT_PUBLIC_APP_URL` | Yes | Public URL used in password reset & verification links |
-| `STORAGE_PROVIDER` | No | `local` (default, private `.uploads/`) or `s3` |
-| `LOCAL_UPLOAD_DIR` | No | Local private upload directory (default `.uploads`) |
-| `S3_REGION`, `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | If `s3` | Object storage credentials (AWS S3, Cloudflare R2, MinIO) |
-| `EMAIL_PROVIDER` | No | `console` (default dev), `resend`, or `smtp` |
+| `DATABASE_URL` | **Yes** | PostgreSQL connection string (e.g. Neon pooled connection URI) |
+| `AUTH_SECRET` | **Yes** | Random 32+ byte secret (`npx auth secret` or `openssl rand -base64 32`) |
+| `NEXT_PUBLIC_APP_URL` | No | Optional canonical URL (auto-detected on Vercel via `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`) |
+| `AUTH_URL` | No | Optional Auth.js base URL override (`trustHost: true` handles Vercel domains automatically) |
+| `LOCAL_UPLOAD_DIR` | No | Optional upload path override (defaults to `.uploads` locally and `/tmp/.uploads` on Vercel) |
+| `EMAIL_PROVIDER` | No | `console` (default), `resend`, or `smtp` |
 | `EMAIL_FROM` | No | Sender address for transactional emails |
 | `RESEND_API_KEY` | If `resend` | Resend API key |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE` | If `smtp` | SMTP relay credentials |
-| `SEED_DEFAULT_PASSWORD` | No | Optional local dev password used by `prisma/seed.ts` (if omitted, a random password is generated and printed once) |
+| `SEED_DEFAULT_PASSWORD` | No | Optional local dev password used by `prisma/seed.ts` only |
 
 ---
 

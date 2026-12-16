@@ -52,7 +52,15 @@ export async function GET(
       );
     }
 
-    const fileBuffer = await readPrivateFile(doc.storageKey);
+    let fileBuffer: Buffer;
+    try {
+      fileBuffer = await readPrivateFile(doc.storageKey);
+    } catch {
+      return NextResponse.json(
+        { error: "Uploaded file is no longer available on this server." },
+        { status: 404 }
+      );
+    }
 
     return new NextResponse(new Uint8Array(fileBuffer), {
       status: 200,

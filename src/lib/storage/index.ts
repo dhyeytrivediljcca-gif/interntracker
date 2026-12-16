@@ -10,9 +10,10 @@ export interface StoredObject {
   originalName: string;
 }
 
+const DEFAULT_LOCAL_DIR = process.env.VERCEL ? "/tmp/.uploads" : ".uploads";
 const LOCAL_ROOT = path.resolve(
   process.cwd(),
-  process.env.LOCAL_UPLOAD_DIR || ".uploads"
+  process.env.LOCAL_UPLOAD_DIR || DEFAULT_LOCAL_DIR
 );
 
 function resolveSafeLocalPath(storageKey: string): string {

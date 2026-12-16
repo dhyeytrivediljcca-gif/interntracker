@@ -7,7 +7,7 @@ import {
   ClipboardList,
   Clock,
   FileText,
-  ShieldCheck,
+  Lock,
   Users,
 } from "lucide-react";
 import { Reveal } from "@/components/landing/reveal";
@@ -16,236 +16,200 @@ export function HeroSection({ portalHref }: { portalHref: string | null }) {
   return (
     <section
       id="home"
-      className="relative bg-white aura-canvas border-b border-[#E5E7EB] overflow-hidden"
+      className="relative bg-surface border-b border-hairline overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16">
-        <div className="max-w-2xl mx-auto text-center space-y-4">
-          <Reveal>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-1 text-[11px] font-medium text-[#2563EB] shadow-[0_1px_2px_rgba(37,99,235,0.08)]">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Built for Modern Academic Internship Management
-            </div>
-          </Reveal>
+      {/* Subtle masked architectural grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 editorial-grid opacity-70 [mask-image:radial-gradient(ellipse_75%_70%_at_65%_25%,#000_40%,transparent_100%)]"
+      />
 
-          <Reveal delayMs={60}>
-            <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.03em] text-[#172033] leading-[1.12]">
-              Manage Internships.{" "}
-              <span className="text-[#2563EB]">Track Progress.</span>{" "}
-              Build Careers.
-            </h1>
-          </Reveal>
-
-          <Reveal delayMs={120}>
-            <p className="text-sm sm:text-[15px] text-[#64748B] max-w-xl mx-auto leading-relaxed">
-              One unified platform for students and colleges to manage
-              internships, collaborate with teams, submit weekly progress
-              reports, and monitor internship activities.
-            </p>
-          </Reveal>
-
-          <Reveal delayMs={180}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
-              <Link
-                href={portalHref ?? "/register"}
-                className="w-full sm:w-auto inline-flex h-9 sm:h-10 items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-5 text-xs sm:text-sm font-medium text-white hover:bg-[#1D4ED8] transition-colors shadow-xs"
-              >
-                {portalHref ? "Open Your Portal" : "Get Started"}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a
-                href="#features"
-                className="w-full sm:w-auto inline-flex h-9 sm:h-10 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white px-5 text-xs sm:text-sm font-medium text-[#172033] hover:bg-[#F5F7FA] transition-colors"
-              >
-                Explore Features
-              </a>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* Browser Window Mockup showcasing the real Student Dashboard interface */}
-        <Reveal delayMs={240} className="mt-8 sm:mt-10 relative">
-          <div className="mx-auto max-w-4xl rounded-xl border border-[#E5E7EB] bg-[#F5F7FA] shadow-[0_14px_36px_-14px_rgba(23,32,51,0.1)] overflow-hidden">
-            {/* Browser Chrome */}
-            <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-white px-4 py-2.5">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#E5E7EB]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#E5E7EB]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#E5E7EB]" />
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-6 space-y-5">
+            <Reveal>
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-medium uppercase tracking-[0.08em] text-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+                <span>LJCCA · Academic Internship Platform</span>
               </div>
-              <div className="rounded-md border border-[#E5E7EB] bg-[#F5F7FA] px-3 py-1 text-[11px] font-mono text-[#64748B] truncate max-w-[240px] sm:max-w-xs">
-                interntracker / student / dashboard
-              </div>
-              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-medium text-[#16A36A]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#16A36A]" />
-                Live Portal
-              </span>
-            </div>
+            </Reveal>
 
-            {/* App Interface Preview */}
-            <div className="grid lg:grid-cols-12 bg-[#F5F7FA]">
-              {/* Left Sidebar inside mockup */}
-              <div className="hidden lg:flex lg:col-span-3 flex-col border-r border-[#E5E7EB] bg-white p-4 space-y-1">
-                <p className="px-2.5 pb-2 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
-                  Student Portal
-                </p>
-                {[
-                  { label: "Overview", active: true },
-                  { label: "My Profile", active: false },
-                  { label: "My Internship", active: false },
-                  { label: "Company Details", active: false },
-                  { label: "My Team", active: false },
-                  { label: "Weekly Reports", active: false },
-                  { label: "Report History", active: false },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className={`rounded-lg px-3 py-2 text-xs font-medium ${
-                      item.active
-                        ? "bg-[#EFF6FF] text-[#2563EB]"
-                        : "text-[#64748B]"
-                    }`}
-                  >
-                    {item.label}
-                  </div>
-                ))}
-              </div>
+            <Reveal delayMs={50}>
+              <h1 className="text-[28px] sm:text-[36px] lg:text-[42px] font-semibold tracking-[-0.03em] text-ink leading-[1.12]">
+                Manage Internships. Track Progress. Build Careers.
+              </h1>
+            </Reveal>
 
-              {/* Main Student Workspace inside mockup */}
-              <div className="lg:col-span-9 p-4 sm:p-6 space-y-4 text-left">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-white p-4">
-                  <div>
-                    <p className="text-sm sm:text-base font-semibold text-[#172033]">
-                      Student Internship Overview
-                    </p>
-                    <p className="text-xs text-[#64748B] mt-0.5">
-                      Academic Year 2026–2027 · Semester 8 · Team Leader
-                    </p>
+            <Reveal delayMs={100}>
+              <p className="text-sm sm:text-[15px] text-muted max-w-lg leading-relaxed">
+                One unified platform for students and colleges to manage
+                internships, collaborate with teams, submit weekly progress
+                reports, and monitor internship activities.
+              </p>
+            </Reveal>
+
+            <Reveal delayMs={150}>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
+                <Link
+                  href={portalHref ?? "/register"}
+                  className="inline-flex h-11 sm:h-10 items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-5 text-[13px] font-medium text-white hover:bg-[#1D4ED8] transition-colors shadow-[0_1px_2px_rgba(9,9,11,0.18),inset_0_1px_0_rgba(255,255,255,0.16)]"
+                >
+                  {portalHref ? "Open Your Portal" : "Get Started"}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a
+                  href="#features"
+                  className="inline-flex h-11 sm:h-10 items-center justify-center rounded-lg border border-hairline bg-surface px-5 text-[13px] font-medium text-ink hover:bg-subtle hover:border-hairline-strong transition-colors"
+                >
+                  Explore Features
+                </a>
+              </div>
+            </Reveal>
+
+            {/* Concrete Capability Strip */}
+            <Reveal delayMs={200}>
+              <div className="pt-4 border-t border-hairline grid grid-cols-3 gap-4 max-w-lg">
+                <div>
+                  <p className="text-xs font-semibold text-ink">
+                    4-Step Filing
+                  </p>
+                  <p className="text-[11px] text-muted mt-0.5">
+                    Role, company &amp; offer PDF
+                  </p>
+                </div>
+                <div className="border-l border-hairline pl-4">
+                  <p className="text-xs font-semibold text-ink">
+                    Up to 6 / Team
+                  </p>
+                  <p className="text-[11px] text-muted mt-0.5">
+                    Invite &amp; lock overlaps
+                  </p>
+                </div>
+                <div className="border-l border-hairline pl-4">
+                  <p className="text-xs font-semibold text-ink">
+                    Weekly Audit
+                  </p>
+                  <p className="text-[11px] text-muted mt-0.5">
+                    Drafts, review &amp; Excel
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Right Framed Product Workspace Preview */}
+          <Reveal delayMs={180} className="lg:col-span-6">
+            <div className="rounded-2xl border border-hairline bg-canvas p-2 shadow-[var(--shadow-float)]">
+              <div className="rounded-xl border border-hairline bg-surface overflow-hidden">
+                {/* Compact Chrome Header */}
+                <div className="flex items-center justify-between border-b border-hairline bg-subtle px-3.5 py-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-hairline-strong" />
+                    <span className="h-2 w-2 rounded-full bg-hairline-strong" />
+                    <span className="h-2 w-2 rounded-full bg-hairline-strong" />
                   </div>
-                  <div className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 text-xs font-medium text-white w-fit">
-                    <FileText className="h-3.5 w-3.5" />
-                    Submit Weekly Report
-                  </div>
+                  <span className="text-[11px] font-mono text-muted truncate">
+                    interntracker / student / dashboard
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#16A36A] dark:text-[#4ADE80]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#16A36A] dark:bg-[#4ADE80]" />
+                    Live
+                  </span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="rounded-xl border border-[#E5E7EB] bg-white p-3.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] text-[#64748B]">
-                        Internship Status
-                      </span>
-                      <ClipboardList className="h-3.5 w-3.5 text-[#16A36A]" />
-                    </div>
-                    <p className="mt-1.5 text-sm font-semibold text-[#16A36A]">
-                      Approved
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-[#E5E7EB] bg-white p-3.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] text-[#64748B]">
-                        Host Company
-                      </span>
-                      <Building2 className="h-3.5 w-3.5 text-[#2563EB]" />
-                    </div>
-                    <p className="mt-1.5 text-sm font-semibold text-[#172033] truncate">
-                      Verified Org
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-[#E5E7EB] bg-white p-3.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] text-[#64748B]">
-                        Team Size
-                      </span>
-                      <Users className="h-3.5 w-3.5 text-[#2563EB]" />
-                    </div>
-                    <p className="mt-1.5 text-sm font-semibold text-[#172033]">
-                      Up to 6
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-[#E5E7EB] bg-white p-3.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] text-[#64748B]">
-                        Weekly Log
-                      </span>
-                      <Clock className="h-3.5 w-3.5 text-[#2563EB]" />
-                    </div>
-                    <p className="mt-1.5 text-sm font-semibold text-[#172033]">
-                      Week Active
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-3">
-                  <div className="rounded-xl border border-[#E5E7EB] bg-white p-4 space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <p className="text-xs font-semibold text-[#172033]">
-                        Registration Summary
+                {/* Inner Workspace Surface */}
+                <div className="p-4 sm:p-5 space-y-3.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[13px] font-semibold text-ink">
+                        Student Internship Overview
                       </p>
-                      <span className="rounded-full bg-[#ECFDF5] border border-[#BBF7D0] px-2 py-0.5 text-[10px] font-medium text-[#16A36A]">
+                      <p className="text-[11px] text-muted mt-0.5">
+                        Academic Year 2026–2027 · Semester 8 · Team Leader
+                      </p>
+                    </div>
+                    <span className="inline-flex h-7 items-center gap-1 rounded-md bg-[#2563EB] px-2.5 text-[11px] font-medium text-white shrink-0">
+                      <FileText className="h-3 w-3" />
+                      Weekly Report
+                    </span>
+                  </div>
+
+                  {/* Clean 2x2 Key Status Modules */}
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="rounded-lg border border-hairline bg-subtle/70 p-3">
+                      <div className="flex items-center justify-between text-[11px] text-muted">
+                        <span>Registration</span>
+                        <ClipboardList className="h-3.5 w-3.5 text-[#16A36A] dark:text-[#4ADE80]" />
+                      </div>
+                      <p className="mt-1 text-xs font-semibold text-[#16A36A] dark:text-[#4ADE80]">
+                        Approved
+                      </p>
+                    </div>
+                    <div className="rounded-lg border border-hairline bg-subtle/70 p-3">
+                      <div className="flex items-center justify-between text-[11px] text-muted">
+                        <span>Host Organization</span>
+                        <Building2 className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+                      </div>
+                      <p className="mt-1 text-xs font-semibold text-ink truncate">
+                        Verified Directory
+                      </p>
+                    </div>
+                    <div className="rounded-lg border border-hairline bg-subtle/70 p-3">
+                      <div className="flex items-center justify-between text-[11px] text-muted">
+                        <span>Team Capacity</span>
+                        <Users className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+                      </div>
+                      <p className="mt-1 text-xs font-semibold text-ink">
+                        Up to 6 Members
+                      </p>
+                    </div>
+                    <div className="rounded-lg border border-hairline bg-subtle/70 p-3">
+                      <div className="flex items-center justify-between text-[11px] text-muted">
+                        <span>Week Cadence</span>
+                        <Calendar className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+                      </div>
+                      <p className="mt-1 text-xs font-semibold text-ink">
+                        Auto-Calculated
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Weekly Reporting Timeline */}
+                  <div className="rounded-lg border border-hairline divide-y divide-hairline text-xs">
+                    <div className="flex items-center justify-between px-3 py-2">
+                      <span className="flex items-center gap-2 font-medium text-ink">
+                        <Lock className="h-3 w-3 text-[#16A36A] dark:text-[#4ADE80]" />
+                        Week 1 Progress Log
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#BBF7D0] bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-medium text-[#16A36A] dark:border-[#22C55E]/30 dark:bg-[#16A36A]/15 dark:text-[#4ADE80]">
+                        <CheckCircle2 className="h-2.5 w-2.5" />
                         Approved
                       </span>
                     </div>
-                    <div className="space-y-1.5 text-xs text-[#64748B]">
-                      <div className="flex items-center gap-2">
-                        <Calendar className="h-3.5 w-3.5 text-[#2563EB]" />
-                        <span>Auto-calculated weekly reporting schedule</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#16A36A]" />
-                        <span>Offer letter &amp; company verification tracked</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-[#E5E7EB] bg-white p-4 space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <p className="text-xs font-semibold text-[#172033]">
-                        Weekly Progress Workflow
-                      </p>
-                      <span className="rounded-full bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 text-[10px] font-medium text-[#2563EB]">
-                        Draft / Submit
+                    <div className="flex items-center justify-between px-3 py-2">
+                      <span className="flex items-center gap-2 font-medium text-ink">
+                        <Clock className="h-3 w-3 text-[#2563EB] dark:text-[#60A5FA]" />
+                        Week 2 Progress Log
+                      </span>
+                      <span className="inline-flex items-center rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-medium text-[#2563EB] dark:border-[#3B82F6]/30 dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
+                        Under Review
                       </span>
                     </div>
-                    <div className="space-y-1.5 text-xs text-[#64748B]">
-                      <p>
-                        Document assigned tasks, daily activities, and key
-                        learnings each week with faculty feedback history.
-                      </p>
+                    <div className="flex items-center justify-between px-3 py-2 bg-subtle/70">
+                      <span className="text-muted">
+                        Week 3 · Local draft ready offline
+                      </span>
+                      <span className="text-[10.5px] font-mono text-[#2563EB] dark:text-[#60A5FA]">
+                        Draft Sync
+                      </span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Subtle floating status pills on large screens */}
-          <div className="hidden xl:flex items-center gap-2.5 rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2.5 shadow-[0_12px_28px_-10px_rgba(23,32,51,0.14)] absolute -left-2 bottom-10">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#ECFDF5] text-[#16A36A]">
-              <CheckCircle2 className="h-4 w-4" />
-            </span>
-            <div className="text-left">
-              <p className="text-xs font-semibold text-[#172033]">
-                Weekly Report Approved
-              </p>
-              <p className="text-[11px] text-[#64748B]">
-                Faculty feedback recorded
-              </p>
-            </div>
-          </div>
-
-          <div className="hidden xl:flex items-center gap-2.5 rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2.5 shadow-[0_12px_28px_-10px_rgba(23,32,51,0.14)] absolute -right-2 top-24">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
-              <Users className="h-4 w-4" />
-            </span>
-            <div className="text-left">
-              <p className="text-xs font-semibold text-[#172033]">
-                Team Invitations Active
-              </p>
-              <p className="text-[11px] text-[#64748B]">
-                Max 6 members per team
-              </p>
-            </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

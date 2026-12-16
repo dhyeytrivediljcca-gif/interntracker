@@ -7,7 +7,7 @@ export function WorkspaceLoader() {
       aria-label="Loading page content"
       className="space-y-6 py-2"
     >
-      <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 sm:p-6 flex items-center justify-between gap-4">
+      <div className="rounded-2xl border border-hairline bg-surface p-5 sm:p-6 flex items-center justify-between gap-4">
         <div className="space-y-2 w-full max-w-md">
           <Skeleton className="h-6 w-48" />
           <Skeleton className="h-4 w-72 max-w-full" />
@@ -22,7 +22,7 @@ export function WorkspaceLoader() {
         {Array.from({ length: 4 }).map((_, idx) => (
           <div
             key={idx}
-            className="rounded-xl border border-[#E5E7EB] bg-white p-5 space-y-3"
+            className="rounded-xl border border-hairline bg-surface p-5 space-y-3"
           >
             <Skeleton className="h-3.5 w-24" />
             <Skeleton className="h-7 w-16" />

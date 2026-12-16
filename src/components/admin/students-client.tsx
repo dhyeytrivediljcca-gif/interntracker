@@ -130,24 +130,24 @@ export function StudentsClient({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg sm:text-xl font-semibold text-[#172033]">
+          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
             Student Management
           </h1>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-muted mt-0.5">
             {total} registered student records across the college.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <a
             href={exportUrl("csv")}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 text-xs font-medium text-[#172033] hover:bg-[#F8FAFC] shadow-[0_1px_2px_rgba(23,32,51,0.03)]"
+            className="inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3.5 text-xs font-medium text-ink hover:bg-subtle hover:border-hairline-strong shadow-[var(--shadow-card)] transition-colors"
           >
             <Download className="h-3.5 w-3.5" />
             Export CSV
           </a>
           <a
             href={exportUrl("xlsx")}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 text-xs font-medium text-white hover:bg-[#1D4ED8] shadow-xs"
+            className="inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 text-xs font-medium text-white hover:bg-[#1D4ED8] shadow-[0_1px_2px_rgba(9,9,11,0.18)] transition-colors"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" />
             Export Excel
@@ -156,11 +156,11 @@ export function StudentsClient({
       </div>
 
       {/* Filters */}
-      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 rounded-xl border border-[#E5E7EB] bg-white p-3 shadow-[0_1px_2px_rgba(23,32,51,0.03)]">
+      <div className="glass-surface grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 rounded-xl p-3 sm:p-3.5">
         <div className="relative">
-          <Search className="h-3.5 w-3.5 text-[#64748B] absolute left-2.5 top-2.5" />
+          <Search className="h-3.5 w-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <Input
-            className="pl-8"
+            className="pl-8.5"
             placeholder="Search name or ID..."
             value={search}
             onChange={(e) => {
@@ -253,7 +253,7 @@ export function StudentsClient({
                       <button
                         type="button"
                         onClick={() => toggleSort("name")}
-                        className="inline-flex items-center gap-1 hover:text-[#172033] cursor-pointer"
+                        className="inline-flex items-center gap-1 hover:text-ink cursor-pointer"
                       >
                         Student <ArrowUpDown className="h-3 w-3" />
                       </button>
@@ -262,7 +262,7 @@ export function StudentsClient({
                       <button
                         type="button"
                         onClick={() => toggleSort("enrollmentNo")}
-                        className="inline-flex items-center gap-1 hover:text-[#172033] cursor-pointer"
+                        className="inline-flex items-center gap-1 hover:text-ink cursor-pointer"
                       >
                         Enrollment <ArrowUpDown className="h-3 w-3" />
                       </button>
@@ -277,7 +277,7 @@ export function StudentsClient({
                 <tbody>
                   {items.map((s) => (
                     <EnterpriseTableRow key={s.id}>
-                      <td className="px-2.5 py-2 font-medium text-[#172033]">
+                      <td className="px-2.5 py-2 font-medium text-ink">
                         <span
                           className="block max-w-[130px] truncate"
                           title={s.name}
@@ -285,17 +285,17 @@ export function StudentsClient({
                           {s.name}
                         </span>
                       </td>
-                      <td className="px-2.5 py-2 text-[11px] font-mono text-[#172033] whitespace-nowrap">
+                      <td className="px-2.5 py-2 text-[11px] font-mono text-ink whitespace-nowrap tabular-nums">
                         {s.enrollmentNo ?? "—"}
                       </td>
-                      <td className="px-2.5 py-2 text-[11px] text-[#64748B]">
+                      <td className="px-2.5 py-2 text-[11px] text-muted">
                         <p className="truncate max-w-[160px]" title={s.email}>
                           {s.email}
                         </p>
-                        <p className="whitespace-nowrap">{s.contactNumber ?? "—"}</p>
+                        <p className="whitespace-nowrap tabular-nums">{s.contactNumber ?? "—"}</p>
                       </td>
-                      <td className="px-2.5 py-2 text-[11px] text-[#64748B] whitespace-nowrap">
-                        <p className="text-[#172033]">
+                      <td className="px-2.5 py-2 text-[11px] text-muted whitespace-nowrap">
+                        <p className="text-ink">
                           {(s.semester?.name ?? "—").replace("Semester ", "Sem ")}
                         </p>
                         <p>{s.academicYear?.name ?? "—"}</p>
@@ -304,20 +304,20 @@ export function StudentsClient({
                         {s.internship ? (
                           <div className="max-w-[135px]">
                             <p
-                              className="font-medium text-[#172033] truncate"
+                              className="font-medium text-ink truncate"
                               title={s.internship.company.name}
                             >
                               {s.internship.company.name}
                             </p>
                             <p
-                              className="text-[11px] text-[#64748B] truncate"
+                              className="text-[11px] text-muted truncate"
                               title={s.internship.role}
                             >
                               {s.internship.role}
                             </p>
                           </div>
                         ) : (
-                          <span className="text-[11px] text-[#94A3B8] whitespace-nowrap">
+                          <span className="text-[11px] text-dim whitespace-nowrap">
                             Not registered
                           </span>
                         )}
@@ -337,7 +337,7 @@ export function StudentsClient({
                       <td className="px-2.5 py-2 text-right whitespace-nowrap">
                         <Link
                           href={`/admin/students/${s.id}`}
-                          className="inline-flex h-7 items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2 text-[11px] font-medium text-[#2563EB] hover:bg-[#EFF6FF] transition-colors whitespace-nowrap"
+                          className="inline-flex h-7 items-center gap-1 rounded-md border border-hairline bg-surface px-2 text-[11px] font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA] transition-colors whitespace-nowrap"
                         >
                           <Eye className="h-3 w-3" />
                           View
@@ -357,10 +357,10 @@ export function StudentsClient({
                 <CardContent className="p-4 space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-sm font-semibold text-[#172033]">
+                      <p className="text-sm font-semibold text-ink">
                         {s.name}
                       </p>
-                      <p className="text-xs font-mono text-[#64748B]">
+                      <p className="text-xs font-mono text-muted tabular-nums">
                         {s.enrollmentNo ?? "No enrollment"} ·{" "}
                         {s.semester?.name ?? "—"}
                       </p>
@@ -373,16 +373,16 @@ export function StudentsClient({
                       <Badge tone="neutral">No App</Badge>
                     )}
                   </div>
-                  <p className="text-xs text-[#64748B]">{s.email}</p>
+                  <p className="text-xs text-muted">{s.email}</p>
                   {s.internship ? (
-                    <p className="text-xs text-[#172033]">
+                    <p className="text-xs text-ink">
                       {s.internship.company.name} — {s.internship.role}
                     </p>
                   ) : null}
                   <div className="pt-1">
                     <Link
                       href={`/admin/students/${s.id}`}
-                      className="text-xs font-medium text-[#2563EB] hover:underline"
+                      className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
                     >
                       View complete details →
                     </Link>
@@ -392,7 +392,7 @@ export function StudentsClient({
             ))}
           </div>
 
-          <div className="flex items-center justify-between text-xs text-[#64748B]">
+          <div className="flex items-center justify-between text-xs text-muted">
             <span>
               Page {page} of {totalPages} ({total} total)
             </span>

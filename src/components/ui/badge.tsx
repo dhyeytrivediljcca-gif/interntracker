@@ -9,19 +9,24 @@ export type BadgeTone =
   | "danger";
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral: "bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]",
-  info: "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]",
-  success: "bg-[#ECFDF5] text-[#16A36A] border-[#BBF7D0]",
-  warning: "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]",
-  danger: "bg-[#FEF2F2] text-[#DC3545] border-[#FECACA]",
+  neutral:
+    "bg-subtle text-muted border-hairline",
+  info:
+    "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]/80 dark:bg-[#2563EB]/15 dark:text-[#60A5FA] dark:border-[#3B82F6]/30",
+  success:
+    "bg-[#ECFDF5] text-[#16A36A] border-[#BBF7D0]/80 dark:bg-[#16A36A]/15 dark:text-[#4ADE80] dark:border-[#22C55E]/30",
+  warning:
+    "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]/80 dark:bg-[#D97706]/15 dark:text-[#FBBF24] dark:border-[#F59E0B]/30",
+  danger:
+    "bg-[#FEF2F2] text-[#DC3545] border-[#FECACA]/80 dark:bg-[#DC3545]/15 dark:text-[#F87171] dark:border-[#EF4444]/30",
 };
 
 const DOT_CLASSES: Record<BadgeTone, string> = {
-  neutral: "bg-[#64748B]",
-  info: "bg-[#2563EB]",
-  success: "bg-[#16A36A]",
-  warning: "bg-[#D97706]",
-  danger: "bg-[#DC3545]",
+  neutral: "bg-[#71717A] dark:bg-[#A1A1AA]",
+  info: "bg-[#2563EB] dark:bg-[#60A5FA]",
+  success: "bg-[#16A36A] dark:bg-[#4ADE80]",
+  warning: "bg-[#D97706] dark:bg-[#FBBF24]",
+  danger: "bg-[#DC3545] dark:bg-[#F87171]",
 };
 
 export function Badge({

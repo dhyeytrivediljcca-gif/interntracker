@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Reveal } from "@/components/landing/reveal";
 import { cn } from "@/lib/utils/cn";
 
@@ -44,54 +45,81 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="py-12 sm:py-16 bg-white border-t border-[#E5E7EB]"
+      className="py-12 sm:py-16 bg-surface border-t border-hairline"
     >
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        <Reveal className="text-center space-y-2 mb-8">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
-            Frequently Asked Questions
-          </p>
-          <h2 className="text-xl sm:text-3xl font-bold text-[#172033]">
-            Common Questions About InternTracker
-          </h2>
-        </Reveal>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid gap-8 lg:grid-cols-12 items-start">
+          <Reveal className="lg:col-span-4 space-y-3">
+            <p className="text-[11px] font-mono font-medium uppercase tracking-[0.08em] text-[#2563EB] dark:text-[#60A5FA]">
+              FAQ
+            </p>
+            <h2 className="text-xl sm:text-[28px] font-semibold tracking-[-0.025em] text-ink">
+              Common Questions About InternTracker
+            </h2>
+            <p className="text-xs sm:text-[13px] text-muted leading-relaxed">
+              Clear answers about student onboarding, team limits, weekly
+              reporting windows, and faculty verification.
+            </p>
+            <div className="pt-1">
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+              >
+                Sign in to your portal
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </Reveal>
 
-        <div className="divide-y divide-[#E5E7EB] rounded-xl border border-[#E5E7EB] bg-white">
-          {FAQS.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div key={faq.question} className="px-4 sm:px-5">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 py-3.5 sm:py-4 text-left cursor-pointer"
-                >
-                  <span className="text-xs sm:text-sm font-semibold text-[#172033]">
-                    {faq.question}
-                  </span>
-                  <ChevronDown
-                    className={cn(
-                      "h-4 w-4 shrink-0 text-[#64748B] transition-transform duration-200",
-                      isOpen ? "rotate-180 text-[#2563EB]" : ""
-                    )}
-                  />
-                </button>
+          <div className="lg:col-span-8 divide-y divide-hairline rounded-2xl border border-hairline bg-surface overflow-hidden shadow-[var(--shadow-card)]">
+            {FAQS.map((faq, idx) => {
+              const isOpen = openIndex === idx;
+              return (
                 <div
+                  key={faq.question}
                   className={cn(
-                    "grid transition-[grid-template-rows] duration-200 ease-out",
-                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    "relative px-4 sm:px-6 transition-colors",
+                    isOpen ? "bg-subtle/80" : "bg-surface hover:bg-subtle/40"
                   )}
                 >
-                  <div className="overflow-hidden">
-                    <p className="pb-4 text-xs sm:text-[13px] text-[#64748B] leading-relaxed">
-                      {faq.answer}
-                    </p>
+                  {isOpen ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-y-0 left-0 w-[2.5px] bg-[#2563EB]"
+                    />
+                  ) : null}
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    className="flex w-full min-h-[48px] items-center justify-between gap-4 py-4 text-left cursor-pointer"
+                  >
+                    <span className="text-[13px] sm:text-sm font-semibold text-ink">
+                      {faq.question}
+                    </span>
+                    <ChevronDown
+                      className={cn(
+                        "h-4 w-4 shrink-0 text-muted transition-transform duration-200",
+                        isOpen ? "rotate-180 text-[#2563EB] dark:text-[#60A5FA]" : ""
+                      )}
+                    />
+                  </button>
+                  <div
+                    className={cn(
+                      "grid transition-[grid-template-rows] duration-200 ease-out",
+                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pb-4 text-xs sm:text-[13px] text-muted leading-relaxed">
+                        {faq.answer}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

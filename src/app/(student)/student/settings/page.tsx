@@ -51,10 +51,10 @@ export default function StudentSettingsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg sm:text-xl font-semibold text-[#172033]">
+        <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
           Account Settings
         </h1>
-        <p className="text-xs text-[#64748B] mt-0.5">
+        <p className="text-xs text-muted mt-0.5">
           Update your account password and security preferences.
         </p>
       </div>
@@ -63,7 +63,7 @@ export default function StudentSettingsPage() {
         <Card className="lg:col-span-7 h-full flex flex-col">
           <CardHeader>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
                 <KeyRound className="h-4 w-4" />
               </span>
               <div>
@@ -81,7 +81,7 @@ export default function StudentSettingsPage() {
             >
               <div className="space-y-4">
                 {serverError ? (
-                  <p className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545]">
+                  <p className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545] dark:border-[#EF4444]/30 dark:bg-[#DC3545]/15 dark:text-[#F87171]">
                     {serverError}
                   </p>
                 ) : null}
@@ -128,7 +128,7 @@ export default function StudentSettingsPage() {
                 </div>
               </div>
 
-              <div className="flex justify-end border-t border-[#E5E7EB] pt-4">
+              <div className="flex justify-end border-t border-hairline pt-4">
                 <Button type="submit" size="sm" disabled={isSubmitting}>
                   {isSubmitting ? (
                     <>
@@ -151,9 +151,9 @@ export default function StudentSettingsPage() {
               Keep your student internship account secure
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-3 text-xs text-[#64748B]">
+          <CardContent className="space-y-3 text-xs text-muted">
             <div className="surface-inset rounded-xl p-3.5 space-y-2">
-              <p className="font-semibold text-[#172033]">
+              <p className="font-semibold text-ink">
                 Recommended Security Practices
               </p>
               <ul className="space-y-1.5">

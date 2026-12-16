@@ -52,17 +52,17 @@ export function CompaniesClient() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-lg sm:text-xl font-semibold text-[#172033]">
+        <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
           Company Directory
         </h1>
-        <p className="text-xs text-[#64748B] mt-0.5">
+        <p className="text-xs text-muted mt-0.5">
           Centralized host organizations with live student and internship counts.
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3 rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-[0_1px_2px_rgba(23,32,51,0.03)]">
+      <div className="glass-surface grid gap-3 sm:grid-cols-3 rounded-xl p-3.5 sm:p-4">
         <div className="relative sm:col-span-2">
-          <Search className="h-4 w-4 text-[#64748B] absolute left-3 top-2.5" />
+          <Search className="h-4 w-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <Input
             className="pl-9"
             placeholder="Search company name, email, or city..."
@@ -86,8 +86,9 @@ export function CompaniesClient() {
           description="Try adjusting your search query or verification filter."
         />
       ) : (
-        <Card>
-          <CardContent className="p-0">
+        <>
+          <Card className="hidden md:block">
+            <CardContent className="p-0">
             <EnterpriseTable>
               <EnterpriseTableHead>
                 <tr>
@@ -104,24 +105,24 @@ export function CompaniesClient() {
                 {companies.map((c) => (
                   <EnterpriseTableRow key={c.id}>
                     <td className="px-2.5 py-2">
-                      <p className="font-medium text-[#172033] max-w-[160px] truncate" title={c.name}>
+                      <p className="font-medium text-ink max-w-[160px] truncate" title={c.name}>
                         {c.name}
                       </p>
-                      <p className="text-[11px] text-[#64748B] max-w-[160px] truncate" title={c.address}>
+                      <p className="text-[11px] text-muted max-w-[160px] truncate" title={c.address}>
                         {c.address}
                       </p>
                     </td>
-                    <td className="px-2.5 py-2 text-[11px] text-[#64748B]">
+                    <td className="px-2.5 py-2 text-[11px] text-muted">
                       <p className="max-w-[160px] truncate" title={c.email}>{c.email}</p>
-                      <p className="whitespace-nowrap">{c.phone}</p>
+                      <p className="whitespace-nowrap tabular-nums">{c.phone}</p>
                     </td>
-                    <td className="px-2.5 py-2 font-medium tabular-nums">
+                    <td className="px-2.5 py-2 font-medium tabular-nums text-ink">
                       {c.internshipCount}
                     </td>
-                    <td className="px-2.5 py-2 font-medium tabular-nums">
+                    <td className="px-2.5 py-2 font-medium tabular-nums text-ink">
                       {c.totalStudents}
                     </td>
-                    <td className="px-2.5 py-2 text-[11px] text-[#64748B] whitespace-nowrap">
+                    <td className="px-2.5 py-2 text-[11px] text-muted whitespace-nowrap tabular-nums">
                       {c.activeInternships} active · {c.completedInternships}{" "}
                       done
                     </td>
@@ -133,7 +134,7 @@ export function CompaniesClient() {
                     <td className="px-2.5 py-2 text-right whitespace-nowrap">
                       <Link
                         href={`/admin/companies/${c.id}`}
-                        className="inline-flex h-7 items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2 text-[11px] font-medium text-[#2563EB] hover:bg-[#EFF6FF] transition-colors whitespace-nowrap"
+                        className="inline-flex h-7 items-center gap-1 rounded-md border border-hairline bg-surface px-2 text-[11px] font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA] transition-colors whitespace-nowrap"
                       >
                         <Eye className="h-3 w-3" />
                         Inspect
@@ -142,9 +143,46 @@ export function CompaniesClient() {
                   </EnterpriseTableRow>
                 ))}
               </tbody>
-            </EnterpriseTable>
-          </CardContent>
-        </Card>
+              </EnterpriseTable>
+            </CardContent>
+          </Card>
+
+          {/* Mobile Cards */}
+          <div className="grid gap-3 md:hidden">
+            {companies.map((c) => (
+              <Card key={c.id}>
+                <CardContent className="p-4 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-ink truncate">
+                        {c.name}
+                      </p>
+                      <p className="text-xs text-muted truncate">
+                        {c.email}
+                      </p>
+                    </div>
+                    <Badge dot tone={c.isVerified ? "success" : "neutral"}>
+                      {c.isVerified ? "Verified" : "Unverified"}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-muted tabular-nums">
+                    {c.totalStudents} students · {c.activeInternships} active ·{" "}
+                    {c.completedInternships} done
+                  </p>
+                  <div className="pt-1">
+                    <Link
+                      href={`/admin/companies/${c.id}`}
+                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 text-xs font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA] transition-colors"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      Inspect Company
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </>
       )}
     </div>
   );

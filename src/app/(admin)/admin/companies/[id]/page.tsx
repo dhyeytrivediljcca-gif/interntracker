@@ -115,20 +115,20 @@ export default async function AdminCompanyDetailPage({
       <div className="space-y-1">
         <Link
           href="/admin/companies"
-          className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Company Directory
         </Link>
         <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#172033]">
+          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
             {company.name}
           </h1>
           <Badge dot tone={company.isVerified ? "success" : "neutral"}>
             {company.isVerified ? "Verified" : "Unverified"}
           </Badge>
         </div>
-        <p className="text-xs text-[#64748B]">
+        <p className="text-xs text-muted">
           {company.address} · {company.email} · {company.phone}
         </p>
       </div>
@@ -164,7 +164,7 @@ export default async function AdminCompanyDetailPage({
         </CardHeader>
         <CardContent className="p-0">
           {studentRows.length === 0 ? (
-            <p className="p-5 text-xs text-[#64748B]">
+            <p className="p-5 text-xs text-muted">
               No internship records linked to this company yet.
             </p>
           ) : (
@@ -183,22 +183,22 @@ export default async function AdminCompanyDetailPage({
               <tbody>
                 {studentRows.map((row, idx) => (
                   <EnterpriseTableRow key={`${row.internshipId}-${idx}`}>
-                    <td className="px-2.5 py-2 font-medium text-[#172033] whitespace-nowrap">
+                    <td className="px-2.5 py-2 font-medium text-ink whitespace-nowrap">
                       {row.studentName}
                     </td>
-                    <td className="px-2.5 py-2 text-[11px] font-mono whitespace-nowrap">
+                    <td className="px-2.5 py-2 text-[11px] font-mono whitespace-nowrap text-ink">
                       {row.enrollmentNo}
                     </td>
-                    <td className="px-2.5 py-2 text-[11px] text-[#64748B] whitespace-nowrap">
+                    <td className="px-2.5 py-2 text-[11px] text-muted whitespace-nowrap">
                       {row.semesterName.replace("Semester ", "Sem ")}
                     </td>
-                    <td className="px-2.5 py-2 text-xs max-w-[160px] truncate" title={row.role}>
+                    <td className="px-2.5 py-2 text-xs text-ink max-w-[160px] truncate" title={row.role}>
                       {row.role}
                     </td>
-                    <td className="px-2.5 py-2 text-[11px] whitespace-nowrap">
+                    <td className="px-2.5 py-2 text-[11px] text-muted whitespace-nowrap">
                       {formatStatusLabel(row.type)}
                     </td>
-                    <td className="px-2.5 py-2 text-[11px] text-[#64748B] tabular-nums whitespace-nowrap">
+                    <td className="px-2.5 py-2 text-[11px] text-muted tabular-nums whitespace-nowrap">
                       {formatShortDate(row.startDate)} – {formatShortDate(row.endDate)}
                     </td>
                     <td className="px-2.5 py-2">

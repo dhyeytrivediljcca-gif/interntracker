@@ -117,10 +117,10 @@ export function AcademicYearsClient({
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#172033]">
+        <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
           Academic Year &amp; Semester Management
         </h1>
-        <p className="text-xs text-[#64748B] mt-0.5">
+        <p className="text-xs text-muted mt-0.5">
           Configure current and future academic years and semesters without code
           changes.
         </p>
@@ -235,10 +235,10 @@ export function AcademicYearsClient({
           <Card key={y.id}>
             <CardHeader className="flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2.5">
-                <CalendarDays className="h-4 w-4 text-[#2563EB]" />
+                <CalendarDays className="h-4 w-4 text-[#2563EB] dark:text-[#60A5FA]" />
                 <div>
                   <CardTitle className="text-base">{y.name}</CardTitle>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-muted tabular-nums">
                     {formatDate(y.startDate)} – {formatDate(y.endDate)}
                   </p>
                 </div>
@@ -267,10 +267,10 @@ export function AcademicYearsClient({
                   key={s.id}
                   type="button"
                   onClick={() => toggleSemester(s.id, s.isActive)}
-                  className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     s.isActive
-                      ? "border-[#BBF7D0] bg-[#ECFDF5] text-[#16A36A]"
-                      : "border-[#E5E7EB] bg-[#F8FAFC] text-[#64748B]"
+                      ? "border-[#BBF7D0] bg-[#ECFDF5] text-[#16A36A] dark:border-[#22C55E]/30 dark:bg-[#16A36A]/15 dark:text-[#4ADE80]"
+                      : "border-hairline bg-subtle text-muted hover:text-ink"
                   }`}
                 >
                   {s.name} ({s.isActive ? "Active" : "Inactive"})

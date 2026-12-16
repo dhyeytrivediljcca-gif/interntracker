@@ -75,26 +75,26 @@ export function PwaProvider() {
   };
 
   return (
-    <div className="fixed bottom-16 lg:bottom-5 right-4 z-40 max-w-sm rounded-xl border border-[#E5E7EB] bg-white p-3.5 shadow-lg flex items-center gap-3">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
+    <div className="fixed bottom-16 lg:bottom-5 left-3 right-3 sm:left-auto sm:right-5 z-40 sm:w-full sm:max-w-[360px] rounded-xl border border-hairline glass-overlay p-3.5 flex items-center gap-3">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
         <Download className="h-4 w-4" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold text-[#172033]">
+        <p className="text-xs font-semibold text-ink truncate">
           Install InternTrack App
         </p>
-        <p className="text-[11px] text-[#64748B]">
-          Add to home screen for faster access and offline drafts.
+        <p className="text-[11px] text-muted leading-snug">
+          Faster access &amp; offline weekly drafts.
         </p>
       </div>
-      <Button type="button" size="sm" onClick={handleInstall}>
+      <Button type="button" size="sm" onClick={handleInstall} className="shrink-0">
         Install
       </Button>
       <button
         type="button"
         aria-label="Dismiss install prompt"
         onClick={() => setDismissed(true)}
-        className="text-[#64748B] hover:text-[#172033]"
+        className="shrink-0 rounded-md p-1 text-muted hover:bg-subtle hover:text-ink transition-colors cursor-pointer"
       >
         <X className="h-4 w-4" />
       </button>

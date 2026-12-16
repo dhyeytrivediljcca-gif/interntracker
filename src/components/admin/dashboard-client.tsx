@@ -136,20 +136,20 @@ export function AdminDashboardClient({
   return (
     <div className="space-y-5">
       {/* Header Banner */}
-      <div className="rounded-xl border border-[#E5E7EB] bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(23,32,51,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div className="rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-[var(--shadow-card)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <h1 className="text-lg sm:text-xl font-semibold text-[#172033]">
+            <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
               Administrative Overview
             </h1>
             {loading ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-medium text-[#2563EB]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-medium text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
                 <Loader2 className="h-3 w-3 animate-spin" />
                 Syncing
               </span>
             ) : null}
           </div>
-          <p className="text-xs text-[#64748B]">
+          <p className="text-xs text-muted">
             Real-time database telemetry across student placements, company
             partnerships, and weekly reporting compliance.
           </p>
@@ -158,21 +158,21 @@ export function AdminDashboardClient({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/admin/internships"
-            className="inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-medium text-[#172033] hover:bg-[#F8FAFC] transition-colors"
+            className="inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 text-xs font-medium text-ink hover:bg-subtle hover:border-hairline-strong transition-colors shadow-[var(--shadow-card)]"
           >
-            <Clock className="h-3.5 w-3.5 text-[#2563EB]" />
+            <Clock className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
             Pending Approvals ({kpis.totalPendingApprovals})
           </Link>
           <Link
             href="/admin/reports"
-            className="inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-medium text-[#172033] hover:bg-[#F8FAFC] transition-colors"
+            className="inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 text-xs font-medium text-ink hover:bg-subtle hover:border-hairline-strong transition-colors shadow-[var(--shadow-card)]"
           >
-            <FileText className="h-3.5 w-3.5 text-[#2563EB]" />
+            <FileText className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
             Review Reports ({kpis.pendingWeeklyReports})
           </Link>
           <Link
             href="/admin/analytics"
-            className="inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 text-xs font-medium text-white hover:bg-[#1D4ED8] transition-colors shadow-xs"
+            className="inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 text-xs font-medium text-white hover:bg-[#1D4ED8] transition-colors shadow-[0_1px_2px_rgba(9,9,11,0.18)]"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" />
             Analytics &amp; Exports
@@ -181,9 +181,9 @@ export function AdminDashboardClient({
       </div>
 
       {/* Filter Bar */}
-      <div className="rounded-xl border border-[#E5E7EB] bg-white p-3 sm:p-3.5 shadow-[0_1px_2px_rgba(23,32,51,0.03)] space-y-2.5">
+      <div className="glass-surface rounded-xl p-3 sm:p-3.5 space-y-2.5">
         <div className="flex items-center justify-between">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
             Dataset Filters
           </p>
           {hasFilters ? (
@@ -192,7 +192,7 @@ export function AdminDashboardClient({
               variant="ghost"
               size="sm"
               onClick={resetFilters}
-              className="h-7 px-2 text-xs text-[#DC3545] hover:bg-[#FEF2F2]"
+              className="h-7 px-2 text-xs text-[#DC3545] hover:bg-[#FEF2F2] dark:text-[#F87171] dark:hover:bg-[#DC3545]/15"
             >
               <RotateCcw className="h-3 w-3" />
               Reset filters
@@ -358,33 +358,33 @@ export function AdminDashboardClient({
           </div>
           <Link
             href="/admin/audit-logs"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
           >
             Full Audit Log <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </CardHeader>
         <CardContent className="p-0">
           {recentActivities.length === 0 ? (
-            <p className="p-6 text-sm text-[#64748B]">
+            <p className="p-6 text-sm text-muted">
               No audit activity recorded yet.
             </p>
           ) : (
-            <div className="divide-y divide-[#E5E7EB]/80">
+            <div className="divide-y divide-hairline">
               {recentActivities.map((item) => (
                 <div
                   key={item.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 sm:px-5 py-3 hover:bg-[#F8FAFC] transition-colors"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 sm:px-5 py-3 hover:bg-subtle/70 transition-colors"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <Badge dot tone="info">
                       {item.action.replaceAll("_", " ")}
                     </Badge>
-                    <p className="text-xs text-[#172033] truncate">
+                    <p className="text-xs text-ink truncate">
                       <span className="font-medium">{item.actorName}</span> ·{" "}
-                      <span className="text-[#64748B]">{item.entityType}</span>
+                      <span className="text-muted">{item.entityType}</span>
                     </p>
                   </div>
-                  <span className="text-xs text-[#94A3B8] tabular-nums shrink-0">
+                  <span className="text-xs text-dim tabular-nums shrink-0">
                     {formatDateTime(item.createdAt)}
                   </span>
                 </div>

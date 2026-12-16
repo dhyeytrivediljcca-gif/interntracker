@@ -124,23 +124,23 @@ export function AnalyticsHubClient({
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#172033]">
+          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
             Analytics &amp; Export Center
           </h1>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-muted mt-0.5">
             Filter analytics across academic years, semesters, companies, and
             export CSV or Excel workbooks.
           </p>
         </div>
         {loading ? (
-          <div className="inline-flex items-center gap-2 text-xs text-[#64748B]">
-            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#2563EB]" />
+          <div className="inline-flex items-center gap-2 text-xs text-muted">
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#2563EB] dark:text-[#60A5FA]" />
             Updating charts...
           </div>
         ) : null}
       </div>
 
-      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-[#E5E7EB] bg-white p-3 shadow-[0_1px_2px_rgba(23,32,51,0.03)]">
+      <div className="glass-surface grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 rounded-xl p-3">
         <Select
           value={academicYearId}
           onChange={(e) => {
@@ -200,25 +200,25 @@ export function AnalyticsHubClient({
           {EXPORT_REPORTS.map((r) => (
             <div
               key={r.type}
-              className="rounded-xl border border-[#E5E7EB] bg-white p-3.5 flex flex-col justify-between gap-3 transition-colors hover:border-[#BFDBFE]"
+              className="rounded-xl border border-hairline bg-subtle/50 p-3.5 flex flex-col justify-between gap-3 transition-colors hover:border-hairline-strong hover:bg-subtle"
             >
               <div>
-                <p className="text-[13px] font-semibold text-[#172033]">
+                <p className="text-[13px] font-semibold text-ink">
                   {r.label}
                 </p>
-                <p className="mt-1 text-xs text-[#64748B]">{r.desc}</p>
+                <p className="mt-1 text-xs text-muted">{r.desc}</p>
               </div>
               <div className="flex gap-2">
                 <a
                   href={buildExportUrl(r.type, "csv")}
-                  className="inline-flex flex-1 h-8 items-center justify-center gap-1 rounded-md border border-[#E5E7EB] text-xs font-medium text-[#172033] hover:bg-[#F8FAFC]"
+                  className="inline-flex flex-1 h-9 sm:h-8 items-center justify-center gap-1 rounded-md border border-hairline bg-surface text-xs font-medium text-ink hover:bg-subtle transition-colors"
                 >
                   <Download className="h-3 w-3" />
                   CSV
                 </a>
                 <a
                   href={buildExportUrl(r.type, "xlsx")}
-                  className="inline-flex flex-1 h-8 items-center justify-center gap-1 rounded-md bg-[#2563EB] text-xs font-medium text-white hover:bg-[#1D4ED8]"
+                  className="inline-flex flex-1 h-9 sm:h-8 items-center justify-center gap-1 rounded-md bg-[#2563EB] text-xs font-medium text-white hover:bg-[#1D4ED8] transition-colors"
                 >
                   <FileSpreadsheet className="h-3 w-3" />
                   Excel

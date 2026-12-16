@@ -42,17 +42,17 @@ export interface AnalyticsChartsData {
 }
 
 const TOOLTIP_STYLE = {
-  backgroundColor: "#FFFFFF",
-  border: "1px solid #E5E7EB",
+  backgroundColor: "var(--bg-surface)",
+  border: "1px solid var(--border)",
   borderRadius: "10px",
-  boxShadow: "0 8px 24px -6px rgba(23, 32, 51, 0.12)",
+  boxShadow: "var(--shadow-float)",
   fontSize: "12px",
-  color: "#172033",
+  color: "var(--text-primary)",
 };
 
 function EmptyChart({ message }: { message: string }) {
   return (
-    <div className="h-[240px] flex items-center justify-center rounded-lg border border-dashed border-[#E5E7EB] bg-[#F8FAFC] text-xs text-[#64748B] px-4 text-center">
+    <div className="h-[240px] flex items-center justify-center rounded-lg border border-dashed border-hairline-strong bg-subtle text-xs text-muted px-4 text-center">
       {message}
     </div>
   );
@@ -86,7 +86,7 @@ export function AnalyticsChartsGrid({ data }: { data: AnalyticsChartsData }) {
                     innerRadius={58}
                     outerRadius={86}
                     paddingAngle={3}
-                    stroke="#FFFFFF"
+                    stroke="var(--bg-surface)"
                     strokeWidth={2}
                   >
                     {data.paidVsUnpaid.map((entry) => (
@@ -116,16 +116,16 @@ export function AnalyticsChartsGrid({ data }: { data: AnalyticsChartsData }) {
             <div className="h-[250px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.statusDistribution}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                   <XAxis
                     dataKey="status"
-                    tick={{ fontSize: 11, fill: "#64748B" }}
-                    axisLine={{ stroke: "#E5E7EB" }}
+                    tick={{ fontSize: 11, fill: "var(--text-secondary)" }}
+                    axisLine={{ stroke: "var(--border)" }}
                     tickLine={false}
                   />
                   <YAxis
                     allowDecimals={false}
-                    tick={{ fontSize: 11, fill: "#64748B" }}
+                    tick={{ fontSize: 11, fill: "var(--text-secondary)" }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -162,19 +162,19 @@ export function AnalyticsChartsGrid({ data }: { data: AnalyticsChartsData }) {
                   layout="vertical"
                   margin={{ left: 16 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" horizontal={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" horizontal={false} />
                   <XAxis
                     type="number"
                     allowDecimals={false}
-                    tick={{ fontSize: 11, fill: "#64748B" }}
-                    axisLine={{ stroke: "#E5E7EB" }}
+                    tick={{ fontSize: 11, fill: "var(--text-secondary)" }}
+                    axisLine={{ stroke: "var(--border)" }}
                     tickLine={false}
                   />
                   <YAxis
                     type="category"
                     dataKey="name"
                     width={132}
-                    tick={{ fontSize: 11, fill: "#172033" }}
+                    tick={{ fontSize: 11, fill: "var(--text-primary)" }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -207,16 +207,16 @@ export function AnalyticsChartsGrid({ data }: { data: AnalyticsChartsData }) {
             <div className="h-[260px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.semesterDistribution}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                   <XAxis
                     dataKey="name"
-                    tick={{ fontSize: 11, fill: "#64748B" }}
-                    axisLine={{ stroke: "#E5E7EB" }}
+                    tick={{ fontSize: 11, fill: "var(--text-secondary)" }}
+                    axisLine={{ stroke: "var(--border)" }}
                     tickLine={false}
                   />
                   <YAxis
                     allowDecimals={false}
-                    tick={{ fontSize: 11, fill: "#64748B" }}
+                    tick={{ fontSize: 11, fill: "var(--text-secondary)" }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -249,16 +249,16 @@ export function AnalyticsChartsGrid({ data }: { data: AnalyticsChartsData }) {
             <div className="h-[250px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.weeklySubmissionTrend}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                   <XAxis
                     dataKey="week"
-                    tick={{ fontSize: 11, fill: "#64748B" }}
-                    axisLine={{ stroke: "#E5E7EB" }}
+                    tick={{ fontSize: 11, fill: "var(--text-secondary)" }}
+                    axisLine={{ stroke: "var(--border)" }}
                     tickLine={false}
                   />
                   <YAxis
                     domain={[0, 100]}
-                    tick={{ fontSize: 11, fill: "#64748B" }}
+                    tick={{ fontSize: 11, fill: "var(--text-secondary)" }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -293,16 +293,16 @@ export function AnalyticsChartsGrid({ data }: { data: AnalyticsChartsData }) {
             <div className="h-[250px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.stipendDistribution}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                   <XAxis
                     dataKey="label"
-                    tick={{ fontSize: 10, fill: "#64748B" }}
-                    axisLine={{ stroke: "#E5E7EB" }}
+                    tick={{ fontSize: 10, fill: "var(--text-secondary)" }}
+                    axisLine={{ stroke: "var(--border)" }}
                     tickLine={false}
                   />
                   <YAxis
                     allowDecimals={false}
-                    tick={{ fontSize: 11, fill: "#64748B" }}
+                    tick={{ fontSize: 11, fill: "var(--text-secondary)" }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -310,7 +310,7 @@ export function AnalyticsChartsGrid({ data }: { data: AnalyticsChartsData }) {
                   <Bar
                     dataKey="count"
                     name="Internships"
-                    fill="#172033"
+                    fill="var(--text-primary)"
                     radius={[6, 6, 0, 0]}
                     maxBarSize={42}
                   />

@@ -104,10 +104,10 @@ export default function StudentProfilePage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#172033]">
+        <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
           My Profile
         </h1>
-        <p className="text-xs text-[#64748B] mt-0.5">
+        <p className="text-xs text-muted mt-0.5">
           Maintain your personal contact information and academic enrollment
           details.
         </p>
@@ -264,7 +264,7 @@ export default function StudentProfilePage() {
                 ) : null}
               </div>
 
-              <div className="flex justify-end border-t border-[#E5E7EB] pt-4">
+              <div className="flex justify-end border-t border-hairline pt-4">
                 <Button type="submit" disabled={isSubmitting}>
                   {isSubmitting ? (
                     <>
@@ -295,8 +295,8 @@ export default function StudentProfilePage() {
               <div
                 className={`flex items-start gap-2.5 rounded-xl border p-3.5 ${
                   academicLocked
-                    ? "border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]"
-                    : "border-[#E5E7EB] bg-[#F8FAFC] text-[#64748B]"
+                    ? "border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8] dark:border-[#3B82F6]/30 dark:bg-[#2563EB]/15 dark:text-[#60A5FA]"
+                    : "border-hairline bg-subtle text-muted"
                 }`}
               >
                 <Lock className="h-4 w-4 shrink-0 mt-0.5" />
@@ -308,10 +308,10 @@ export default function StudentProfilePage() {
               </div>
 
               <div className="surface-inset rounded-xl p-3.5 space-y-2">
-                <p className="font-semibold text-[#172033]">
+                <p className="font-semibold text-ink">
                   Registration Checklist
                 </p>
-                <ul className="space-y-1 text-[#64748B]">
+                <ul className="space-y-1 text-muted">
                   <li>• Unique college enrollment number</li>
                   <li>• Active academic year &amp; semester</li>
                   <li>• Valid contact phone number</li>
@@ -319,9 +319,9 @@ export default function StudentProfilePage() {
               </div>
             </div>
 
-            <div className="space-y-1 border-t border-[#E5E7EB] pt-3">
-              <p className="font-semibold text-[#172033]">Account Email</p>
-              <p className="text-[#64748B] font-mono break-all">{email}</p>
+            <div className="space-y-1 border-t border-hairline pt-3">
+              <p className="font-semibold text-ink">Account Email</p>
+              <p className="text-muted font-mono break-all">{email}</p>
             </div>
           </CardContent>
         </Card>

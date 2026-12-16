@@ -27,10 +27,10 @@ export default async function AdminAuditLogsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-lg sm:text-xl font-semibold text-[#172033]">
+        <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
           Audit Logs
         </h1>
-        <p className="text-xs text-[#64748B] mt-0.5">
+        <p className="text-xs text-muted mt-0.5">
           Chronological audit trail of administrative reviews, approvals,
           reopenings, and configuration changes.
         </p>
@@ -61,14 +61,14 @@ export default async function AdminAuditLogsPage() {
               <tbody>
                 {logs.map((log) => (
                   <EnterpriseTableRow key={log.id}>
-                    <td className="px-4 py-2.5 text-xs text-[#64748B] whitespace-nowrap tabular-nums">
+                    <td className="px-4 py-2.5 text-xs text-muted whitespace-nowrap tabular-nums">
                       {formatDateTime(log.createdAt)}
                     </td>
                     <td className="px-4 py-2.5 text-xs">
-                      <p className="font-medium text-[#172033]">
+                      <p className="font-medium text-ink">
                         {log.actor?.name ?? "System"}
                       </p>
-                      <p className="text-[#64748B]">
+                      <p className="text-muted">
                         {log.actor?.email ?? "—"}
                       </p>
                     </td>
@@ -77,10 +77,10 @@ export default async function AdminAuditLogsPage() {
                         {log.action.replaceAll("_", " ")}
                       </Badge>
                     </td>
-                    <td className="px-4 py-2.5 text-xs font-mono text-[#172033]">
+                    <td className="px-4 py-2.5 text-xs font-mono text-ink">
                       {log.entityType}:{log.entityId.slice(0, 10)}
                     </td>
-                    <td className="px-4 py-2.5 text-xs font-mono text-[#64748B] max-w-xs truncate">
+                    <td className="px-4 py-2.5 text-xs font-mono text-muted max-w-xs truncate">
                       {log.metadata ? JSON.stringify(log.metadata) : "—"}
                     </td>
                   </EnterpriseTableRow>

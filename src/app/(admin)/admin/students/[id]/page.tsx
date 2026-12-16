@@ -75,15 +75,15 @@ export default async function AdminStudentDetailPage({
         <div className="space-y-1">
           <Link
             href="/admin/students"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Student Directory
           </Link>
-          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#172033]">
+          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
             {student.user.name}
           </h1>
-          <p className="text-xs text-[#64748B]">
+          <p className="text-xs text-muted">
             {student.enrollmentNo ?? "No enrollment number"} ·{" "}
             {student.user.email}
           </p>
@@ -103,25 +103,25 @@ export default async function AdminStudentDetailPage({
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2 text-sm">
             <div>
-              <p className="text-xs text-[#64748B]">Course / Department</p>
-              <p className="font-medium">
+              <p className="text-xs text-muted">Course / Department</p>
+              <p className="font-medium text-ink">
                 {student.course ?? "—"} · {student.department ?? "—"}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#64748B]">Semester / Year</p>
-              <p className="font-medium">
+              <p className="text-xs text-muted">Semester / Year</p>
+              <p className="font-medium text-ink">
                 {student.semester?.name ?? "—"} (
                 {student.academicYear?.name ?? "—"})
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#64748B]">Contact Number</p>
-              <p className="font-medium">{student.contactNumber ?? "—"}</p>
+              <p className="text-xs text-muted">Contact Number</p>
+              <p className="font-medium text-ink tabular-nums">{student.contactNumber ?? "—"}</p>
             </div>
             <div>
-              <p className="text-xs text-[#64748B]">Last Login</p>
-              <p className="font-medium">
+              <p className="text-xs text-muted">Last Login</p>
+              <p className="font-medium text-ink tabular-nums">
                 {formatDateTime(student.user.lastLoginAt)}
               </p>
             </div>
@@ -134,7 +134,7 @@ export default async function AdminStudentDetailPage({
             {internship ? (
               <Link
                 href={`/admin/internships/${internship.id}`}
-                className="text-xs font-medium text-[#2563EB] hover:underline"
+                className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
               >
                 Open Verification →
               </Link>
@@ -144,29 +144,29 @@ export default async function AdminStudentDetailPage({
             {internship ? (
               <div className="space-y-3 text-sm">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-[#172033]">
+                  <span className="font-semibold text-ink">
                     {internship.title}
                   </span>
                   <Badge tone={getStatusBadgeTone(internship.status)}>
                     {formatStatusLabel(internship.status)}
                   </Badge>
                 </div>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-muted tabular-nums">
                   {internship.company.name} · {internship.role} ·{" "}
                   {formatDate(internship.startDate)} –{" "}
                   {formatDate(internship.endDate)}
                 </p>
-                <div className="border-t border-[#E5E7EB] pt-2.5">
-                  <p className="text-xs font-semibold text-[#64748B] mb-1">
+                <div className="border-t border-hairline pt-2.5">
+                  <p className="text-xs font-semibold text-muted mb-1">
                     Team ({internship.members.length}/6)
                   </p>
-                  <ul className="space-y-1 text-xs">
+                  <ul className="space-y-1 text-xs text-ink">
                     {internship.members.map((m) => (
                       <li key={m.id} className="flex justify-between">
                         <span>
                           {m.fullName} ({m.enrollmentNo}) — {m.assignedRole}
                         </span>
-                        <span className="text-[#64748B]">
+                        <span className="text-muted">
                           {formatStatusLabel(m.invitationStatus)}
                         </span>
                       </li>
@@ -175,7 +175,7 @@ export default async function AdminStudentDetailPage({
                 </div>
               </div>
             ) : (
-              <p className="text-sm text-[#64748B]">
+              <p className="text-sm text-muted">
                 No internship registered for this student.
               </p>
             )}
@@ -191,7 +191,7 @@ export default async function AdminStudentDetailPage({
         </CardHeader>
         <CardContent className="p-0">
           {student.weeklyReports.length === 0 ? (
-            <p className="p-5 text-xs text-[#64748B]">
+            <p className="p-5 text-xs text-muted">
               No weekly reports submitted yet.
             </p>
           ) : (
@@ -208,14 +208,14 @@ export default async function AdminStudentDetailPage({
               <tbody>
                 {student.weeklyReports.map((r) => (
                   <EnterpriseTableRow key={r.id}>
-                    <td className="px-3 py-2 font-medium text-[#172033] whitespace-nowrap">
+                    <td className="px-3 py-2 font-medium text-ink whitespace-nowrap tabular-nums">
                       Week {r.weekNumber}
                     </td>
-                    <td className="px-3 py-2 text-[11px] text-[#64748B] tabular-nums whitespace-nowrap">
+                    <td className="px-3 py-2 text-[11px] text-muted tabular-nums whitespace-nowrap">
                       {formatShortDate(r.weekStartDate)} –{" "}
                       {formatShortDate(r.weekEndDate)}
                     </td>
-                    <td className="px-3 py-2 text-[11px] text-[#64748B] tabular-nums whitespace-nowrap">
+                    <td className="px-3 py-2 text-[11px] text-muted tabular-nums whitespace-nowrap">
                       {formatDateTime(r.submittedAt)}
                     </td>
                     <td className="px-3 py-2">
@@ -223,7 +223,7 @@ export default async function AdminStudentDetailPage({
                         {formatStatusLabel(r.status)}
                       </Badge>
                     </td>
-                    <td className="px-3 py-2 text-xs text-[#64748B] max-w-xs truncate">
+                    <td className="px-3 py-2 text-xs text-muted max-w-xs truncate">
                       {r.feedbacks[0]?.comment ?? "—"}
                     </td>
                   </EnterpriseTableRow>

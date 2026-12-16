@@ -40,10 +40,10 @@ export default async function StudentCompanyPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#172033]">
+        <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
           Company Details
         </h1>
-        <p className="text-xs text-[#64748B] mt-0.5">
+        <p className="text-xs text-muted mt-0.5">
           Organization details linked to your internship registration.
         </p>
       </div>
@@ -53,7 +53,7 @@ export default async function StudentCompanyPage() {
           <CardHeader className="flex-row items-center justify-between gap-4">
             <div>
               <CardTitle>{company.name}</CardTitle>
-              <p className="text-xs text-[#64748B] mt-0.5">
+              <p className="text-xs text-muted mt-0.5">
                 Internship Role: {internship.role}
               </p>
             </div>
@@ -65,40 +65,40 @@ export default async function StudentCompanyPage() {
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
             <div className="flex items-start gap-2.5">
-              <MapPin className="h-4 w-4 text-[#64748B] mt-0.5 shrink-0" />
+              <MapPin className="h-4 w-4 text-muted mt-0.5 shrink-0" />
               <div>
-                <p className="text-[11px] text-[#64748B]">Address</p>
-                <p className="text-[13px] font-medium text-[#172033]">{company.address}</p>
+                <p className="text-[11px] text-muted">Address</p>
+                <p className="text-[13px] font-medium text-ink">{company.address}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-2.5">
-              <Phone className="h-4 w-4 text-[#64748B] mt-0.5 shrink-0" />
+              <Phone className="h-4 w-4 text-muted mt-0.5 shrink-0" />
               <div>
-                <p className="text-[11px] text-[#64748B]">Phone Number</p>
-                <p className="text-[13px] font-medium text-[#172033]">{company.phone}</p>
+                <p className="text-[11px] text-muted">Phone Number</p>
+                <p className="text-[13px] font-medium text-ink tabular-nums">{company.phone}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-2.5">
-              <Mail className="h-4 w-4 text-[#64748B] mt-0.5 shrink-0" />
+              <Mail className="h-4 w-4 text-muted mt-0.5 shrink-0" />
               <div>
-                <p className="text-[11px] text-[#64748B]">Email</p>
-                <p className="text-[13px] font-medium text-[#172033]">{company.email}</p>
+                <p className="text-[11px] text-muted">Email</p>
+                <p className="text-[13px] font-medium text-ink">{company.email}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-2.5">
-              <Globe className="h-4 w-4 text-[#64748B] mt-0.5 shrink-0" />
+              <Globe className="h-4 w-4 text-muted mt-0.5 shrink-0" />
               <div>
-                <p className="text-[11px] text-[#64748B]">Website</p>
-                <p className="text-[13px] font-medium text-[#172033]">
+                <p className="text-[11px] text-muted">Website</p>
+                <p className="text-[13px] font-medium text-ink">
                   {company.website ? (
                     <a
                       href={company.website}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[#2563EB] hover:underline"
+                      className="text-[#2563EB] dark:text-[#60A5FA] hover:underline"
                     >
                       {company.website}
                     </a>
@@ -110,18 +110,18 @@ export default async function StudentCompanyPage() {
             </div>
 
             <div className="flex items-start gap-2.5">
-              <User className="h-4 w-4 text-[#64748B] mt-0.5 shrink-0" />
+              <User className="h-4 w-4 text-muted mt-0.5 shrink-0" />
               <div>
-                <p className="text-[11px] text-[#64748B]">Contact Person</p>
-                <p className="text-[13px] font-medium text-[#172033]">
+                <p className="text-[11px] text-muted">Contact Person</p>
+                <p className="text-[13px] font-medium text-ink">
                   {company.contactPerson || "—"}
                 </p>
               </div>
             </div>
 
             <div>
-              <p className="text-[11px] text-[#64748B]">Registration Date</p>
-              <p className="text-[13px] font-medium text-[#172033]">
+              <p className="text-[11px] text-muted">Registration Date</p>
+              <p className="text-[13px] font-medium text-ink tabular-nums">
                 {formatDate(company.registrationDate)}
               </p>
             </div>
@@ -134,28 +134,28 @@ export default async function StudentCompanyPage() {
           </CardHeader>
           <CardContent className="space-y-3 text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-[#64748B]">Internship Status</span>
+              <span className="text-muted">Internship Status</span>
               <Badge dot tone={getStatusBadgeTone(internship.status)}>
                 {formatStatusLabel(internship.status)}
               </Badge>
             </div>
             <div>
-              <p className="text-[#64748B]">Title</p>
-              <p className="mt-0.5 text-sm font-medium text-[#172033]">
+              <p className="text-muted">Title</p>
+              <p className="mt-0.5 text-sm font-medium text-ink">
                 {internship.title}
               </p>
             </div>
             <div>
-              <p className="text-[#64748B]">Duration</p>
-              <p className="mt-0.5 text-sm font-medium text-[#172033]">
+              <p className="text-muted">Duration</p>
+              <p className="mt-0.5 text-sm font-medium text-ink tabular-nums">
                 {formatDate(internship.startDate)} –{" "}
                 {formatDate(internship.endDate)}
               </p>
             </div>
-            <div className="pt-2 border-t border-[#E5E7EB]">
+            <div className="pt-2 border-t border-hairline">
               <Link
                 href="/student/internship"
-                className="font-medium text-[#2563EB] hover:underline"
+                className="font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
               >
                 Open Internship Details →
               </Link>

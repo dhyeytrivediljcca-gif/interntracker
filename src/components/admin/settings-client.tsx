@@ -199,10 +199,10 @@ export function AdminSettingsClient({
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg sm:text-xl font-semibold text-[#172033]">
+          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
             System Settings &amp; Staff Accounts
           </h1>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-muted mt-0.5">
             Configure institutional policies, weekly reporting defaults, and
             administrative access.
           </p>
@@ -224,7 +224,7 @@ export function AdminSettingsClient({
         <Card className="h-full flex flex-col">
           <CardHeader className="flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
                 <Building2 className="h-4 w-4" />
               </span>
               <div>
@@ -235,7 +235,7 @@ export function AdminSettingsClient({
               </div>
             </div>
             {!isSuperAdmin ? (
-              <span className="inline-flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-[#F8FAFC] px-2 py-1 text-[11px] text-[#64748B]">
+              <span className="inline-flex items-center gap-1 rounded-md border border-hairline bg-subtle px-2 py-1 text-[11px] text-muted">
                 <Lock className="h-3 w-3 text-[#DC3545]" />
                 Read-only
               </span>
@@ -297,7 +297,7 @@ export function AdminSettingsClient({
               </div>
 
               {isSuperAdmin ? (
-                <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#E5E7EB] pt-4">
+                <div className="flex flex-wrap items-center justify-end gap-2 border-t border-hairline pt-4">
                   <Button
                     type="button"
                     variant="outline"
@@ -331,7 +331,7 @@ export function AdminSettingsClient({
           <Card className="h-full flex flex-col">
             <CardHeader>
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
                   <Shield className="h-4 w-4" />
                 </span>
                 <div>
@@ -412,7 +412,7 @@ export function AdminSettingsClient({
                   </div>
                 </div>
 
-                <div className="flex justify-end border-t border-[#E5E7EB] pt-4">
+                <div className="flex justify-end border-t border-hairline pt-4">
                   <Button type="submit" size="sm" disabled={creatingAdmin}>
                     {creatingAdmin ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -432,7 +432,7 @@ export function AdminSettingsClient({
       <Card>
         <CardHeader className="flex-row items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E5E7EB] text-[#172033]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-subtle border border-hairline text-ink">
               <Users className="h-4 w-4" />
             </span>
             <div>
@@ -459,23 +459,23 @@ export function AdminSettingsClient({
                 <EnterpriseTableRow key={u.id}>
                   <td className="px-4 py-2.5">
                     <div className="flex items-center gap-2.5">
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-xs font-semibold text-[#2563EB]">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-xs font-semibold text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
                         {u.name.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <p className="font-medium text-[#172033] truncate">
+                        <p className="font-medium text-ink truncate">
                           {u.name}
                         </p>
-                        <p className="text-xs text-[#64748B] truncate">
+                        <p className="text-xs text-muted truncate">
                           {u.email}
                         </p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-2.5 text-xs text-[#64748B]">
+                  <td className="px-4 py-2.5 text-xs text-muted">
                     {u.adminProfile?.department ?? "—"}
                   </td>
-                  <td className="px-4 py-2.5 text-xs font-mono text-[#172033]">
+                  <td className="px-4 py-2.5 text-xs font-mono text-ink">
                     {u.adminProfile?.employeeCode ?? "—"}
                   </td>
                   <td className="px-4 py-2.5">

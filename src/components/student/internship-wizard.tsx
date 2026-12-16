@@ -410,13 +410,13 @@ export function InternshipWizard({
     return (
       <Card className="max-w-2xl mx-auto">
         <CardContent className="py-10 text-center space-y-4">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#ECFDF5] text-[#16A36A]">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#ECFDF5] text-[#16A36A] dark:bg-[#16A36A]/15 dark:text-[#4ADE80]">
             <CheckCircle2 className="h-6 w-6" />
           </div>
-          <h2 className="text-xl font-semibold text-[#172033]">
+          <h2 className="text-xl font-semibold text-ink">
             Internship Application Submitted
           </h2>
-          <p className="text-sm text-[#64748B] max-w-md mx-auto">
+          <p className="text-sm text-muted max-w-md mx-auto">
             Your registration for <strong>{title}</strong> at{" "}
             <strong>{companyName}</strong> has been submitted for college review.
             Any invited teammates have received notifications to confirm.
@@ -427,7 +427,7 @@ export function InternshipWizard({
             </Button>
             <Link
               href="/student/dashboard"
-              className="inline-flex h-10 items-center rounded-lg border border-[#E5E7EB] px-4 text-sm font-medium text-[#172033] hover:bg-[#F8FAFC]"
+              className="inline-flex h-11 sm:h-10 items-center rounded-lg border border-hairline bg-surface px-4 text-sm font-medium text-ink hover:bg-subtle transition-colors"
             >
               Back to Dashboard
             </Link>
@@ -442,10 +442,10 @@ export function InternshipWizard({
       <div className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#172033]">
+            <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
               My Internship Registration
             </h1>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="text-xs text-muted mt-0.5">
               Submitted details, verification status, and team overview.
             </p>
           </div>
@@ -466,8 +466,8 @@ export function InternshipWizard({
             className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${
               initialInternship.status === "REJECTED" ||
               initialInternship.status === "REVISION_REQUIRED"
-                ? "border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]"
-                : "border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]"
+                ? "border-[#FECACA] bg-[#FEF2F2] text-[#991B1B] dark:border-[#EF4444]/30 dark:bg-[#DC3545]/15 dark:text-[#F87171]"
+                : "border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8] dark:border-[#3B82F6]/30 dark:bg-[#2563EB]/15 dark:text-[#60A5FA]"
             }`}
           >
             <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
@@ -485,46 +485,46 @@ export function InternshipWizard({
             </CardHeader>
             <CardContent className="grid gap-3 sm:grid-cols-2 text-sm">
               <div>
-                <p className="text-xs text-[#64748B]">Title</p>
-                <p className="font-medium">{initialInternship.title}</p>
+                <p className="text-xs text-muted">Title</p>
+                <p className="font-medium text-ink">{initialInternship.title}</p>
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">Role</p>
-                <p className="font-medium">{initialInternship.role}</p>
+                <p className="text-xs text-muted">Role</p>
+                <p className="font-medium text-ink">{initialInternship.role}</p>
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">Type &amp; Mode</p>
-                <p className="font-medium">
+                <p className="text-xs text-muted">Type &amp; Mode</p>
+                <p className="font-medium text-ink">
                   {initialInternship.type} · {initialInternship.mode}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">Stipend</p>
-                <p className="font-medium">
+                <p className="text-xs text-muted">Stipend</p>
+                <p className="font-medium text-ink tabular-nums">
                   {initialInternship.stipendApplicable
                     ? formatCurrency(initialInternship.stipendAmount)
                     : "Not Applicable"}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">Chargeable</p>
-                <p className="font-medium">
+                <p className="text-xs text-muted">Chargeable</p>
+                <p className="font-medium text-ink tabular-nums">
                   {initialInternship.isChargeable
                     ? `Yes (${formatCurrency(initialInternship.chargesAmount)})`
                     : "No"}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">Duration</p>
-                <p className="font-medium">
+                <p className="text-xs text-muted">Duration</p>
+                <p className="font-medium text-ink tabular-nums">
                   {formatDate(initialInternship.startDate)} –{" "}
                   {formatDate(initialInternship.endDate)} (
                   {initialInternship.durationWeeks} weeks)
                 </p>
               </div>
               {initialInternship.documents.length > 0 ? (
-                <div className="sm:col-span-2 pt-2 border-t border-[#E5E7EB]">
-                  <p className="text-xs text-[#64748B] mb-1.5">Documents</p>
+                <div className="sm:col-span-2 pt-2 border-t border-hairline">
+                  <p className="text-xs text-muted mb-1.5">Documents</p>
                   <div className="flex flex-wrap gap-2">
                     {initialInternship.documents.map((d) => (
                       <a
@@ -532,7 +532,7 @@ export function InternshipWizard({
                         href={`/api/documents/${d.id}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] px-3 py-1.5 text-xs font-medium text-[#2563EB] hover:bg-[#EFF6FF]"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA]"
                       >
                         <FileText className="h-3.5 w-3.5" />
                         {d.originalName}
@@ -550,20 +550,20 @@ export function InternshipWizard({
             </CardHeader>
             <CardContent className="grid gap-3 sm:grid-cols-2 text-sm">
               <div className="sm:col-span-2">
-                <p className="text-xs text-[#64748B]">Company Name</p>
-                <p className="font-medium">{initialInternship.company.name}</p>
+                <p className="text-xs text-muted">Company Name</p>
+                <p className="font-medium text-ink">{initialInternship.company.name}</p>
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">Email</p>
-                <p className="font-medium">{initialInternship.company.email}</p>
+                <p className="text-xs text-muted">Email</p>
+                <p className="font-medium text-ink">{initialInternship.company.email}</p>
               </div>
               <div>
-                <p className="text-xs text-[#64748B]">Phone</p>
-                <p className="font-medium">{initialInternship.company.phone}</p>
+                <p className="text-xs text-muted">Phone</p>
+                <p className="font-medium text-ink tabular-nums">{initialInternship.company.phone}</p>
               </div>
               <div className="sm:col-span-2">
-                <p className="text-xs text-[#64748B]">Address</p>
-                <p className="font-medium">
+                <p className="text-xs text-muted">Address</p>
+                <p className="font-medium text-ink">
                   {initialInternship.company.address}
                 </p>
               </div>
@@ -579,25 +579,25 @@ export function InternshipWizard({
             </CardTitle>
             <Link
               href="/student/team"
-              className="text-xs font-medium text-[#2563EB] hover:underline"
+              className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
             >
               View Team Portal
             </Link>
           </CardHeader>
-          <CardContent className="divide-y divide-[#E5E7EB]">
+          <CardContent className="divide-y divide-hairline">
             {initialInternship.members.map((m) => (
               <div
                 key={m.id}
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3 first:pt-0 last:pb-0 text-sm"
               >
                 <div>
-                  <p className="font-medium text-[#172033]">
+                  <p className="font-medium text-ink">
                     {m.fullName}{" "}
                     {m.isLeader ? (
-                      <span className="text-xs text-[#2563EB]">(Leader)</span>
+                      <span className="text-xs text-[#2563EB] dark:text-[#60A5FA]">(Leader)</span>
                     ) : null}
                   </p>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-muted">
                     {m.enrollmentNo} · {m.email} · {m.assignedRole}
                   </p>
                 </div>
@@ -616,10 +616,10 @@ export function InternshipWizard({
     <div className="space-y-5 w-full">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#172033]">
+          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
             Internship Registration
           </h1>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-muted mt-0.5">
             Complete all four steps to register your internship, company, and
             team.
           </p>
@@ -654,12 +654,12 @@ export function InternshipWizard({
                   setStep(item.num as 1 | 2 | 3 | 4);
                 }
               }}
-              className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-medium transition-all cursor-pointer ${
+              className={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-medium transition-colors cursor-pointer ${
                 active
-                  ? "border-[#2563EB] bg-[#EFF6FF] text-[#2563EB] shadow-[0_1px_3px_rgba(37,99,235,0.12)]"
+                  ? "border-[#2563EB] bg-[#EFF6FF] text-[#2563EB] dark:border-[#3B82F6]/60 dark:bg-[#2563EB]/15 dark:text-[#60A5FA] shadow-[var(--shadow-card)]"
                   : completed
-                    ? "border-[#BBF7D0] bg-[#ECFDF5] text-[#16A36A]"
-                    : "border-[#E5E7EB] bg-white text-[#64748B] hover:border-[#CBD5E1]"
+                    ? "border-[#BBF7D0] bg-[#ECFDF5] text-[#16A36A] dark:border-[#22C55E]/30 dark:bg-[#16A36A]/15 dark:text-[#4ADE80]"
+                    : "border-hairline bg-surface text-muted hover:border-hairline-strong hover:text-ink"
               }`}
             >
               <span
@@ -668,7 +668,7 @@ export function InternshipWizard({
                     ? "bg-[#2563EB] text-white"
                     : completed
                       ? "bg-[#16A36A] text-white"
-                      : "bg-[#F1F5F9] text-[#64748B]"
+                      : "bg-subtle text-muted"
                 }`}
               >
                 {item.num}
@@ -684,10 +684,10 @@ export function InternshipWizard({
           {step === 1 ? (
             <div className="space-y-5">
               <div>
-                <h2 className="text-base font-semibold text-[#172033]">
+                <h2 className="text-base font-semibold text-ink">
                   Step 1 — Internship Information
                 </h2>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-muted">
                   Enter role, compensation, mode, duration, and optional offer
                   letter.
                 </p>
@@ -824,7 +824,7 @@ export function InternshipWizard({
               </div>
 
               {computedDuration ? (
-                <div className="rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#172033]">
+                <div className="rounded-lg border border-hairline bg-subtle px-4 py-2.5 text-xs text-ink tabular-nums">
                   Calculated Duration:{" "}
                   <strong>
                     {computedDuration.durationDays} days (
@@ -836,7 +836,7 @@ export function InternshipWizard({
               <div className="space-y-2">
                 <Label>Offer Letter Upload (Optional — PDF or Image, max 5MB)</Label>
                 <div className="flex flex-wrap items-center gap-3">
-                  <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-4 text-xs font-medium text-[#172033] hover:bg-[#F8FAFC]">
+                  <label className="inline-flex h-11 sm:h-10 cursor-pointer items-center gap-2 rounded-lg border border-hairline bg-surface px-4 text-xs font-medium text-ink hover:bg-subtle transition-colors">
                     {uploading ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
@@ -851,7 +851,7 @@ export function InternshipWizard({
                     />
                   </label>
                   {offerLetterDoc ? (
-                    <span className="text-xs text-[#16A36A] font-medium">
+                    <span className="text-xs text-[#16A36A] dark:text-[#4ADE80] font-medium">
                       Attached: {offerLetterDoc.originalName}
                     </span>
                   ) : null}
@@ -863,10 +863,10 @@ export function InternshipWizard({
           {step === 2 ? (
             <div className="space-y-5">
               <div>
-                <h2 className="text-base font-semibold text-[#172033]">
+                <h2 className="text-base font-semibold text-ink">
                   Step 2 — Company Information
                 </h2>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-muted">
                   Search existing college-verified companies first to avoid
                   duplicate entries, or add a new company.
                 </p>
@@ -877,7 +877,7 @@ export function InternshipWizard({
                   Search Existing Companies (Autocomplete)
                 </Label>
                 <div className="relative">
-                  <Search className="h-4 w-4 text-[#64748B] absolute left-3 top-3" />
+                  <Search className="h-4 w-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <Input
                     id="companySearch"
                     className="pl-9"
@@ -887,33 +887,36 @@ export function InternshipWizard({
                   />
                 </div>
                 {companyResults.length > 0 ? (
-                  <div className="rounded-lg border border-[#E5E7EB] bg-white shadow-md divide-y divide-[#E5E7EB] max-h-52 overflow-y-auto">
+                  <div
+                    data-lenis-prevent
+                    className="rounded-lg border border-hairline bg-surface shadow-[var(--shadow-float)] divide-y divide-hairline max-h-52 overflow-y-auto"
+                  >
                     {companyResults.map((c) => (
                       <button
                         key={c.id}
                         type="button"
                         onClick={() => selectExistingCompany(c)}
-                        className="w-full px-3 py-2.5 text-left hover:bg-[#F8FAFC] flex items-center justify-between gap-2"
+                        className="w-full px-3 py-2.5 text-left hover:bg-subtle flex items-center justify-between gap-2 transition-colors cursor-pointer"
                       >
                         <div>
-                          <p className="text-sm font-medium text-[#172033]">
+                          <p className="text-sm font-medium text-ink">
                             {c.name}
                           </p>
-                          <p className="text-xs text-[#64748B]">
+                          <p className="text-xs text-muted">
                             {c.email} · {c.address}
                           </p>
                         </div>
-                        <Building2 className="h-4 w-4 text-[#2563EB] shrink-0" />
+                        <Building2 className="h-4 w-4 text-[#2563EB] dark:text-[#60A5FA] shrink-0" />
                       </button>
                     ))}
                   </div>
                 ) : null}
                 {companyId ? (
-                  <div className="flex items-center justify-between rounded-lg bg-[#EFF6FF] px-3 py-2 text-xs text-[#1D4ED8]">
+                  <div className="flex items-center justify-between rounded-lg bg-[#EFF6FF] dark:bg-[#2563EB]/15 px-3 py-2 text-xs text-[#1D4ED8] dark:text-[#60A5FA]">
                     <span>Linked to existing company record.</span>
                     <button
                       type="button"
-                      className="underline font-medium"
+                      className="underline font-medium cursor-pointer"
                       onClick={() => setCompanyId(null)}
                     >
                       Enter a new company instead
@@ -999,10 +1002,10 @@ export function InternshipWizard({
             <div className="space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-base font-semibold text-[#172033]">
+                  <h2 className="text-base font-semibold text-ink">
                     Step 3 — Team Information
                   </h2>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-muted">
                     Maximum {SITE_CONFIG.maxTeamSize} students including you as
                     Team Leader. Invited members will receive a confirmation
                     request.
@@ -1026,21 +1029,21 @@ export function InternshipWizard({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[#BFDBFE] bg-[#EFF6FF]/60 p-4">
+              <div className="rounded-lg border border-[#BFDBFE] bg-[#EFF6FF]/60 dark:border-[#3B82F6]/30 dark:bg-[#2563EB]/15 p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-[#172033]">
+                  <p className="text-sm font-semibold text-ink">
                     1. {student.name} (You — Team Leader)
                   </p>
                   <Badge tone="success">Confirmed</Badge>
                 </div>
-                <p className="mt-1 text-xs text-[#64748B]">
+                <p className="mt-1 text-xs text-muted">
                   {student.enrollmentNo} · {student.email} ·{" "}
                   {student.semesterName}
                 </p>
               </div>
 
               {members.length === 0 ? (
-                <p className="text-xs text-[#64748B] rounded-lg border border-dashed border-[#E5E7EB] p-4 text-center">
+                <p className="text-xs text-muted rounded-lg border border-dashed border-hairline-strong p-4 text-center">
                   Individual internship selected. Click &ldquo;Add Member&rdquo;
                   above if you are collaborating with teammates (up to 5 more).
                 </p>
@@ -1049,10 +1052,10 @@ export function InternshipWizard({
                   {members.map((m, idx) => (
                     <div
                       key={idx}
-                      className="rounded-lg border border-[#E5E7EB] p-4 space-y-3"
+                      className="rounded-lg border border-hairline bg-subtle/40 p-4 space-y-3"
                     >
                       <div className="flex items-center justify-between">
-                        <p className="text-xs font-semibold text-[#172033]">
+                        <p className="text-xs font-semibold text-ink">
                           Team Member #{idx + 2}
                         </p>
                         <button
@@ -1062,7 +1065,7 @@ export function InternshipWizard({
                               prev.filter((_, i) => i !== idx)
                             )
                           }
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#DC3545] hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#DC3545] dark:text-[#F87171] hover:underline cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           Remove
@@ -1148,29 +1151,29 @@ export function InternshipWizard({
           {step === 4 ? (
             <div className="space-y-5">
               <div>
-                <h2 className="text-base font-semibold text-[#172033]">
+                <h2 className="text-base font-semibold text-ink">
                   Step 4 — Review &amp; Submit
                 </h2>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-muted">
                   Verify all entered details before submitting for college
                   approval.
                 </p>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2 rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] p-4 text-sm">
+              <div className="grid gap-4 sm:grid-cols-2 rounded-lg border border-hairline bg-subtle p-4 text-sm">
                 <div>
-                  <p className="text-xs text-[#64748B]">Internship Title</p>
-                  <p className="font-medium">{title}</p>
+                  <p className="text-xs text-muted">Internship Title</p>
+                  <p className="font-medium text-ink">{title}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#64748B]">Role &amp; Mode</p>
-                  <p className="font-medium">
+                  <p className="text-xs text-muted">Role &amp; Mode</p>
+                  <p className="font-medium text-ink">
                     {role} ({mode})
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#64748B]">Compensation</p>
-                  <p className="font-medium">
+                  <p className="text-xs text-muted">Compensation</p>
+                  <p className="font-medium text-ink tabular-nums">
                     {type} · Stipend:{" "}
                     {stipendApplicable
                       ? formatCurrency(stipendAmount)
@@ -1180,24 +1183,24 @@ export function InternshipWizard({
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#64748B]">Duration</p>
-                  <p className="font-medium">
+                  <p className="text-xs text-muted">Duration</p>
+                  <p className="font-medium text-ink tabular-nums">
                     {formatDate(startDate)} – {formatDate(endDate)} (
                     {computedDuration?.durationWeeks ?? 1} weeks)
                   </p>
                 </div>
-                <div className="sm:col-span-2 border-t border-[#E5E7EB] pt-3">
-                  <p className="text-xs text-[#64748B]">Company</p>
-                  <p className="font-medium">
+                <div className="sm:col-span-2 border-t border-hairline pt-3">
+                  <p className="text-xs text-muted">Company</p>
+                  <p className="font-medium text-ink">
                     {companyName} ({companyEmail} · {companyPhone})
                   </p>
-                  <p className="text-xs text-[#64748B]">{companyAddress}</p>
+                  <p className="text-xs text-muted">{companyAddress}</p>
                 </div>
-                <div className="sm:col-span-2 border-t border-[#E5E7EB] pt-3">
-                  <p className="text-xs text-[#64748B]">
+                <div className="sm:col-span-2 border-t border-hairline pt-3">
+                  <p className="text-xs text-muted">
                     Team ({1 + members.length} students)
                   </p>
-                  <ul className="mt-1 space-y-1 text-xs">
+                  <ul className="mt-1 space-y-1 text-xs text-ink">
                     <li>
                       1. {student.name} ({student.enrollmentNo}) — Team Leader
                     </li>
@@ -1213,7 +1216,7 @@ export function InternshipWizard({
             </div>
           ) : null}
 
-          <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 border-t border-[#E5E7EB] pt-4">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 border-t border-hairline pt-4">
             <div className="flex gap-2">
               {step > 1 ? (
                 <Button

@@ -294,17 +294,17 @@ export function WeeklyReportsClient({
   return (
     <div className="space-y-4">
       {/* Top Page Summary Header */}
-      <div className="rounded-xl border border-[#E5E7EB] bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(23,32,51,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-[var(--shadow-card)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-lg sm:text-xl font-semibold text-[#172033]">
+            <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
               Weekly Progress Reports
             </h1>
             <Badge dot tone="info">
               {submittedTotal} / {internship.durationWeeks} weeks submitted
             </Badge>
           </div>
-          <p className="text-xs text-[#64748B] truncate">
+          <p className="text-xs text-muted truncate">
             {internship.title} · {internship.companyName} · Week 1 starts{" "}
             {formatDate(internship.startDate)}
           </p>
@@ -312,9 +312,9 @@ export function WeeklyReportsClient({
 
         <Link
           href="/student/report-history"
-          className="inline-flex h-8.5 shrink-0 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-medium text-[#172033] hover:bg-[#F8FAFC] transition-colors"
+          className="inline-flex h-10 sm:h-9 shrink-0 items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 text-xs font-medium text-ink hover:bg-subtle hover:border-hairline-strong transition-colors"
         >
-          <History className="h-3.5 w-3.5 text-[#64748B]" />
+          <History className="h-3.5 w-3.5 text-muted" />
           View Report History
         </Link>
       </div>
@@ -330,7 +330,10 @@ export function WeeklyReportsClient({
             </CardDescription>
           </CardHeader>
           <CardContent className="p-3 sm:p-3.5">
-            <div className="space-y-2 lg:max-h-[calc(100vh-230px)] lg:overflow-y-auto pr-0.5">
+            <div
+              data-lenis-prevent
+              className="space-y-2 lg:max-h-[calc(100vh-230px)] lg:overflow-y-auto pr-0.5"
+            >
               {slots.map((slot) => {
                 const active = slot.weekNumber === selectedWeek;
                 return (
@@ -339,17 +342,17 @@ export function WeeklyReportsClient({
                     type="button"
                     onClick={() => setSelectedWeek(slot.weekNumber)}
                     className={cn(
-                      "w-full rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer",
+                      "w-full rounded-xl border px-3.5 py-2.5 text-left transition-colors cursor-pointer",
                       active
-                        ? "border-[#2563EB] bg-[#EFF6FF]/75 shadow-[0_1px_3px_rgba(37,99,235,0.12)]"
-                        : "border-[#E5E7EB] bg-white hover:border-[#CBD5E1] hover:bg-[#F8FAFC]"
+                        ? "border-[#2563EB] bg-[#EFF6FF]/75 dark:border-[#3B82F6]/60 dark:bg-[#2563EB]/15 shadow-[var(--shadow-card)]"
+                        : "border-hairline bg-surface hover:border-hairline-strong hover:bg-subtle"
                     )}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[13px] font-semibold text-[#172033] flex items-center gap-1.5 min-w-0">
+                      <span className="text-[13px] font-semibold text-ink flex items-center gap-1.5 min-w-0 tabular-nums">
                         <span>Week {slot.weekNumber}</span>
                         {slot.isCurrent ? (
-                          <span className="rounded bg-[#2563EB]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#2563EB]">
+                          <span className="rounded bg-[#2563EB]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#2563EB] dark:bg-[#3B82F6]/20 dark:text-[#60A5FA]">
                             Current
                           </span>
                         ) : null}
@@ -362,7 +365,7 @@ export function WeeklyReportsClient({
                         {formatStatusLabel(slot.effectiveStatus)}
                       </Badge>
                     </div>
-                    <p className="mt-1.5 text-[11px] text-[#64748B] flex items-center gap-1.5 tabular-nums">
+                    <p className="mt-1.5 text-[11px] text-muted flex items-center gap-1.5 tabular-nums">
                       <Calendar className="h-3 w-3 shrink-0" />
                       <span className="truncate">
                         {formatDate(slot.weekStartDate)} –{" "}
@@ -397,7 +400,7 @@ export function WeeklyReportsClient({
 
           <CardContent className="space-y-5">
             {isLocked ? (
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#BBF7D0] bg-[#ECFDF5] p-3.5 text-xs text-[#16A36A]">
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#BBF7D0] bg-[#ECFDF5] p-3.5 text-xs text-[#16A36A] dark:border-[#22C55E]/30 dark:bg-[#16A36A]/15 dark:text-[#4ADE80]">
                 <Lock className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>
                   This report is approved and locked. Only an administrator can
@@ -407,7 +410,7 @@ export function WeeklyReportsClient({
             ) : null}
 
             {isSubmittedPendingReview ? (
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-3.5 text-xs text-[#1D4ED8]">
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-3.5 text-xs text-[#1D4ED8] dark:border-[#3B82F6]/30 dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
                 <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>
                   This report is currently{" "}
@@ -418,7 +421,7 @@ export function WeeklyReportsClient({
             ) : null}
 
             {selectedSlot?.report?.feedbacks?.[0] ? (
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-3.5 text-xs text-[#92400E]">
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-3.5 text-xs text-[#92400E] dark:border-[#F59E0B]/30 dark:bg-[#D97706]/15 dark:text-[#FBBF24]">
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold">
@@ -490,13 +493,13 @@ export function WeeklyReportsClient({
                 <Label className="block">
                   Supporting Attachment (Optional)
                 </Label>
-                <p className="text-xs text-[#64748B] truncate">
+                <p className="text-xs text-muted truncate">
                   {attachmentDoc ? (
                     <a
                       href={`/api/documents/${attachmentDoc.id}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-medium text-[#2563EB] hover:underline"
+                      className="font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
                     >
                       Attached: {attachmentDoc.originalName}
                     </a>
@@ -507,11 +510,11 @@ export function WeeklyReportsClient({
               </div>
 
               {!isLocked && !isSubmittedPendingReview ? (
-                <label className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-3.5 text-xs font-medium text-[#172033] hover:bg-[#F8FAFC] shadow-[0_1px_2px_rgba(23,32,51,0.03)]">
+                <label className="inline-flex h-10 sm:h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-hairline bg-surface px-3.5 text-xs font-medium text-ink hover:bg-subtle shadow-[var(--shadow-card)] transition-colors">
                   {uploading ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   ) : (
-                    <Upload className="h-3.5 w-3.5 text-[#2563EB]" />
+                    <Upload className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
                   )}
                   {attachmentDoc ? "Replace Attachment" : "Upload File"}
                   <input
@@ -525,8 +528,8 @@ export function WeeklyReportsClient({
             </div>
 
             {!isLocked && !isSubmittedPendingReview ? (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#E5E7EB] pt-4">
-                <p className="text-xs text-[#64748B]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-hairline pt-4">
+                <p className="text-xs text-muted">
                   Drafts are automatically backed up locally while you type.
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">

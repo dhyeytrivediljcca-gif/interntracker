@@ -91,20 +91,20 @@ export function InternshipsClient({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-lg sm:text-xl font-semibold text-[#172033]">
+        <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
           Internship Verification
         </h1>
-        <p className="text-xs text-[#64748B] mt-0.5">
+        <p className="text-xs text-muted mt-0.5">
           Review submitted applications, verify offer letters, and approve or
           request corrections.
         </p>
       </div>
 
-      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 rounded-xl border border-[#E5E7EB] bg-white p-3 shadow-[0_1px_2px_rgba(23,32,51,0.03)]">
+      <div className="glass-surface grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 rounded-xl p-3 sm:p-3.5">
         <div className="relative">
-          <Search className="h-3.5 w-3.5 text-[#64748B] absolute left-2.5 top-2.5" />
+          <Search className="h-3.5 w-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <Input
-            className="pl-8"
+            className="pl-8.5"
             placeholder="Search student or company..."
             value={search}
             onChange={(e) => {
@@ -184,7 +184,7 @@ export function InternshipsClient({
         />
       ) : (
         <>
-          <Card>
+          <Card className="hidden md:block">
             <CardContent className="p-0">
               <EnterpriseTable>
                 <EnterpriseTableHead>
@@ -203,19 +203,19 @@ export function InternshipsClient({
                     <EnterpriseTableRow key={item.id}>
                       <td className="px-2.5 py-2">
                         <p
-                          className="font-medium text-[#172033] whitespace-nowrap max-w-[135px] truncate"
+                          className="font-medium text-ink whitespace-nowrap max-w-[135px] truncate"
                           title={item.leader.user.name}
                         >
                           {item.leader.user.name}
                         </p>
-                        <p className="text-[11px] font-mono text-[#64748B] whitespace-nowrap">
+                        <p className="text-[11px] font-mono text-muted whitespace-nowrap tabular-nums">
                           {item.leader.enrollmentNo ?? "—"} ·{" "}
                           {item.semester.name.replace("Semester ", "Sem ")}
                         </p>
                       </td>
                       <td className="px-2.5 py-2">
                         <span
-                          className="block font-medium text-[#172033] max-w-[135px] truncate"
+                          className="block font-medium text-ink max-w-[135px] truncate"
                           title={item.company.name}
                         >
                           {item.company.name}
@@ -223,19 +223,19 @@ export function InternshipsClient({
                       </td>
                       <td className="px-2.5 py-2">
                         <p
-                          className="font-medium text-[#172033] max-w-[120px] truncate"
+                          className="font-medium text-ink max-w-[120px] truncate"
                           title={item.role}
                         >
                           {item.role}
                         </p>
-                        <p className="text-[11px] text-[#64748B] whitespace-nowrap">
+                        <p className="text-[11px] text-muted whitespace-nowrap">
                           {formatStatusLabel(item.type)} · {formatStatusLabel(item.mode)}
                         </p>
                       </td>
-                      <td className="px-2.5 py-2 text-[11px] text-[#64748B] tabular-nums whitespace-nowrap">
+                      <td className="px-2.5 py-2 text-[11px] text-muted tabular-nums whitespace-nowrap">
                         {formatShortDate(item.startDate)} – {formatShortDate(item.endDate)}
                       </td>
-                      <td className="px-2.5 py-2 text-[11px] text-[#64748B] tabular-nums whitespace-nowrap">
+                      <td className="px-2.5 py-2 text-[11px] text-muted tabular-nums whitespace-nowrap">
                         {item.members.length}/6
                       </td>
                       <td className="px-2.5 py-2">
@@ -246,7 +246,7 @@ export function InternshipsClient({
                       <td className="px-2.5 py-2 text-right whitespace-nowrap">
                         <Link
                           href={`/admin/internships/${item.id}`}
-                          className="inline-flex h-7 items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2 text-[11px] font-medium text-[#2563EB] hover:bg-[#EFF6FF] transition-colors whitespace-nowrap"
+                          className="inline-flex h-7 items-center gap-1 rounded-md border border-hairline bg-surface px-2 text-[11px] font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA] transition-colors whitespace-nowrap"
                         >
                           <Eye className="h-3 w-3" />
                           Review
@@ -259,7 +259,48 @@ export function InternshipsClient({
             </CardContent>
           </Card>
 
-          <div className="flex items-center justify-between text-xs text-[#64748B]">
+          {/* Mobile Cards */}
+          <div className="grid gap-3 md:hidden">
+            {items.map((item) => (
+              <Card key={item.id}>
+                <CardContent className="p-4 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-ink truncate">
+                        {item.leader.user.name}
+                      </p>
+                      <p className="text-xs font-mono text-muted tabular-nums">
+                        {item.leader.enrollmentNo ?? "—"} · {item.semester.name}
+                      </p>
+                    </div>
+                    <Badge dot tone={getStatusBadgeTone(item.status)}>
+                      {formatStatusLabel(item.status)}
+                    </Badge>
+                  </div>
+                  <div className="text-xs space-y-0.5">
+                    <p className="font-medium text-ink">
+                      {item.company.name} · {item.role}
+                    </p>
+                    <p className="text-muted tabular-nums">
+                      {formatShortDate(item.startDate)} –{" "}
+                      {formatShortDate(item.endDate)} · Team {item.members.length}/6
+                    </p>
+                  </div>
+                  <div className="pt-1">
+                    <Link
+                      href={`/admin/internships/${item.id}`}
+                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 text-xs font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA] transition-colors"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      Review Application
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between text-xs text-muted">
             <span>
               Page {page} of {totalPages}
             </span>

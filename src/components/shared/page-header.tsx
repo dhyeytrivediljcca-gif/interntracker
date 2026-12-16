@@ -26,13 +26,13 @@ export function PageHeader({
       <div className="space-y-1 min-w-0">
         {backLink ? <div>{backLink}</div> : null}
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#172033] truncate">
+          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink truncate">
             {title}
           </h1>
           {badge}
         </div>
         {description ? (
-          <p className="text-xs text-[#64748B] leading-relaxed">
+          <p className="text-xs text-muted leading-relaxed">
             {description}
           </p>
         ) : null}

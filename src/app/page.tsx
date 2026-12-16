@@ -39,7 +39,7 @@ export default async function HomePage() {
     : null;
 
   return (
-    <div className="min-h-screen bg-white text-[#172033] flex flex-col">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col">
       <LandingNavbar portalHref={portalHref} />
       <main className="flex-1">
         <HeroSection portalHref={portalHref} />

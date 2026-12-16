@@ -140,18 +140,18 @@ export function AdminReportsClient({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-lg sm:text-xl font-semibold text-[#172033]">
+        <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
           Weekly Report Administration
         </h1>
-        <p className="text-xs text-[#64748B] mt-0.5">
+        <p className="text-xs text-muted mt-0.5">
           Review weekly internship logs, provide structured feedback, approve, or
           reopen reports.
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-[0_1px_2px_rgba(23,32,51,0.03)]">
+      <div className="glass-surface grid gap-3 sm:grid-cols-2 lg:grid-cols-4 rounded-xl p-3.5 sm:p-4">
         <div className="relative">
-          <Search className="h-4 w-4 text-[#64748B] absolute left-3 top-2.5" />
+          <Search className="h-4 w-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <Input
             className="pl-9"
             placeholder="Student name or enrollment..."
@@ -213,7 +213,7 @@ export function AdminReportsClient({
         />
       ) : (
         <>
-          <Card>
+          <Card className="hidden md:block">
             <CardContent className="p-0">
               <EnterpriseTable>
                 <EnterpriseTableHead>
@@ -230,14 +230,14 @@ export function AdminReportsClient({
                   {items.map((r) => (
                     <EnterpriseTableRow key={r.id}>
                       <td className="px-3 py-2">
-                        <p className="font-medium text-[#172033] whitespace-nowrap">
+                        <p className="font-medium text-ink whitespace-nowrap">
                           {r.student.user.name}
                         </p>
-                        <p className="text-[11px] font-mono text-[#64748B] whitespace-nowrap">
+                        <p className="text-[11px] font-mono text-muted whitespace-nowrap tabular-nums">
                           {r.student.enrollmentNo ?? "—"}
                         </p>
                       </td>
-                      <td className="px-3 py-2 font-medium text-[#172033]">
+                      <td className="px-3 py-2 font-medium text-ink">
                         <span
                           className="block max-w-[140px] truncate"
                           title={r.internship.company.name}
@@ -246,15 +246,15 @@ export function AdminReportsClient({
                         </span>
                       </td>
                       <td className="px-3 py-2 whitespace-nowrap">
-                        <span className="font-semibold text-[#172033]">
+                        <span className="font-semibold text-ink tabular-nums">
                           Week {r.weekNumber}
                         </span>
-                        <p className="text-[11px] text-[#64748B]">
+                        <p className="text-[11px] text-muted tabular-nums">
                           {formatDate(r.weekStartDate)} –{" "}
                           {formatDate(r.weekEndDate)}
                         </p>
                       </td>
-                      <td className="px-3 py-2 text-[11px] text-[#64748B] tabular-nums whitespace-nowrap">
+                      <td className="px-3 py-2 text-[11px] text-muted tabular-nums whitespace-nowrap">
                         {formatDateTime(r.submittedAt)}
                       </td>
                       <td className="px-3 py-2">
@@ -283,7 +283,52 @@ export function AdminReportsClient({
             </CardContent>
           </Card>
 
-          <div className="flex items-center justify-between text-xs text-[#64748B]">
+          {/* Mobile Cards */}
+          <div className="grid gap-3 md:hidden">
+            {items.map((r) => (
+              <Card key={r.id}>
+                <CardContent className="p-4 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-ink truncate">
+                        {r.student.user.name}
+                      </p>
+                      <p className="text-xs font-mono text-muted tabular-nums">
+                        {r.student.enrollmentNo ?? "—"} · Week {r.weekNumber}
+                      </p>
+                    </div>
+                    <Badge dot tone={getStatusBadgeTone(r.status)}>
+                      {formatStatusLabel(r.status)}
+                    </Badge>
+                  </div>
+                  <div className="text-xs text-muted space-y-0.5">
+                    <p className="font-medium text-ink">
+                      {r.internship.company.name}
+                    </p>
+                    <p className="tabular-nums">
+                      Submitted {formatDateTime(r.submittedAt)}
+                    </p>
+                  </div>
+                  <div className="pt-1">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="w-full"
+                      onClick={() => {
+                        setSelected(r);
+                        setComment("");
+                      }}
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      Open Report
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between text-xs text-muted">
             <span>
               Page {page} of {totalPages}
             </span>
@@ -328,7 +373,7 @@ export function AdminReportsClient({
         {selected ? (
           <div className="space-y-4 text-sm">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-[#64748B]">
+              <span className="text-xs text-muted tabular-nums">
                 {formatDate(selected.weekStartDate)} –{" "}
                 {formatDate(selected.weekEndDate)}
               </span>
@@ -337,37 +382,37 @@ export function AdminReportsClient({
               </Badge>
             </div>
 
-            <div className="rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4 space-y-3">
+            <div className="rounded-xl border border-hairline bg-subtle p-4 space-y-3">
               <div>
-                <p className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+                <p className="text-[11px] font-semibold text-muted uppercase tracking-wider">
                   Tasks Assigned
                 </p>
-                <p className="mt-1 whitespace-pre-wrap text-[#172033]">
+                <p className="mt-1 whitespace-pre-wrap text-ink">
                   {selected.tasksAssigned}
                 </p>
               </div>
-              <div className="border-t border-[#E5E7EB] pt-3">
-                <p className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+              <div className="border-t border-hairline pt-3">
+                <p className="text-[11px] font-semibold text-muted uppercase tracking-wider">
                   Activities Performed
                 </p>
-                <p className="mt-1 whitespace-pre-wrap text-[#172033]">
+                <p className="mt-1 whitespace-pre-wrap text-ink">
                   {selected.activitiesPerformed}
                 </p>
               </div>
-              <div className="border-t border-[#E5E7EB] pt-3">
-                <p className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+              <div className="border-t border-hairline pt-3">
+                <p className="text-[11px] font-semibold text-muted uppercase tracking-wider">
                   Key Learnings
                 </p>
-                <p className="mt-1 whitespace-pre-wrap text-[#172033]">
+                <p className="mt-1 whitespace-pre-wrap text-ink">
                   {selected.keyLearnings}
                 </p>
               </div>
               {selected.additionalRemarks ? (
-                <div className="border-t border-[#E5E7EB] pt-3">
-                  <p className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+                <div className="border-t border-hairline pt-3">
+                  <p className="text-[11px] font-semibold text-muted uppercase tracking-wider">
                     Additional Remarks
                   </p>
-                  <p className="mt-1 whitespace-pre-wrap text-[#172033]">
+                  <p className="mt-1 whitespace-pre-wrap text-ink">
                     {selected.additionalRemarks}
                   </p>
                 </div>
@@ -382,7 +427,7 @@ export function AdminReportsClient({
                     href={`/api/documents/${d.id}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] px-3 py-1.5 text-xs font-medium text-[#2563EB] hover:bg-[#EFF6FF]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA]"
                   >
                     <FileText className="h-3.5 w-3.5" />
                     {d.originalName}
@@ -392,28 +437,28 @@ export function AdminReportsClient({
             ) : null}
 
             {selected.feedbacks.length > 0 ? (
-              <div className="border-t border-[#E5E7EB] pt-3 space-y-2">
-                <p className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+              <div className="border-t border-hairline pt-3 space-y-2">
+                <p className="text-[11px] font-semibold text-muted uppercase tracking-wider">
                   Feedback History
                 </p>
                 {selected.feedbacks.map((f) => (
                   <div
                     key={f.id}
-                    className="rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] p-3 text-xs"
+                    className="rounded-lg border border-hairline bg-subtle p-3 text-xs"
                   >
-                    <div className="flex justify-between font-semibold text-[#172033]">
+                    <div className="flex justify-between font-semibold text-ink">
                       <span>{f.admin.user.name}</span>
-                      <span className="text-[#94A3B8] font-normal">
+                      <span className="text-dim font-normal tabular-nums">
                         {formatDateTime(f.createdAt)}
                       </span>
                     </div>
-                    <p className="mt-1 text-[#64748B]">{f.comment}</p>
+                    <p className="mt-1 text-muted">{f.comment}</p>
                   </div>
                 ))}
               </div>
             ) : null}
 
-            <div className="border-t border-[#E5E7EB] pt-4 space-y-3">
+            <div className="border-t border-hairline pt-4 space-y-3">
               <div className="space-y-1.5">
                 <Label htmlFor="reportComment">Review Feedback</Label>
                 <Textarea

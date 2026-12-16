@@ -22,7 +22,8 @@ export function Reveal({
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) {
+    const rect = el.getBoundingClientRect();
+    if (prefersReduced || rect.top < window.innerHeight * 0.98) {
       const raf = window.requestAnimationFrame(() => setVisible(true));
       return () => window.cancelAnimationFrame(raf);
     }
@@ -36,11 +37,15 @@ export function Reveal({
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.02, rootMargin: "0px 0px 40px 0px" }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    const safetyTimer = window.setTimeout(() => setVisible(true), 1100);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(safetyTimer);
+    };
   }, []);
 
   return (

@@ -82,33 +82,33 @@ export function TeamClient({
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#172033]">
+        <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
           My Team
         </h1>
-        <p className="text-xs text-[#64748B] mt-0.5">
+        <p className="text-xs text-muted mt-0.5">
           View your internship team (maximum {SITE_CONFIG.maxTeamSize} students
           including team leader) and respond to team invitations.
         </p>
       </div>
 
       {invites.length > 0 ? (
-        <Card className="border-[#BFDBFE]">
+        <Card className="border-[#BFDBFE] dark:border-[#3B82F6]/30">
           <CardHeader>
-            <CardTitle className="text-[#1D4ED8]">
+            <CardTitle className="text-[#1D4ED8] dark:text-[#60A5FA]">
               Pending Team Invitations
             </CardTitle>
           </CardHeader>
-          <CardContent className="divide-y divide-[#E5E7EB]">
+          <CardContent className="divide-y divide-hairline">
             {invites.map((invite) => (
               <div
                 key={invite.id}
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
               >
                 <div>
-                  <p className="text-sm font-semibold text-[#172033]">
+                  <p className="text-sm font-semibold text-ink">
                     {invite.internship.title} — {invite.internship.companyName}
                   </p>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-muted">
                     Invited by {invite.internship.leaderName} as{" "}
                     <strong>{invite.assignedRole}</strong>
                   </p>
@@ -150,7 +150,7 @@ export function TeamClient({
           <CardHeader className="flex-row items-center justify-between">
             <div>
               <CardTitle>{teamInfo.internshipTitle}</CardTitle>
-              <p className="text-xs text-[#64748B] mt-0.5">
+              <p className="text-xs text-muted mt-0.5">
                 {teamInfo.companyName}
               </p>
             </div>
@@ -158,26 +158,26 @@ export function TeamClient({
               {teamInfo.members.length} / {SITE_CONFIG.maxTeamSize} Members
             </Badge>
           </CardHeader>
-          <CardContent className="divide-y divide-[#E5E7EB]">
+          <CardContent className="divide-y divide-hairline">
             {teamInfo.members.map((m) => (
               <div
                 key={m.id}
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-3 first:pt-0 last:pb-0"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-xs font-semibold text-[#2563EB]">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-xs font-semibold text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
                     {m.fullName.charAt(0).toUpperCase()}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[13px] font-semibold text-[#172033] truncate">
+                    <p className="text-[13px] font-semibold text-ink truncate">
                       {m.fullName}{" "}
                       {m.isLeader ? (
-                        <span className="text-xs font-medium text-[#2563EB]">
+                        <span className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA]">
                           (Team Leader)
                         </span>
                       ) : null}
                     </p>
-                    <p className="text-xs text-[#64748B] truncate">
+                    <p className="text-xs text-muted truncate">
                       {m.enrollmentNo} · {m.email} · {m.semesterLabel} · Role:{" "}
                       {m.assignedRole}
                     </p>

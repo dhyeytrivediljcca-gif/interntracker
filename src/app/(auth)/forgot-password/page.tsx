@@ -60,25 +60,25 @@ export default function ForgotPasswordPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg font-semibold text-[#172033]">
+        <h1 className="text-lg font-semibold text-ink">
           Forgot Password
         </h1>
-        <p className="mt-0.5 text-xs text-[#64748B]">
+        <p className="mt-0.5 text-xs text-muted">
           Enter your registered email address and we will send a password reset
           link.
         </p>
       </div>
 
       {statusMessage ? (
-        <div className="space-y-2 rounded-lg border border-[#BBF7D0] bg-[#ECFDF5] p-3 text-xs text-[#16A36A]">
+        <div className="space-y-2 rounded-lg border border-[#BBF7D0] bg-[#ECFDF5] p-3 text-xs text-[#16A36A] dark:border-[#22C55E]/30 dark:bg-[#16A36A]/15 dark:text-[#4ADE80]">
           <div className="flex items-start gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
             <span>{statusMessage}</span>
           </div>
           {devPreviewUrl ? (
-            <p className="break-all text-[#172033]">
+            <p className="break-all text-ink">
               Development Reset Link:{" "}
-              <Link href={devPreviewUrl} className="text-[#2563EB] underline">
+              <Link href={devPreviewUrl} className="text-[#2563EB] dark:text-[#60A5FA] underline">
                 {devPreviewUrl}
               </Link>
             </p>
@@ -87,7 +87,7 @@ export default function ForgotPasswordPage() {
       ) : null}
 
       {errorMessage ? (
-        <div className="flex items-start gap-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545]">
+        <div className="flex items-start gap-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545] dark:border-[#EF4444]/30 dark:bg-[#DC3545]/15 dark:text-[#F87171]">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <span>{errorMessage}</span>
         </div>
@@ -119,11 +119,11 @@ export default function ForgotPasswordPage() {
         </Button>
       </form>
 
-      <p className="text-center text-xs text-[#64748B]">
+      <p className="text-center text-xs text-muted">
         Remembered your password?{" "}
         <Link
           href="/login"
-          className="font-medium text-[#2563EB] hover:underline"
+          className="font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
         >
           Back to Sign In
         </Link>

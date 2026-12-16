@@ -56,17 +56,17 @@ export function ReportHistoryClient({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-semibold text-[#172033]">
+          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
             Report History
           </h1>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-muted mt-0.5">
             Complete timeline of your weekly progress reports and faculty
             feedback.
           </p>
         </div>
         <Link
           href="/student/weekly-reports"
-          className="inline-flex h-9 items-center rounded-lg bg-[#2563EB] px-4 text-xs font-medium text-white hover:bg-[#1D4ED8] shadow-xs transition-colors"
+          className="inline-flex h-10 sm:h-9 items-center rounded-lg bg-[#2563EB] px-4 text-xs font-medium text-white hover:bg-[#1D4ED8] shadow-[0_1px_2px_rgba(9,9,11,0.18)] transition-colors"
         >
           Open Weekly Reporting
         </Link>
@@ -79,8 +79,9 @@ export function ReportHistoryClient({
           description="Once your internship is approved and you save or submit weekly reports, they will appear here."
         />
       ) : (
-        <Card>
-          <CardHeader>
+        <>
+          <Card className="hidden md:block">
+            <CardHeader>
             <CardTitle>
               Submitted &amp; Draft Reports ({reports.length})
             </CardTitle>
@@ -100,14 +101,14 @@ export function ReportHistoryClient({
               <tbody>
                 {reports.map((r) => (
                   <EnterpriseTableRow key={r.id}>
-                    <td className="px-4 py-2.5 font-medium text-[#172033]">
+                    <td className="px-4 py-2.5 font-medium text-ink tabular-nums">
                       Week {r.weekNumber}
                     </td>
-                    <td className="px-4 py-2.5 text-xs text-[#64748B]">
+                    <td className="px-4 py-2.5 text-xs text-muted tabular-nums">
                       {formatDate(r.weekStartDate)} –{" "}
                       {formatDate(r.weekEndDate)}
                     </td>
-                    <td className="px-4 py-2.5 text-xs text-[#64748B] tabular-nums">
+                    <td className="px-4 py-2.5 text-xs text-muted tabular-nums">
                       {formatDateTime(r.submittedAt)}
                     </td>
                     <td className="px-4 py-2.5">
@@ -115,7 +116,7 @@ export function ReportHistoryClient({
                         {formatStatusLabel(r.status)}
                       </Badge>
                     </td>
-                    <td className="px-4 py-2.5 text-xs text-[#64748B] max-w-xs truncate">
+                    <td className="px-4 py-2.5 text-xs text-muted max-w-xs truncate">
                       {r.feedbacks[0]?.comment ?? "—"}
                     </td>
                     <td className="px-4 py-2.5 text-right">
@@ -135,6 +136,47 @@ export function ReportHistoryClient({
             </EnterpriseTable>
           </CardContent>
         </Card>
+
+          {/* Mobile Cards */}
+          <div className="grid gap-3 md:hidden">
+            {reports.map((r) => (
+              <Card key={r.id}>
+                <CardContent className="p-4 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <p className="text-sm font-semibold text-ink tabular-nums">
+                        Week {r.weekNumber}
+                      </p>
+                      <p className="text-xs text-muted tabular-nums">
+                        {formatDate(r.weekStartDate)} –{" "}
+                        {formatDate(r.weekEndDate)}
+                      </p>
+                    </div>
+                    <Badge dot tone={getStatusBadgeTone(r.status)}>
+                      {formatStatusLabel(r.status)}
+                    </Badge>
+                  </div>
+                  {r.feedbacks[0]?.comment ? (
+                    <p className="text-xs text-muted line-clamp-2">
+                      Feedback: {r.feedbacks[0].comment}
+                    </p>
+                  ) : null}
+                  <div className="pt-1">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="w-full"
+                      onClick={() => setSelected(r)}
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      View Report
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </>
       )}
 
       <ModalDialog
@@ -150,7 +192,7 @@ export function ReportHistoryClient({
         {selected ? (
           <div className="space-y-4 text-sm">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-[#64748B]">
+              <span className="text-xs text-muted tabular-nums">
                 {formatDate(selected.weekStartDate)} –{" "}
                 {formatDate(selected.weekEndDate)}
               </span>
@@ -159,37 +201,37 @@ export function ReportHistoryClient({
               </Badge>
             </div>
 
-            <div className="rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4 space-y-3">
+            <div className="rounded-xl border border-hairline bg-subtle p-4 space-y-3">
               <div>
-                <p className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+                <p className="text-[11px] font-semibold text-muted uppercase tracking-wider">
                   Tasks Assigned
                 </p>
-                <p className="mt-1 whitespace-pre-wrap text-[#172033]">
+                <p className="mt-1 whitespace-pre-wrap text-ink">
                   {selected.tasksAssigned}
                 </p>
               </div>
-              <div className="border-t border-[#E5E7EB] pt-3">
-                <p className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+              <div className="border-t border-hairline pt-3">
+                <p className="text-[11px] font-semibold text-muted uppercase tracking-wider">
                   Activities Performed
                 </p>
-                <p className="mt-1 whitespace-pre-wrap text-[#172033]">
+                <p className="mt-1 whitespace-pre-wrap text-ink">
                   {selected.activitiesPerformed}
                 </p>
               </div>
-              <div className="border-t border-[#E5E7EB] pt-3">
-                <p className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+              <div className="border-t border-hairline pt-3">
+                <p className="text-[11px] font-semibold text-muted uppercase tracking-wider">
                   Key Learnings
                 </p>
-                <p className="mt-1 whitespace-pre-wrap text-[#172033]">
+                <p className="mt-1 whitespace-pre-wrap text-ink">
                   {selected.keyLearnings}
                 </p>
               </div>
               {selected.additionalRemarks ? (
-                <div className="border-t border-[#E5E7EB] pt-3">
-                  <p className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+                <div className="border-t border-hairline pt-3">
+                  <p className="text-[11px] font-semibold text-muted uppercase tracking-wider">
                     Additional Remarks
                   </p>
-                  <p className="mt-1 whitespace-pre-wrap text-[#172033]">
+                  <p className="mt-1 whitespace-pre-wrap text-ink">
                     {selected.additionalRemarks}
                   </p>
                 </div>
@@ -198,7 +240,7 @@ export function ReportHistoryClient({
 
             {selected.documents.length > 0 ? (
               <div>
-                <p className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider mb-1.5">
+                <p className="text-[11px] font-semibold text-muted uppercase tracking-wider mb-1.5">
                   Supporting Attachments
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -208,7 +250,7 @@ export function ReportHistoryClient({
                       href={`/api/documents/${d.id}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] px-3 py-1.5 text-xs font-medium text-[#2563EB] hover:bg-[#EFF6FF]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA]"
                     >
                       <FileText className="h-3.5 w-3.5" />
                       {d.originalName}
@@ -219,22 +261,22 @@ export function ReportHistoryClient({
             ) : null}
 
             {selected.feedbacks.length > 0 ? (
-              <div className="border-t border-[#E5E7EB] pt-4 space-y-2">
-                <p className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+              <div className="border-t border-hairline pt-4 space-y-2">
+                <p className="text-[11px] font-semibold text-muted uppercase tracking-wider">
                   Faculty Feedback History
                 </p>
                 {selected.feedbacks.map((f) => (
                   <div
                     key={f.id}
-                    className="rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] p-3 text-xs"
+                    className="rounded-lg border border-hairline bg-subtle p-3 text-xs"
                   >
-                    <div className="flex items-center justify-between font-semibold text-[#172033]">
+                    <div className="flex items-center justify-between font-semibold text-ink">
                       <span>{f.adminName}</span>
-                      <span className="font-normal text-[#94A3B8]">
+                      <span className="font-normal text-dim tabular-nums">
                         {formatDateTime(f.createdAt)}
                       </span>
                     </div>
-                    <p className="mt-1 text-[#64748B]">{f.comment}</p>
+                    <p className="mt-1 text-muted">{f.comment}</p>
                   </div>
                 ))}
               </div>

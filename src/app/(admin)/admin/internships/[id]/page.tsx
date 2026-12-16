@@ -62,15 +62,15 @@ export default async function AdminInternshipDetailPage({
         <div className="space-y-1">
           <Link
             href="/admin/internships"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Internships
           </Link>
-          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#172033]">
+          <h1 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-ink">
             {internship.title}
           </h1>
-          <p className="text-xs text-[#64748B]">
+          <p className="text-xs text-muted">
             Submitted by {internship.leader.user.name} (
             {internship.leader.enrollmentNo ?? "—"}) ·{" "}
             {internship.academicYear.name} · {internship.semester.name}
@@ -88,42 +88,42 @@ export default async function AdminInternshipDetailPage({
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2 text-sm">
             <div>
-              <p className="text-xs text-[#64748B]">Role / Designation</p>
-              <p className="font-medium">{internship.role}</p>
+              <p className="text-xs text-muted">Role / Designation</p>
+              <p className="font-medium text-ink">{internship.role}</p>
             </div>
             <div>
-              <p className="text-xs text-[#64748B]">Type &amp; Mode</p>
-              <p className="font-medium">
+              <p className="text-xs text-muted">Type &amp; Mode</p>
+              <p className="font-medium text-ink">
                 {internship.type} · {internship.mode}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#64748B]">Stipend</p>
-              <p className="font-medium">
+              <p className="text-xs text-muted">Stipend</p>
+              <p className="font-medium text-ink tabular-nums">
                 {internship.stipendApplicable
                   ? formatCurrency(internship.stipendAmount?.toString())
                   : "Not Applicable"}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#64748B]">Chargeable</p>
-              <p className="font-medium">
+              <p className="text-xs text-muted">Chargeable</p>
+              <p className="font-medium text-ink tabular-nums">
                 {internship.isChargeable
                   ? `Yes (${formatCurrency(internship.chargesAmount?.toString())})`
                   : "No"}
               </p>
             </div>
             <div className="sm:col-span-2">
-              <p className="text-xs text-[#64748B]">Duration</p>
-              <p className="font-medium">
+              <p className="text-xs text-muted">Duration</p>
+              <p className="font-medium text-ink tabular-nums">
                 {formatDate(internship.startDate)} –{" "}
                 {formatDate(internship.endDate)} ({internship.durationDays} days /{" "}
                 {internship.durationWeeks} weeks)
               </p>
             </div>
             {internship.documents.length > 0 ? (
-              <div className="sm:col-span-2 pt-2 border-t border-[#E5E7EB]">
-                <p className="text-xs text-[#64748B] mb-1.5">
+              <div className="sm:col-span-2 pt-2 border-t border-hairline">
+                <p className="text-xs text-muted mb-1.5">
                   Uploaded Offer Letter / Documents
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -133,7 +133,7 @@ export default async function AdminInternshipDetailPage({
                       href={`/api/documents/${d.id}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] px-3 py-1.5 text-xs font-medium text-[#2563EB] hover:bg-[#EFF6FF]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA]"
                     >
                       <FileText className="h-3.5 w-3.5" />
                       {d.originalName}
@@ -150,39 +150,39 @@ export default async function AdminInternshipDetailPage({
             <CardTitle>Company Information</CardTitle>
             <Link
               href={`/admin/companies/${internship.company.id}`}
-              className="text-xs font-medium text-[#2563EB] hover:underline"
+              className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
             >
               Company Directory →
             </Link>
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2 text-sm">
             <div className="sm:col-span-2">
-              <p className="text-xs text-[#64748B]">Company Name</p>
-              <p className="font-medium">{internship.company.name}</p>
+              <p className="text-xs text-muted">Company Name</p>
+              <p className="font-medium text-ink">{internship.company.name}</p>
             </div>
             <div>
-              <p className="text-xs text-[#64748B]">Email</p>
-              <p className="font-medium">{internship.company.email}</p>
+              <p className="text-xs text-muted">Email</p>
+              <p className="font-medium text-ink">{internship.company.email}</p>
             </div>
             <div>
-              <p className="text-xs text-[#64748B]">Phone</p>
-              <p className="font-medium">{internship.company.phone}</p>
+              <p className="text-xs text-muted">Phone</p>
+              <p className="font-medium text-ink tabular-nums">{internship.company.phone}</p>
             </div>
             <div>
-              <p className="text-xs text-[#64748B]">Contact Person</p>
-              <p className="font-medium">
+              <p className="text-xs text-muted">Contact Person</p>
+              <p className="font-medium text-ink">
                 {internship.company.contactPerson ?? "—"}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#64748B]">Website</p>
-              <p className="font-medium truncate">
+              <p className="text-xs text-muted">Website</p>
+              <p className="font-medium text-ink truncate">
                 {internship.company.website ?? "—"}
               </p>
             </div>
             <div className="sm:col-span-2">
-              <p className="text-xs text-[#64748B]">Address</p>
-              <p className="font-medium">{internship.company.address}</p>
+              <p className="text-xs text-muted">Address</p>
+              <p className="font-medium text-ink">{internship.company.address}</p>
             </div>
           </CardContent>
         </Card>
@@ -192,20 +192,20 @@ export default async function AdminInternshipDetailPage({
         <CardHeader>
           <CardTitle>Team Members ({internship.members.length} / 6)</CardTitle>
         </CardHeader>
-        <CardContent className="divide-y divide-[#E5E7EB]">
+        <CardContent className="divide-y divide-hairline">
           {internship.members.map((m) => (
             <div
               key={m.id}
               className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3 first:pt-0 last:pb-0 text-sm"
             >
               <div>
-                <p className="font-medium text-[#172033]">
+                <p className="font-medium text-ink">
                   {m.fullName}{" "}
                   {m.isLeader ? (
-                    <span className="text-xs text-[#2563EB]">(Leader)</span>
+                    <span className="text-xs text-[#2563EB] dark:text-[#60A5FA]">(Leader)</span>
                   ) : null}
                 </p>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-muted">
                   {m.enrollmentNo} · {m.email} · {m.semesterLabel} ·{" "}
                   {m.assignedRole}
                 </p>
@@ -236,23 +236,23 @@ export default async function AdminInternshipDetailPage({
         </CardHeader>
         <CardContent>
           {auditHistory.length === 0 ? (
-            <p className="text-sm text-[#64748B]">No audit entries yet.</p>
+            <p className="text-sm text-muted">No audit entries yet.</p>
           ) : (
-            <div className="divide-y divide-[#E5E7EB]">
+            <div className="divide-y divide-hairline">
               {auditHistory.map((log) => (
                 <div
                   key={log.id}
                   className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
                 >
                   <div>
-                    <span className="font-semibold text-[#172033]">
+                    <span className="font-semibold text-ink">
                       {log.action.replaceAll("_", " ")}
                     </span>{" "}
-                    <span className="text-[#64748B]">
+                    <span className="text-muted">
                       by {log.actor?.name ?? "System"} ({log.actor?.email ?? "—"})
                     </span>
                   </div>
-                  <span className="text-[#94A3B8]">
+                  <span className="text-dim tabular-nums">
                     {formatDateTime(log.createdAt)}
                   </span>
                 </div>

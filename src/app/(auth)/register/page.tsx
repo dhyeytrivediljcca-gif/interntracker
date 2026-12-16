@@ -44,17 +44,17 @@ export default function RegisterPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg font-semibold text-[#172033]">
+        <h1 className="text-lg font-semibold text-ink">
           Student Registration
         </h1>
-        <p className="mt-0.5 text-xs text-[#64748B]">
+        <p className="mt-0.5 text-xs text-muted">
           Create your InternTracker student account to register internships and
           submit weekly reports.
         </p>
       </div>
 
       {serverError ? (
-        <div className="flex items-start gap-2.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545]">
+        <div className="flex items-start gap-2.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545] dark:border-[#EF4444]/30 dark:bg-[#DC3545]/15 dark:text-[#F87171]">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <span>{serverError}</span>
         </div>
@@ -127,11 +127,11 @@ export default function RegisterPage() {
         </Button>
       </form>
 
-      <p className="text-center text-xs text-[#64748B]">
+      <p className="text-center text-xs text-muted">
         Already registered?{" "}
         <Link
           href="/login"
-          className="font-medium text-[#2563EB] hover:underline"
+          className="font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
         >
           Sign in
         </Link>

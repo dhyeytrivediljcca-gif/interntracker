@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import { MetricCounter } from "@/components/shared/metric-counter";
 import { cn } from "@/lib/utils/cn";
 
 export function StatCard({
@@ -15,38 +16,42 @@ export function StatCard({
   tone?: "default" | "blue" | "green" | "red";
 }) {
   const iconToneClasses = {
-    default: "bg-[#F8FAFC] text-[#475569] border-[#E5E7EB]",
-    blue: "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]/70",
-    green: "bg-[#ECFDF5] text-[#16A36A] border-[#BBF7D0]/70",
-    red: "bg-[#FEF2F2] text-[#DC3545] border-[#FECACA]/70",
+    default:
+      "bg-subtle text-muted border-hairline",
+    blue:
+      "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]/80 dark:bg-[#2563EB]/15 dark:text-[#60A5FA] dark:border-[#3B82F6]/30",
+    green:
+      "bg-[#ECFDF5] text-[#16A36A] border-[#BBF7D0]/80 dark:bg-[#16A36A]/15 dark:text-[#4ADE80] dark:border-[#22C55E]/30",
+    red:
+      "bg-[#FEF2F2] text-[#DC3545] border-[#FECACA]/80 dark:bg-[#DC3545]/15 dark:text-[#F87171] dark:border-[#EF4444]/30",
   }[tone];
 
   const accentBar = {
-    default: "bg-[#E5E7EB]",
+    default: "bg-hairline",
     blue: "bg-[#2563EB]",
     green: "bg-[#16A36A]",
     red: "bg-[#DC3545]",
   }[tone];
 
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-[#E5E7EB] bg-white p-3.5 sm:p-4 shadow-[0_1px_2px_rgba(23,32,51,0.04),0_4px_12px_-4px_rgba(23,32,51,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD5E1] hover:shadow-[0_2px_6px_rgba(23,32,51,0.05),0_12px_24px_-8px_rgba(37,99,235,0.09)]">
+    <div className="group relative overflow-hidden rounded-xl border border-hairline bg-surface p-4 shadow-[var(--shadow-card)] transition-[border-color,box-shadow,background-color] duration-200 hover:border-hairline-strong hover:shadow-[var(--shadow-card-hover)]">
       <div
         aria-hidden="true"
-        className={cn("absolute inset-x-0 top-0 h-[2px] opacity-80", accentBar)}
+        className={cn("absolute inset-x-0 top-0 h-[1.5px] opacity-85", accentBar)}
       />
       <div className="flex items-start justify-between gap-2.5">
         <div className="min-w-0">
-          <p className="text-[11px] font-medium text-[#64748B] truncate">
+          <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-muted truncate">
             {label}
           </p>
-          <p className="mt-1 text-xl font-semibold tracking-[-0.02em] text-[#172033] tabular-nums">
-            {value}
+          <p className="mt-1.5 text-2xl font-semibold tracking-[-0.03em] text-ink tabular-nums">
+            <MetricCounter value={value} />
           </p>
         </div>
         {Icon ? (
           <div
             className={cn(
-              "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-transform duration-200 group-hover:scale-105",
+              "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors duration-200",
               iconToneClasses
             )}
           >
@@ -55,7 +60,7 @@ export function StatCard({
         ) : null}
       </div>
       {hint ? (
-        <p className="mt-1.5 text-[11px] text-[#64748B] truncate">{hint}</p>
+        <p className="mt-2 text-[11px] text-muted truncate">{hint}</p>
       ) : null}
     </div>
   );

@@ -10,36 +10,42 @@ import { Reveal } from "@/components/landing/reveal";
 
 const FEATURES = [
   {
+    code: "01",
     icon: ClipboardCheck,
     title: "Student Internship Registration",
     description:
       "Students can register internships and submit company and internship details.",
   },
   {
+    code: "02",
     icon: Users,
     title: "Team Management",
     description:
       "Organize internship teams and manage team members with invitation confirmations.",
   },
   {
+    code: "03",
     icon: FileText,
     title: "Weekly Progress Reports",
     description:
       "Students can document tasks, activities, learnings, and weekly achievements.",
   },
   {
+    code: "04",
     icon: LayoutDashboard,
     title: "Administrative Dashboard",
     description:
       "Administrators can monitor student internship activities from one place.",
   },
   {
+    code: "05",
     icon: BarChart3,
     title: "Analytics and Monitoring",
     description:
       "View internship statistics, company-wise student information, and reporting status.",
   },
   {
+    code: "06",
     icon: Layers,
     title: "Centralized Management",
     description:
@@ -49,41 +55,53 @@ const FEATURES = [
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="py-12 sm:py-16 bg-white border-y border-[#E5E7EB]">
+    <section
+      id="features"
+      className="py-12 sm:py-16 bg-surface border-y border-hairline"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <Reveal className="max-w-xl mx-auto text-center space-y-2.5 mb-8 sm:mb-10">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
+        <Reveal className="max-w-xl space-y-2 mb-8">
+          <p className="text-[11px] font-mono font-medium uppercase tracking-[0.08em] text-[#2563EB] dark:text-[#60A5FA]">
             Platform Capabilities
           </p>
-          <h2 className="text-xl sm:text-3xl font-bold text-[#172033]">
+          <h2 className="text-xl sm:text-[28px] font-semibold tracking-[-0.025em] text-ink">
             Everything You Need to Manage Internships.
           </h2>
-          <p className="text-xs sm:text-sm text-[#64748B]">
+          <p className="text-xs sm:text-sm text-muted leading-relaxed">
             Purpose-built workflows for both college students and internship
             coordinators.
           </p>
         </Reveal>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((feature, index) => {
-            const Icon = feature.icon;
-            return (
-              <Reveal key={feature.title} delayMs={index * 60}>
-                <div className="group h-full rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-[0_1px_2px_rgba(23,32,51,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BFDBFE] hover:shadow-[0_10px_28px_-12px_rgba(37,99,235,0.22)]">
-                  <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB] transition-colors group-hover:bg-[#2563EB] group-hover:text-white">
-                    <Icon className="h-4 w-4" />
+        {/* Precision Hairline Bento Grid */}
+        <Reveal delayMs={60}>
+          <div className="rounded-2xl border border-hairline bg-hairline grid gap-px sm:grid-cols-2 lg:grid-cols-3 overflow-hidden shadow-[var(--shadow-card)]">
+            {FEATURES.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <div
+                  key={feature.title}
+                  className="group bg-surface p-5 sm:p-6 transition-colors duration-150 hover:bg-subtle"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex h-8.5 w-8.5 items-center justify-center rounded-lg border border-hairline bg-subtle text-[#2563EB] dark:text-[#60A5FA] transition-colors group-hover:border-[#BFDBFE] group-hover:bg-[#EFF6FF] dark:group-hover:border-[#3B82F6]/30 dark:group-hover:bg-[#2563EB]/15">
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <span className="font-mono text-[11px] text-dim group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">
+                      {feature.code}
+                    </span>
                   </div>
-                  <h3 className="text-sm font-semibold text-[#172033]">
+                  <h3 className="text-sm font-semibold text-ink">
                     {feature.title}
                   </h3>
-                  <p className="mt-1.5 text-xs sm:text-[13px] text-[#64748B] leading-relaxed">
+                  <p className="mt-1.5 text-xs sm:text-[13px] text-muted leading-relaxed">
                     {feature.description}
                   </p>
                 </div>
-              </Reveal>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

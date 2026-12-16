@@ -62,28 +62,28 @@ function LoginForm() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg font-semibold text-[#172033]">Sign in</h1>
-        <p className="mt-0.5 text-xs text-[#64748B]">
+        <h1 className="text-lg font-semibold text-ink">Sign in</h1>
+        <p className="mt-0.5 text-xs text-muted">
           Enter your college credentials to access your portal.
         </p>
       </div>
 
       {registered ? (
-        <div className="flex items-start gap-2.5 rounded-lg border border-[#BBF7D0] bg-[#ECFDF5] p-3 text-xs text-[#16A36A]">
+        <div className="flex items-start gap-2.5 rounded-lg border border-[#BBF7D0] bg-[#ECFDF5] p-3 text-xs text-[#16A36A] dark:border-[#22C55E]/30 dark:bg-[#16A36A]/15 dark:text-[#4ADE80]">
           <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
           <span>Account created successfully. Please sign in below.</span>
         </div>
       ) : null}
 
       {verified === "success" ? (
-        <div className="flex items-start gap-2.5 rounded-lg border border-[#BBF7D0] bg-[#ECFDF5] p-3 text-xs text-[#16A36A]">
+        <div className="flex items-start gap-2.5 rounded-lg border border-[#BBF7D0] bg-[#ECFDF5] p-3 text-xs text-[#16A36A] dark:border-[#22C55E]/30 dark:bg-[#16A36A]/15 dark:text-[#4ADE80]">
           <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
           <span>Email verified successfully.</span>
         </div>
       ) : null}
 
       {serverError ? (
-        <div className="flex items-start gap-2.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545]">
+        <div className="flex items-start gap-2.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545] dark:border-[#EF4444]/30 dark:bg-[#DC3545]/15 dark:text-[#F87171]">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <span>{serverError}</span>
         </div>
@@ -137,11 +137,11 @@ function LoginForm() {
         </Button>
       </form>
 
-      <p className="text-center text-xs text-[#64748B]">
+      <p className="text-center text-xs text-muted">
         New student?{" "}
         <Link
           href="/register"
-          className="font-medium text-[#2563EB] hover:underline"
+          className="font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
         >
           Create a student account
         </Link>
@@ -152,7 +152,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse bg-[#F8FAFC] rounded-lg" />}>
+    <Suspense fallback={<div className="h-64 animate-pulse bg-subtle rounded-lg" />}>
       <LoginForm />
     </Suspense>
   );

@@ -1,10 +1,99 @@
 "use client";
 
-import { useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import * as React from "react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 
+export const Dialog = DialogPrimitive.Root;
+export const DialogTrigger = DialogPrimitive.Trigger;
+export const DialogClose = DialogPrimitive.Close;
+export const DialogPortal = DialogPrimitive.Portal;
+
+export const DialogOverlay = React.forwardRef<
+  React.ComponentRef<typeof DialogPrimitive.Overlay>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Overlay
+    ref={ref}
+    className={cn(
+      "fixed inset-0 z-50 bg-[#0F172A]/40 dark:bg-[#020617]/75 backdrop-blur-[2px] transition-opacity duration-150",
+      className
+    )}
+    {...props}
+  />
+));
+DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
+
+export const DialogContent = React.forwardRef<
+  React.ComponentRef<typeof DialogPrimitive.Content>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
+>(({ className, children, ...props }, ref) => (
+  <DialogPortal>
+    <DialogOverlay />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
+      <DialogPrimitive.Content
+        ref={ref}
+        data-lenis-prevent
+        className={cn(
+          "relative z-10 w-full rounded-2xl border border-hairline glass-overlay text-ink max-h-[92vh] flex flex-col overflow-hidden focus:outline-none",
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </DialogPrimitive.Content>
+    </div>
+  </DialogPortal>
+));
+DialogContent.displayName = DialogPrimitive.Content.displayName;
+
+export function DialogHeader({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      className={cn(
+        "flex items-start justify-between gap-4 border-b border-hairline px-5 py-3.5 bg-surface/65",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+export const DialogTitle = React.forwardRef<
+  React.ComponentRef<typeof DialogPrimitive.Title>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Title
+    ref={ref}
+    className={cn(
+      "text-[15px] font-semibold tracking-[-0.02em] text-ink truncate",
+      className
+    )}
+    {...props}
+  />
+));
+DialogTitle.displayName = DialogPrimitive.Title.displayName;
+
+export const DialogDescription = React.forwardRef<
+  React.ComponentRef<typeof DialogPrimitive.Description>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Description
+    ref={ref}
+    className={cn("mt-0.5 text-xs text-muted truncate", className)}
+    {...props}
+  />
+));
+DialogDescription.displayName = DialogPrimitive.Description.displayName;
+
+/**
+ * Drop-in accessible modal preserving existing InternTrack prop contract,
+ * powered by Radix Dialog focus management and nested scroll protection.
+ */
 export function ModalDialog({
   open,
   onClose,
@@ -20,66 +109,25 @@ export function ModalDialog({
   maxWidth?: string;
   children: React.ReactNode;
 }) {
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
-
   return (
-    <AnimatePresence>
-      {open ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={title}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-        >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.16 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-[#172033]/45 backdrop-blur-[2px]"
-          />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 8 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className={cn(
-              "relative z-10 w-full rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_24px_60px_-15px_rgba(23,32,51,0.22)] max-h-[92vh] flex flex-col overflow-hidden",
-              maxWidth
-            )}
+    <Dialog open={open} onOpenChange={(nextOpen) => (!nextOpen ? onClose() : undefined)}>
+      <DialogContent className={maxWidth}>
+        <DialogHeader>
+          <div className="min-w-0">
+            <DialogTitle>{title}</DialogTitle>
+            {subtitle ? <DialogDescription>{subtitle}</DialogDescription> : null}
+          </div>
+          <DialogClose
+            aria-label="Close modal"
+            className="inline-flex h-9 w-9 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40 transition-colors cursor-pointer"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#E5E7EB] px-5 py-3.5 bg-white">
-              <div className="min-w-0">
-                <h2 className="text-[15px] font-semibold text-[#172033] truncate">
-                  {title}
-                </h2>
-                {subtitle ? (
-                  <p className="mt-0.5 text-xs text-[#64748B] truncate">
-                    {subtitle}
-                  </p>
-                ) : null}
-              </div>
-              <button
-                type="button"
-                aria-label="Close modal"
-                onClick={onClose}
-                className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#172033] transition-colors cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="overflow-y-auto p-5">{children}</div>
-          </motion.div>
+            <X className="h-4 w-4" />
+          </DialogClose>
+        </DialogHeader>
+        <div data-lenis-prevent className="overflow-y-auto p-5">
+          {children}
         </div>
-      ) : null}
-    </AnimatePresence>
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -67,7 +67,7 @@ export function NotificationsClient({
       <CardHeader className="flex-row items-center justify-between gap-4">
         <div>
           <CardTitle>Notifications</CardTitle>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-muted mt-0.5">
             {unreadCount} unread updates
           </p>
         </div>
@@ -92,7 +92,7 @@ export function NotificationsClient({
             description="Status updates for internship approvals, team invitations, and weekly reports will appear here."
           />
         ) : (
-          <div className="divide-y divide-[#E5E7EB]">
+          <div className="divide-y divide-hairline">
             {items.map((item) => (
               <div
                 key={item.id}
@@ -105,15 +105,15 @@ export function NotificationsClient({
                     {!item.isRead ? (
                       <span className="h-2 w-2 rounded-full bg-[#2563EB]" />
                     ) : null}
-                    <p className="text-[13px] font-semibold text-[#172033]">
+                    <p className="text-[13px] font-semibold text-ink">
                       {item.title}
                     </p>
                     <Badge dot tone={item.isRead ? "neutral" : "info"}>
                       {item.type.replaceAll("_", " ")}
                     </Badge>
                   </div>
-                  <p className="text-xs text-[#64748B]">{item.message}</p>
-                  <p className="text-xs text-[#94A3B8]">
+                  <p className="text-xs text-muted">{item.message}</p>
+                  <p className="text-xs text-dim">
                     {formatDateTime(item.createdAt)}
                   </p>
                 </div>
@@ -121,7 +121,7 @@ export function NotificationsClient({
                   {item.linkUrl ? (
                     <Link
                       href={item.linkUrl}
-                      className="inline-flex h-8 items-center rounded-md border border-[#E5E7EB] px-3 text-xs font-medium text-[#2563EB] hover:bg-[#EFF6FF]"
+                      className="inline-flex h-8 items-center rounded-md border border-hairline bg-surface px-3 text-xs font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA] transition-colors"
                     >
                       Open
                     </Link>

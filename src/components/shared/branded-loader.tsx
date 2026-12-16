@@ -288,7 +288,7 @@ export function BrandedLoader() {
           aria-live="polite"
           aria-label="Loading InternTrack"
           style={{ clipPath: "inset(0% 0% 0% 0%)" }}
-          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white px-6 ${
+          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-canvas px-6 ${
             isExiting ? "pointer-events-none" : ""
           }`}
         >
@@ -306,7 +306,7 @@ export function BrandedLoader() {
             {/* Exact Original InternTracker Logo Asset */}
             <div
               ref={logoGroupRef}
-              className="relative w-[190px] sm:w-[230px] md:w-[260px] aspect-[965/199] select-none"
+              className="relative w-[190px] sm:w-[230px] md:w-[260px] aspect-[965/199] select-none bg-transparent"
             >
               {/* Layer 1: Geometric Icon Reveal */}
               <div
@@ -320,7 +320,7 @@ export function BrandedLoader() {
                   fill
                   priority
                   sizes="(max-width: 640px) 220px, (max-width: 768px) 280px, 320px"
-                  className="object-contain"
+                  className="object-contain dark:brightness-125"
                 />
               </div>
 
@@ -337,7 +337,33 @@ export function BrandedLoader() {
                   fill
                   priority
                   sizes="(max-width: 640px) 220px, (max-width: 768px) 280px, 320px"
-                  className="object-contain"
+                  className="object-contain dark:hidden"
+                />
+                <Image
+                  src="/images/interntracker-logo.png"
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 220px, (max-width: 768px) 280px, 320px"
+                  style={{
+                    clipPath:
+                      "polygon(0% 0%, 23% 0%, 23% 100%, 57.5% 100%, 57.5% 41%, 56.5% 41%, 56.5% 0%, 100% 0%, 100% 100%, 0% 100%)",
+                  }}
+                  className="hidden dark:block object-contain brightness-125 saturate-110"
+                />
+                <Image
+                  src="/images/interntracker-logo.png"
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 220px, (max-width: 768px) 280px, 320px"
+                  style={{
+                    clipPath:
+                      "polygon(23% 0%, 56.5% 0%, 56.5% 41%, 57.5% 41%, 57.5% 100%, 23% 100%)",
+                  }}
+                  className="hidden dark:block object-contain brightness-0 invert"
                 />
               </div>
             </div>
@@ -345,7 +371,7 @@ export function BrandedLoader() {
             {/* Minimal Progress Track (Blue dominant, subtle Red leading accent) */}
             <div
               ref={progressTrackRef}
-              className="mt-7 h-[3px] w-44 sm:w-56 overflow-hidden rounded-full bg-[#E5E7EB] opacity-0"
+              className="mt-7 h-[3px] w-44 sm:w-56 overflow-hidden rounded-full bg-hairline opacity-0"
             >
               <div
                 ref={progressFillRef}
@@ -370,7 +396,7 @@ export function BrandedLoader() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -3 }}
                   transition={{ duration: 0.16 }}
-                  className="text-xs font-medium tracking-[0.01em] text-[#64748B]"
+                  className="text-xs font-medium tracking-[0.01em] text-muted"
                 >
                   {statusLabel}
                 </motion.p>

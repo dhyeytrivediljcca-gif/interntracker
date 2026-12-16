@@ -65,16 +65,16 @@ function ResetPasswordForm() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg font-semibold text-[#172033]">
+        <h1 className="text-lg font-semibold text-ink">
           Reset Password
         </h1>
-        <p className="mt-0.5 text-xs text-[#64748B]">
+        <p className="mt-0.5 text-xs text-muted">
           Choose a strong new password for your account.
         </p>
       </div>
 
       {serverError ? (
-        <div className="flex items-start gap-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545]">
+        <div className="flex items-start gap-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545] dark:border-[#EF4444]/30 dark:bg-[#DC3545]/15 dark:text-[#F87171]">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <span>{serverError}</span>
         </div>
@@ -126,7 +126,7 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<div className="h-56 animate-pulse bg-[#F8FAFC] rounded-lg" />}>
+    <Suspense fallback={<div className="h-56 animate-pulse bg-subtle rounded-lg" />}>
       <ResetPasswordForm />
     </Suspense>
   );

@@ -6,8 +6,7 @@ import { FeaturesSection } from "@/components/landing/features-section";
 import { HeroSection } from "@/components/landing/hero-section";
 import { HowItWorksSection } from "@/components/landing/how-it-works";
 import { LandingNavbar } from "@/components/landing/navbar";
-import { ProblemSolutionSection } from "@/components/landing/problem-solution";
-import { ProductPreviewSection } from "@/components/landing/product-preview";
+import { MarqueeStrip } from "@/components/landing/marquee-strip";
 import { auth } from "@/lib/auth/auth";
 import { isAdminRole } from "@/lib/permissions";
 
@@ -23,8 +22,10 @@ export const metadata: Metadata = {
     siteName: "InternTracker",
     images: [
       {
-        url: "/images/interntracker-logo.png",
-        alt: "InternTracker logo",
+        url: "/images/og-interntracker.png",
+        width: 1200,
+        height: 630,
+        alt: "InternTracker — College Internship Management & Tracking Platform",
       },
     ],
   },
@@ -39,15 +40,14 @@ export default async function HomePage() {
     : null;
 
   return (
-    <div className="min-h-screen bg-canvas text-ink flex flex-col">
+    <div className="min-h-screen bg-[#FFFDF5] text-[#1E293B] flex flex-col">
       <LandingNavbar portalHref={portalHref} />
       <main className="flex-1">
         <HeroSection portalHref={portalHref} />
-        <ProblemSolutionSection />
+        <MarqueeStrip />
         <FeaturesSection />
         <HowItWorksSection />
         <BenefitsSection portalHref={portalHref} />
-        <ProductPreviewSection />
         <FaqSection />
       </main>
       <FinalCtaAndFooter portalHref={portalHref} />

@@ -16,13 +16,15 @@ export const SITE_CONFIG = {
 
 export const DESIGN_TOKENS = {
   white: "#FFFFFF",
-  primaryBlue: "#2563EB",
-  accentRed: "#DC3545",
-  background: "#F5F7FA",
-  darkText: "#172033",
+  primaryViolet: "#7C3AED",
+  accentViolet: "#8B5CF6",
+  accentPink: "#F472B6",
+  accentAmber: "#FBBF24",
+  accentMint: "#34D399",
+  background: "#FFFDF5",
+  foreground: "#1E293B",
   secondaryText: "#64748B",
-  successGreen: "#16A36A",
-  border: "#E5E7EB",
+  border: "#E2E8F0",
 } as const;
 
 /**

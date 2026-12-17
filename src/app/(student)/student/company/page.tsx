@@ -26,7 +26,7 @@ export default async function StudentCompanyPage() {
         action={
           <Link
             href="/student/internship"
-            className="inline-flex h-9 items-center rounded-lg bg-[#2563EB] px-4 text-xs font-medium text-white hover:bg-[#1D4ED8]"
+            className="inline-flex min-h-11 sm:min-h-9 items-center rounded-full border-2 border-[#1E293B] bg-[#7C3AED] px-4 font-heading text-xs font-bold text-white shadow-[2px_2px_0_#1E293B] hover:bg-[#6D28D9]"
           >
             Register Internship
           </Link>
@@ -98,7 +98,7 @@ export default async function StudentCompanyPage() {
                       href={company.website}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                      className="font-semibold text-[#7C3AED] hover:underline"
                     >
                       {company.website}
                     </a>
@@ -155,7 +155,7 @@ export default async function StudentCompanyPage() {
             <div className="pt-2 border-t border-hairline">
               <Link
                 href="/student/internship"
-                className="font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                className="font-bold text-[#7C3AED] hover:underline"
               >
                 Open Internship Details →
               </Link>

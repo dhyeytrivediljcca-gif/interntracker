@@ -3,7 +3,10 @@ import { cn } from "@/lib/utils/cn";
 export function Skeleton({ className }: { className?: string }) {
   return (
     <div
-      className={cn("animate-pulse rounded-lg bg-subtle dark:bg-elevated", className)}
+      className={cn(
+        "animate-pulse rounded-[8px] border border-[#E2E8F0] bg-[#F1F5F9]",
+        className
+      )}
     />
   );
 }

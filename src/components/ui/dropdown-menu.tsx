@@ -18,7 +18,7 @@ export const DropdownMenuContent = React.forwardRef<
       sideOffset={sideOffset}
       data-lenis-prevent
       className={cn(
-        "z-50 min-w-[220px] overflow-hidden rounded-xl border border-hairline glass-overlay p-1.5 text-ink focus:outline-none",
+        "z-50 min-w-[220px] overflow-hidden rounded-[16px] border-2 border-[#1E293B] bg-white p-1.5 text-[#1E293B] shadow-[4px_4px_0_#1E293B] focus:outline-none",
         className
       )}
       {...props}
@@ -33,7 +33,7 @@ export const DropdownMenuLabel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Label
     ref={ref}
-    className={cn("px-2.5 py-2 text-xs font-semibold text-ink", className)}
+    className={cn("px-2.5 py-2 font-heading text-xs font-bold text-[#1E293B]", className)}
     {...props}
   />
 ));
@@ -46,7 +46,7 @@ export const DropdownMenuItem = React.forwardRef<
   <DropdownMenuPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex min-h-[38px] sm:min-h-[34px] cursor-pointer select-none items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-ink outline-none transition-colors focus:bg-subtle focus:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex min-h-[40px] sm:min-h-[36px] cursor-pointer select-none items-center gap-2 rounded-[8px] px-2.5 py-1.5 text-[13px] font-medium text-[#1E293B] outline-none transition-colors focus:bg-[#FBBF24] focus:text-[#1E293B] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     {...props}
@@ -60,7 +60,7 @@ export const DropdownMenuSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Separator
     ref={ref}
-    className={cn("my-1 h-px bg-hairline", className)}
+    className={cn("my-1.5 h-[2px] bg-[#E2E8F0]", className)}
     {...props}
   />
 ));

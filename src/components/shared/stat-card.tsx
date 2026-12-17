@@ -15,52 +15,39 @@ export function StatCard({
   icon?: LucideIcon;
   tone?: "default" | "blue" | "green" | "red";
 }) {
-  const iconToneClasses = {
-    default:
-      "bg-subtle text-muted border-hairline",
-    blue:
-      "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]/80 dark:bg-[#2563EB]/15 dark:text-[#60A5FA] dark:border-[#3B82F6]/30",
-    green:
-      "bg-[#ECFDF5] text-[#16A36A] border-[#BBF7D0]/80 dark:bg-[#16A36A]/15 dark:text-[#4ADE80] dark:border-[#22C55E]/30",
-    red:
-      "bg-[#FEF2F2] text-[#DC3545] border-[#FECACA]/80 dark:bg-[#DC3545]/15 dark:text-[#F87171] dark:border-[#EF4444]/30",
-  }[tone];
-
-  const accentBar = {
-    default: "bg-hairline",
-    blue: "bg-[#2563EB]",
-    green: "bg-[#16A36A]",
-    red: "bg-[#DC3545]",
+  const iconShapeClasses = {
+    default: "bg-[#FBBF24] text-[#1E293B]",
+    blue: "bg-[#8B5CF6] text-white",
+    green: "bg-[#34D399] text-[#1E293B]",
+    red: "bg-[#F472B6] text-[#1E293B]",
   }[tone];
 
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-hairline bg-surface p-4 shadow-[var(--shadow-card)] transition-[border-color,box-shadow,background-color] duration-200 hover:border-hairline-strong hover:shadow-[var(--shadow-card-hover)]">
-      <div
-        aria-hidden="true"
-        className={cn("absolute inset-x-0 top-0 h-[1.5px] opacity-85", accentBar)}
-      />
+    <div className="rounded-[16px] border-2 border-[#1E293B] bg-white p-4 shadow-[2px_2px_0_#E2E8F0] sm:shadow-[4px_4px_0_#E2E8F0]">
       <div className="flex items-start justify-between gap-2.5">
         <div className="min-w-0">
-          <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-muted truncate">
+          <p className="font-heading text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748B] truncate">
             {label}
           </p>
-          <p className="mt-1.5 text-2xl font-semibold tracking-[-0.03em] text-ink tabular-nums">
+          <p className="mt-1.5 font-heading text-2xl font-extrabold tracking-[-0.03em] text-[#1E293B] tabular-nums">
             <MetricCounter value={value} />
           </p>
         </div>
         {Icon ? (
           <div
             className={cn(
-              "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors duration-200",
-              iconToneClasses
+              "flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border-2 border-[#1E293B] shadow-[2px_2px_0_#1E293B]",
+              iconShapeClasses
             )}
           >
-            <Icon className="h-3.5 w-3.5" />
+            <Icon className="h-4 w-4" strokeWidth={2.5} />
           </div>
         ) : null}
       </div>
       {hint ? (
-        <p className="mt-2 text-[11px] text-muted truncate">{hint}</p>
+        <p className="mt-2 text-[12px] font-medium text-[#64748B] truncate">
+          {hint}
+        </p>
       ) : null}
     </div>
   );

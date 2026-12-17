@@ -42,12 +42,12 @@ export interface AnalyticsChartsData {
 }
 
 const TOOLTIP_STYLE = {
-  backgroundColor: "var(--bg-surface)",
-  border: "1px solid var(--border)",
-  borderRadius: "10px",
-  boxShadow: "var(--shadow-float)",
+  backgroundColor: "#FFFFFF",
+  border: "2px solid #1E293B",
+  borderRadius: "12px",
+  boxShadow: "4px 4px 0 #1E293B",
   fontSize: "12px",
-  color: "var(--text-primary)",
+  color: "#1E293B",
 };
 
 function EmptyChart({ message }: { message: string }) {
@@ -89,8 +89,11 @@ export function AnalyticsChartsGrid({ data }: { data: AnalyticsChartsData }) {
                     stroke="var(--bg-surface)"
                     strokeWidth={2}
                   >
-                    {data.paidVsUnpaid.map((entry) => (
-                      <Cell key={entry.name} fill={entry.color} />
+                    {data.paidVsUnpaid.map((entry, idx) => (
+                      <Cell
+                        key={entry.name}
+                        fill={idx === 0 ? "#7C3AED" : "#F472B6"}
+                      />
                     ))}
                   </Pie>
                   <Tooltip contentStyle={TOOLTIP_STYLE} />
@@ -133,7 +136,7 @@ export function AnalyticsChartsGrid({ data }: { data: AnalyticsChartsData }) {
                   <Bar
                     dataKey="count"
                     name="Internships"
-                    fill="#2563EB"
+                    fill="#7C3AED"
                     radius={[6, 6, 0, 0]}
                     maxBarSize={42}
                   />
@@ -182,7 +185,7 @@ export function AnalyticsChartsGrid({ data }: { data: AnalyticsChartsData }) {
                   <Bar
                     dataKey="students"
                     name="Students"
-                    fill="#16A36A"
+                    fill="#34D399"
                     radius={[0, 6, 6, 0]}
                     maxBarSize={22}
                   />
@@ -224,7 +227,7 @@ export function AnalyticsChartsGrid({ data }: { data: AnalyticsChartsData }) {
                   <Bar
                     dataKey="count"
                     name="Internships"
-                    fill="#2563EB"
+                    fill="#F472B6"
                     radius={[6, 6, 0, 0]}
                     maxBarSize={42}
                   />
@@ -267,10 +270,10 @@ export function AnalyticsChartsGrid({ data }: { data: AnalyticsChartsData }) {
                     type="monotone"
                     dataKey="rate"
                     name="Compliance (%)"
-                    stroke="#2563EB"
-                    strokeWidth={2.25}
-                    dot={{ r: 3.5, fill: "#2563EB", strokeWidth: 0 }}
-                    activeDot={{ r: 5 }}
+                    stroke="#7C3AED"
+                    strokeWidth={2.5}
+                    dot={{ r: 4, fill: "#FBBF24", stroke: "#1E293B", strokeWidth: 2 }}
+                    activeDot={{ r: 6, fill: "#7C3AED" }}
                   />
                 </LineChart>
               </ResponsiveContainer>

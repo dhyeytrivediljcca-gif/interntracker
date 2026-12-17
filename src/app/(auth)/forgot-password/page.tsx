@@ -60,25 +60,25 @@ export default function ForgotPasswordPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg font-semibold text-ink">
+        <h1 className="font-heading text-[24px] font-extrabold text-[#1E293B]">
           Forgot Password
         </h1>
-        <p className="mt-0.5 text-xs text-muted">
+        <p className="mt-1 text-[13px] font-medium text-[#64748B]">
           Enter your registered email address and we will send a password reset
           link.
         </p>
       </div>
 
       {statusMessage ? (
-        <div className="space-y-2 rounded-lg border border-[#BBF7D0] bg-[#ECFDF5] p-3 text-xs text-[#16A36A] dark:border-[#22C55E]/30 dark:bg-[#16A36A]/15 dark:text-[#4ADE80]">
+        <div className="space-y-2 rounded-[12px] border-2 border-[#1E293B] bg-[#34D399]/25 p-3 text-xs font-medium text-[#1E293B]">
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#059669]" strokeWidth={2.5} />
             <span>{statusMessage}</span>
           </div>
           {devPreviewUrl ? (
-            <p className="break-all text-ink">
+            <p className="break-all text-[#1E293B]">
               Development Reset Link:{" "}
-              <Link href={devPreviewUrl} className="text-[#2563EB] dark:text-[#60A5FA] underline">
+              <Link href={devPreviewUrl} className="font-bold text-[#7C3AED] underline">
                 {devPreviewUrl}
               </Link>
             </p>
@@ -87,8 +87,8 @@ export default function ForgotPasswordPage() {
       ) : null}
 
       {errorMessage ? (
-        <div className="flex items-start gap-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545] dark:border-[#EF4444]/30 dark:bg-[#DC3545]/15 dark:text-[#F87171]">
-          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2 rounded-[12px] border-2 border-[#1E293B] bg-[#FFE4E6] p-3 text-xs font-semibold text-[#E11D48]">
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" strokeWidth={2.5} />
           <span>{errorMessage}</span>
         </div>
       ) : null}
@@ -103,27 +103,27 @@ export default function ForgotPasswordPage() {
             {...register("email")}
           />
           {errors.email ? (
-            <p className="text-xs text-[#DC3545]">{errors.email.message}</p>
+            <p className="text-xs font-semibold text-[#E11D48]">{errors.email.message}</p>
           ) : null}
         </div>
 
         <Button type="submit" className="w-full" disabled={isSubmitting}>
           {isSubmitting ? (
-            <>
+            <span className="inline-flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin" />
               Sending...
-            </>
+            </span>
           ) : (
             "Send Reset Link"
           )}
         </Button>
       </form>
 
-      <p className="text-center text-xs text-muted">
+      <p className="text-center text-xs font-medium text-[#64748B]">
         Remembered your password?{" "}
         <Link
           href="/login"
-          className="font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+          className="font-bold text-[#7C3AED] hover:underline"
         >
           Back to Sign In
         </Link>

@@ -16,7 +16,7 @@ export const PasswordInput = React.forwardRef<
       <Input
         ref={ref}
         type={visible ? "text" : "password"}
-        className={cn("pr-9", className)}
+        className={cn("pr-11", className)}
         {...props}
       />
       <button
@@ -25,12 +25,12 @@ export const PasswordInput = React.forwardRef<
         aria-label={visible ? "Hide password" : "Show password"}
         aria-pressed={visible}
         title={visible ? "Hide password" : "Show password"}
-        className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center rounded-md text-muted hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40 cursor-pointer transition-colors"
+        className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-[6px] text-[#64748B] hover:bg-[#FBBF24] hover:text-[#1E293B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] cursor-pointer transition-colors"
       >
         {visible ? (
-          <EyeOff className="h-3.5 w-3.5" />
+          <EyeOff className="h-4 w-4" strokeWidth={2.5} />
         ) : (
-          <Eye className="h-3.5 w-3.5" />
+          <Eye className="h-4 w-4" strokeWidth={2.5} />
         )}
       </button>
     </div>

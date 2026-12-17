@@ -44,18 +44,18 @@ export default function RegisterPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg font-semibold text-ink">
+        <h1 className="font-heading text-[24px] font-extrabold text-[#1E293B]">
           Student Registration
         </h1>
-        <p className="mt-0.5 text-xs text-muted">
+        <p className="mt-1 text-[13px] font-medium text-[#64748B]">
           Create your InternTracker student account to register internships and
           submit weekly reports.
         </p>
       </div>
 
       {serverError ? (
-        <div className="flex items-start gap-2.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545] dark:border-[#EF4444]/30 dark:bg-[#DC3545]/15 dark:text-[#F87171]">
-          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 rounded-[12px] border-2 border-[#1E293B] bg-[#FFE4E6] p-3 text-xs font-semibold text-[#E11D48]">
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" strokeWidth={2.5} />
           <span>{serverError}</span>
         </div>
       ) : null}
@@ -69,7 +69,7 @@ export default function RegisterPage() {
             {...register("name")}
           />
           {errors.name ? (
-            <p className="text-xs text-[#DC3545]">{errors.name.message}</p>
+            <p className="text-xs font-semibold text-[#E11D48]">{errors.name.message}</p>
           ) : null}
         </div>
 
@@ -83,7 +83,7 @@ export default function RegisterPage() {
             {...register("email")}
           />
           {errors.email ? (
-            <p className="text-xs text-[#DC3545]">{errors.email.message}</p>
+            <p className="text-xs font-semibold text-[#E11D48]">{errors.email.message}</p>
           ) : null}
         </div>
 
@@ -96,7 +96,7 @@ export default function RegisterPage() {
             {...register("password")}
           />
           {errors.password ? (
-            <p className="text-xs text-[#DC3545]">{errors.password.message}</p>
+            <p className="text-xs font-semibold text-[#E11D48]">{errors.password.message}</p>
           ) : null}
         </div>
 
@@ -109,7 +109,7 @@ export default function RegisterPage() {
             {...register("confirmPassword")}
           />
           {errors.confirmPassword ? (
-            <p className="text-xs text-[#DC3545]">
+            <p className="text-xs font-semibold text-[#E11D48]">
               {errors.confirmPassword.message}
             </p>
           ) : null}
@@ -117,21 +117,21 @@ export default function RegisterPage() {
 
         <Button type="submit" className="w-full" disabled={isSubmitting}>
           {isSubmitting ? (
-            <>
+            <span className="inline-flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin" />
               Creating account...
-            </>
+            </span>
           ) : (
             "Create Account"
           )}
         </Button>
       </form>
 
-      <p className="text-center text-xs text-muted">
+      <p className="text-center text-xs font-medium text-[#64748B]">
         Already registered?{" "}
         <Link
           href="/login"
-          className="font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+          className="font-bold text-[#7C3AED] hover:underline"
         >
           Sign in
         </Link>

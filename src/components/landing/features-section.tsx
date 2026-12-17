@@ -1,107 +1,182 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   BarChart3,
+  Building2,
   ClipboardCheck,
-  FileText,
-  Layers,
-  LayoutDashboard,
+  FileSpreadsheet,
+  FolderKanban,
   Users,
 } from "lucide-react";
-import { Reveal } from "@/components/landing/reveal";
+import { StickerCard, type StickerTone } from "@/components/ui/card";
 
-const FEATURES = [
+gsap.registerPlugin(ScrollTrigger);
+
+interface FeatureItem {
+  title: string;
+  description: string;
+  headerBg: string;
+  iconTone: StickerTone;
+  featured?: boolean;
+  icon: typeof FolderKanban;
+}
+
+const FEATURES: FeatureItem[] = [
   {
-    code: "01",
-    icon: ClipboardCheck,
     title: "Student Internship Registration",
     description:
-      "Students can register internships and submit company and internship details.",
+      "Students complete a guided 4-step filing workflow with role details, paid/unpaid stipend rules, chargeable flags, and offer uploads.",
+    headerBg: "bg-[#8B5CF6]/15",
+    iconTone: "violet",
+    icon: FolderKanban,
   },
   {
-    code: "02",
-    icon: Users,
     title: "Team Management",
     description:
-      "Organize internship teams and manage team members with invitation confirmations.",
+      "Organize internship teams of up to six members including the leader through verified college enrollment invitations.",
+    headerBg: "bg-[#F472B6]/20",
+    iconTone: "pink",
+    featured: true,
+    icon: Users,
   },
   {
-    code: "03",
-    icon: FileText,
     title: "Weekly Progress Reports",
     description:
-      "Students can document tasks, activities, learnings, and weekly achievements.",
+      "Document tasks assigned, activities performed, key learnings, and remarks week by week with auto-calculated week dates.",
+    headerBg: "bg-[#FBBF24]/25",
+    iconTone: "amber",
+    icon: ClipboardCheck,
   },
   {
-    code: "04",
-    icon: LayoutDashboard,
     title: "Administrative Dashboard",
     description:
-      "Administrators can monitor student internship activities from one place.",
+      "Coordinators review internship registrations, verify offer letters, approve weekly logs, or request structured revisions.",
+    headerBg: "bg-[#8B5CF6]/15",
+    iconTone: "violet",
+    icon: Building2,
   },
   {
-    code: "05",
-    icon: BarChart3,
     title: "Analytics and Monitoring",
     description:
-      "View internship statistics, company-wise student information, and reporting status.",
+      "Inspect real-time database metrics across paid vs. unpaid placements, company rosters, semester totals, and weekly compliance.",
+    headerBg: "bg-[#F472B6]/20",
+    iconTone: "pink",
+    icon: BarChart3,
   },
   {
-    code: "06",
-    icon: Layers,
     title: "Centralized Management",
     description:
-      "Keep internship information, documents, and audit history organized in a single platform.",
+      "Keep deduplicated company records, academic year configuration, audit logs, and filtered CSV or Excel exports in one system.",
+    headerBg: "bg-[#FBBF24]/25",
+    iconTone: "amber",
+    icon: FileSpreadsheet,
   },
 ];
 
 export function FeaturesSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const cards = gsap.utils.toArray<HTMLElement>(
+        el.querySelectorAll("[data-feature-card]")
+      );
+      gsap.fromTo(
+        cards,
+        { scale: 0.92 },
+        {
+          scale: 1,
+          duration: 0.35,
+          stagger: 0.06,
+          ease: "back.out(1.5)",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            once: true,
+          },
+        }
+      );
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
       id="features"
-      className="py-12 sm:py-16 bg-surface border-y border-hairline"
+      ref={sectionRef}
+      className="relative overflow-x-clip border-b-2 border-[#1E293B] bg-[#FFFDF5] py-16 sm:py-20 lg:py-24 scroll-mt-20"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <Reveal className="max-w-xl space-y-2 mb-8">
-          <p className="text-[11px] font-mono font-medium uppercase tracking-[0.08em] text-[#2563EB] dark:text-[#60A5FA]">
-            Platform Capabilities
-          </p>
-          <h2 className="text-xl sm:text-[28px] font-semibold tracking-[-0.025em] text-ink">
+      <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
+        {/* Heading */}
+        <div className="max-w-2xl">
+          <span className="inline-flex items-center rounded-full border-2 border-[#1E293B] bg-[#F472B6] px-3.5 py-1 font-heading text-[12px] font-bold uppercase tracking-[0.06em] text-[#1E293B] shadow-[2px_2px_0_#1E293B]">
+            Features
+          </span>
+          <h2 className="mt-4 font-heading text-[31px] sm:text-[39px] font-extrabold leading-[1.12] text-[#1E293B]">
             Everything You Need to Manage Internships.
           </h2>
-          <p className="text-xs sm:text-sm text-muted leading-relaxed">
-            Purpose-built workflows for both college students and internship
-            coordinators.
+          <p className="mt-3 text-[16px] sm:text-[18px] text-[#64748B]">
+            Clean tools inside a stable grid, wrapped in tactile sticker cards so
+            students and coordinators always know what comes next.
           </p>
-        </Reveal>
+        </div>
 
-        {/* Precision Hairline Bento Grid */}
-        <Reveal delayMs={60}>
-          <div className="rounded-2xl border border-hairline bg-hairline grid gap-px sm:grid-cols-2 lg:grid-cols-3 overflow-hidden shadow-[var(--shadow-card)]">
-            {FEATURES.map((feature) => {
-              const Icon = feature.icon;
+        {/* 6 Sticker Cards Grid + Dashed SVG Connector Line Behind on Desktop */}
+        <div className="relative mt-14">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1120 420"
+            fill="none"
+            className="pointer-events-none hidden lg:block absolute inset-0 h-full w-full -z-0"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M 140 90 H 980 C 1060 90 1060 320 980 320 H 140"
+              stroke="#CBD5E1"
+              strokeWidth="3"
+              strokeDasharray="10 10"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12 pt-4">
+            {FEATURES.map((item) => {
+              const Icon = item.icon;
               return (
-                <div
-                  key={feature.title}
-                  className="group bg-surface p-5 sm:p-6 transition-colors duration-150 hover:bg-subtle"
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex h-8.5 w-8.5 items-center justify-center rounded-lg border border-hairline bg-subtle text-[#2563EB] dark:text-[#60A5FA] transition-colors group-hover:border-[#BFDBFE] group-hover:bg-[#EFF6FF] dark:group-hover:border-[#3B82F6]/30 dark:group-hover:bg-[#2563EB]/15">
-                      <Icon className="h-4 w-4" />
+                <div key={item.title} data-feature-card className="min-w-0">
+                  <StickerCard
+                    featured={item.featured}
+                    iconTone={item.iconTone}
+                    icon={<Icon className="h-5 w-5" strokeWidth={2.5} />}
+                    className="h-full p-0 overflow-visible"
+                  >
+                    <div
+                      className={`rounded-t-[14px] border-b-2 border-[#1E293B] px-6 pt-8 pb-4 ${item.headerBg}`}
+                    >
+                      <h3 className="font-heading text-[20px] font-bold text-[#1E293B]">
+                        {item.title}
+                      </h3>
                     </div>
-                    <span className="font-mono text-[11px] text-dim group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">
-                      {feature.code}
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-semibold text-ink">
-                    {feature.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs sm:text-[13px] text-muted leading-relaxed">
-                    {feature.description}
-                  </p>
+                    <div className="p-6 pt-4">
+                      <p className="text-[15px] leading-[1.6] text-[#64748B]">
+                        {item.description}
+                      </p>
+                    </div>
+                  </StickerCard>
                 </div>
               );
             })}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

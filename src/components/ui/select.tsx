@@ -11,7 +11,7 @@ export const Select = React.forwardRef<
       <select
         ref={ref}
         className={cn(
-          "flex h-11 sm:h-9 w-full appearance-none rounded-lg border border-hairline bg-surface pl-2.5 pr-7 py-1.5 text-xs sm:text-[13px] text-ink shadow-[inset_0_1px_2px_rgba(9,9,11,0.025)] transition-[border-color,box-shadow,background-color] duration-150 hover:border-hairline-strong focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#2563EB]/20 focus-visible:border-[#2563EB] disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted",
+          "flex h-12 sm:h-11 w-full appearance-none rounded-[8px] border-2 border-[#CBD5E1] bg-white pl-3.5 pr-10 py-2 text-[15px] font-medium text-[#1E293B] transition-all duration-200 focus-visible:outline-none focus-visible:border-[#8B5CF6] focus-visible:shadow-[4px_4px_0_#8B5CF6] disabled:cursor-not-allowed disabled:bg-[#F1F5F9] disabled:text-[#64748B]",
           className
         )}
         {...props}
@@ -20,7 +20,8 @@ export const Select = React.forwardRef<
       </select>
       <ChevronDown
         aria-hidden="true"
-        className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+        strokeWidth={2.5}
+        className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1E293B]"
       />
     </div>
   );

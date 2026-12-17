@@ -28,7 +28,7 @@ export function LenisProvider() {
       if (media.matches) return;
 
       const instance = new Lenis({
-        duration: 1.0,
+        duration: 0.9,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
         touchMultiplier: 1.2,
@@ -55,32 +55,69 @@ export function LenisProvider() {
 
     const onAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      const anchor = target?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
+      const anchor = target?.closest?.(
+        'a[href^="#"], a[href^="/#"]'
+      ) as HTMLAnchorElement | null;
       if (!anchor) return;
-      const hash = anchor.getAttribute("href");
+
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref) return;
+
+      if (rawHref.startsWith("/#") && window.location.pathname !== "/") {
+        return; // Allow normal Next.js navigation back to landing page + hash
+      }
+
+      const hash = rawHref.startsWith("/#") ? rawHref.slice(1) : rawHref;
       if (!hash || hash === "#") return;
-      const el = document.querySelector(hash);
+
+      const el = document.querySelector(hash) as HTMLElement | null;
       if (!el) return;
 
+      e.preventDefault();
       if (lenisRef.current) {
-        e.preventDefault();
-        lenisRef.current.scrollTo(el as HTMLElement, { offset: -72 });
+        lenisRef.current.resize();
+        lenisRef.current.scrollTo(el, { offset: -84 });
+      } else {
+        const y = el.getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({
+          top: Math.max(0, y),
+          behavior: media.matches ? "auto" : "smooth",
+        });
       }
+      window.history.replaceState(null, "", hash);
     };
 
     media.addEventListener("change", onMotionChange);
-    document.addEventListener("click", onAnchorClick);
+    document.addEventListener("click", onAnchorClick, true);
 
     return () => {
       media.removeEventListener("change", onMotionChange);
-      document.removeEventListener("click", onAnchorClick);
+      document.removeEventListener("click", onAnchorClick, true);
       cleanup();
     };
   }, []);
 
   useEffect(() => {
+    const hash = window.location.hash;
+    if (hash && pathname === "/") {
+      const el = document.querySelector(hash) as HTMLElement | null;
+      if (el) {
+        window.setTimeout(() => {
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(el, { offset: -84, immediate: true });
+          } else {
+            const y = el.getBoundingClientRect().top + window.scrollY - 84;
+            window.scrollTo(0, Math.max(0, y));
+          }
+        }, 60);
+        return;
+      }
+    }
+
     if (lenisRef.current) {
-      lenisRef.current.resize();
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
     }
   }, [pathname]);
 

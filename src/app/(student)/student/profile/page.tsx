@@ -293,10 +293,10 @@ export default function StudentProfilePage() {
           <CardContent className="flex-1 flex flex-col justify-between gap-4 text-xs">
             <div className="space-y-4">
               <div
-                className={`flex items-start gap-2.5 rounded-xl border p-3.5 ${
+                className={`flex items-start gap-2.5 rounded-[12px] border-2 p-3.5 ${
                   academicLocked
-                    ? "border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8] dark:border-[#3B82F6]/30 dark:bg-[#2563EB]/15 dark:text-[#60A5FA]"
-                    : "border-hairline bg-subtle text-muted"
+                    ? "border-[#1E293B] bg-[#F3E8FF] text-[#1E293B]"
+                    : "border-[#E2E8F0] bg-[#F1F5F9] text-[#64748B]"
                 }`}
               >
                 <Lock className="h-4 w-4 shrink-0 mt-0.5" />
@@ -307,7 +307,7 @@ export default function StudentProfilePage() {
                 </span>
               </div>
 
-              <div className="surface-inset rounded-xl p-3.5 space-y-2">
+              <div className="rounded-[12px] border-2 border-[#E2E8F0] bg-[#FFFDF5] p-3.5 space-y-2">
                 <p className="font-semibold text-ink">
                   Registration Checklist
                 </p>

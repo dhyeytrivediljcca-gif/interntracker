@@ -92,9 +92,9 @@ export function TeamClient({
       </div>
 
       {invites.length > 0 ? (
-        <Card className="border-[#BFDBFE] dark:border-[#3B82F6]/30">
+        <Card className="border-[#1E293B] shadow-[4px_4px_0_#F472B6]">
           <CardHeader>
-            <CardTitle className="text-[#1D4ED8] dark:text-[#60A5FA]">
+            <CardTitle className="text-[#7C3AED]">
               Pending Team Invitations
             </CardTitle>
           </CardHeader>
@@ -165,14 +165,14 @@ export function TeamClient({
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-3 first:pt-0 last:pb-0"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-xs font-semibold text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border-2 border-[#1E293B] bg-[#8B5CF6] font-heading text-xs font-bold text-white">
                     {m.fullName.charAt(0).toUpperCase()}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[13px] font-semibold text-ink truncate">
+                    <p className="text-[13px] font-semibold text-[#1E293B] truncate">
                       {m.fullName}{" "}
                       {m.isLeader ? (
-                        <span className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA]">
+                        <span className="text-xs font-bold text-[#7C3AED]">
                           (Team Leader)
                         </span>
                       ) : null}

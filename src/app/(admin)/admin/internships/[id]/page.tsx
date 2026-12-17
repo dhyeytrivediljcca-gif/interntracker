@@ -62,7 +62,7 @@ export default async function AdminInternshipDetailPage({
         <div className="space-y-1">
           <Link
             href="/admin/internships"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+            className="inline-flex items-center gap-1 font-heading text-xs font-bold text-[#7C3AED] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Internships
@@ -133,7 +133,7 @@ export default async function AdminInternshipDetailPage({
                       href={`/api/documents/${d.id}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA]"
+                      className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-white px-3 py-1 font-heading text-xs font-bold text-[#7C3AED] hover:bg-[#FBBF24] hover:text-[#1E293B]"
                     >
                       <FileText className="h-3.5 w-3.5" />
                       {d.originalName}
@@ -150,7 +150,7 @@ export default async function AdminInternshipDetailPage({
             <CardTitle>Company Information</CardTitle>
             <Link
               href={`/admin/companies/${internship.company.id}`}
-              className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+              className="font-heading text-xs font-bold text-[#7C3AED] hover:underline"
             >
               Company Directory →
             </Link>
@@ -202,7 +202,7 @@ export default async function AdminInternshipDetailPage({
                 <p className="font-medium text-ink">
                   {m.fullName}{" "}
                   {m.isLeader ? (
-                    <span className="text-xs text-[#2563EB] dark:text-[#60A5FA]">(Leader)</span>
+                    <span className="text-xs font-bold text-[#7C3AED]">(Leader)</span>
                   ) : null}
                 </p>
                 <p className="text-xs text-muted">

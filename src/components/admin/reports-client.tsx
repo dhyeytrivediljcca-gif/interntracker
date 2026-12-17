@@ -149,7 +149,7 @@ export function AdminReportsClient({
         </p>
       </div>
 
-      <div className="glass-surface grid gap-3 sm:grid-cols-2 lg:grid-cols-4 rounded-xl p-3.5 sm:p-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 rounded-[16px] border-2 border-[#1E293B] bg-white p-3.5 sm:p-4 shadow-[2px_2px_0_#E2E8F0]">
         <div className="relative">
           <Search className="h-4 w-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <Input
@@ -427,7 +427,7 @@ export function AdminReportsClient({
                     href={`/api/documents/${d.id}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA]"
+                    className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-white px-3 py-1 font-heading text-xs font-bold text-[#7C3AED] hover:bg-[#FBBF24] hover:text-[#1E293B]"
                   >
                     <FileText className="h-3.5 w-3.5" />
                     {d.originalName}

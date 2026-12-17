@@ -143,7 +143,7 @@ export function AdminDashboardClient({
               Administrative Overview
             </h1>
             {loading ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-medium text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1E293B] bg-[#F3E8FF] px-2.5 py-0.5 font-heading text-[11px] font-bold text-[#7C3AED]">
                 <Loader2 className="h-3 w-3 animate-spin" />
                 Syncing
               </span>
@@ -158,32 +158,32 @@ export function AdminDashboardClient({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/admin/internships"
-            className="inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 text-xs font-medium text-ink hover:bg-subtle hover:border-hairline-strong transition-colors shadow-[var(--shadow-card)]"
+            className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-white px-3.5 font-heading text-xs font-bold text-[#1E293B] shadow-[2px_2px_0_#1E293B] hover:bg-[#FBBF24] transition-colors"
           >
-            <Clock className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+            <Clock className="h-3.5 w-3.5 text-[#7C3AED]" strokeWidth={2.5} />
             Pending Approvals ({kpis.totalPendingApprovals})
           </Link>
           <Link
             href="/admin/reports"
-            className="inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 text-xs font-medium text-ink hover:bg-subtle hover:border-hairline-strong transition-colors shadow-[var(--shadow-card)]"
+            className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-white px-3.5 font-heading text-xs font-bold text-[#1E293B] shadow-[2px_2px_0_#1E293B] hover:bg-[#FBBF24] transition-colors"
           >
-            <FileText className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+            <FileText className="h-3.5 w-3.5 text-[#7C3AED]" strokeWidth={2.5} />
             Review Reports ({kpis.pendingWeeklyReports})
           </Link>
           <Link
             href="/admin/analytics"
-            className="inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 text-xs font-medium text-white hover:bg-[#1D4ED8] transition-colors shadow-[0_1px_2px_rgba(9,9,11,0.18)]"
+            className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-[#7C3AED] px-4 font-heading text-xs font-bold text-white shadow-[2px_2px_0_#1E293B] hover:bg-[#6D28D9] transition-colors"
           >
-            <FileSpreadsheet className="h-3.5 w-3.5" />
+            <FileSpreadsheet className="h-3.5 w-3.5" strokeWidth={2.5} />
             Analytics &amp; Exports
           </Link>
         </div>
       </div>
 
       {/* Filter Bar */}
-      <div className="glass-surface rounded-xl p-3 sm:p-3.5 space-y-2.5">
+      <div className="rounded-[16px] border-2 border-[#1E293B] bg-white p-3.5 shadow-[2px_2px_0_#E2E8F0] space-y-2.5">
         <div className="flex items-center justify-between">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+          <p className="font-heading text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
             Dataset Filters
           </p>
           {hasFilters ? (
@@ -192,7 +192,7 @@ export function AdminDashboardClient({
               variant="ghost"
               size="sm"
               onClick={resetFilters}
-              className="h-7 px-2 text-xs text-[#DC3545] hover:bg-[#FEF2F2] dark:text-[#F87171] dark:hover:bg-[#DC3545]/15"
+              className="h-7 px-2 text-xs text-[#E11D48] hover:bg-[#FFE4E6]"
             >
               <RotateCcw className="h-3 w-3" />
               Reset filters
@@ -348,7 +348,7 @@ export function AdminDashboardClient({
         <CardHeader className="flex-row items-center justify-between">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
+              <ShieldCheck className="h-4 w-4 text-[#7C3AED]" strokeWidth={2.5} />
               Recent System &amp; Review Activity
             </CardTitle>
             <CardDescription>
@@ -358,7 +358,7 @@ export function AdminDashboardClient({
           </div>
           <Link
             href="/admin/audit-logs"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+            className="inline-flex items-center gap-1 font-heading text-xs font-bold text-[#7C3AED] hover:underline"
           >
             Full Audit Log <ArrowRight className="h-3.5 w-3.5" />
           </Link>

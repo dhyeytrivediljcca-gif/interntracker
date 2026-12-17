@@ -13,7 +13,7 @@ export function EnterpriseTable({
       data-lenis-prevent
       className="relative overflow-x-auto overscroll-x-contain"
     >
-      <table className={cn("w-full text-xs border-collapse", className)}>
+      <table className={cn("w-full text-[13px] border-collapse", className)}>
         {children}
       </table>
     </div>
@@ -26,7 +26,7 @@ export function EnterpriseTableHead({
   children: React.ReactNode;
 }) {
   return (
-    <thead className="sticky top-0 z-10 border-b border-hairline bg-subtle/95 backdrop-blur-xs text-left text-[10.5px] font-semibold uppercase tracking-[0.04em] text-muted">
+    <thead className="sticky top-0 z-10 border-b-2 border-[#E2E8F0] bg-[#F1F5F9] text-left font-heading text-[11px] font-bold uppercase tracking-[0.06em] text-[#1E293B]">
       {children}
     </thead>
   );
@@ -40,7 +40,7 @@ export function EnterpriseTableRow({
   return (
     <tr
       className={cn(
-        "border-b border-hairline/75 last:border-b-0 transition-colors hover:bg-subtle/65",
+        "border-b border-[#E2E8F0] last:border-b-0 transition-colors hover:bg-[#FFFDF5]",
         className
       )}
       {...props}

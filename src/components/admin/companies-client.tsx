@@ -60,7 +60,7 @@ export function CompaniesClient() {
         </p>
       </div>
 
-      <div className="glass-surface grid gap-3 sm:grid-cols-3 rounded-xl p-3.5 sm:p-4">
+      <div className="grid gap-3 sm:grid-cols-3 rounded-[16px] border-2 border-[#1E293B] bg-white p-3.5 sm:p-4 shadow-[2px_2px_0_#E2E8F0]">
         <div className="relative sm:col-span-2">
           <Search className="h-4 w-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <Input
@@ -134,7 +134,7 @@ export function CompaniesClient() {
                     <td className="px-2.5 py-2 text-right whitespace-nowrap">
                       <Link
                         href={`/admin/companies/${c.id}`}
-                        className="inline-flex h-7 items-center gap-1 rounded-md border border-hairline bg-surface px-2 text-[11px] font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA] transition-colors whitespace-nowrap"
+                        className="inline-flex h-8 items-center gap-1 rounded-full border-2 border-[#1E293B] bg-white px-2.5 font-heading text-[11px] font-bold text-[#7C3AED] hover:bg-[#FBBF24] hover:text-[#1E293B] transition-colors whitespace-nowrap"
                       >
                         <Eye className="h-3 w-3" />
                         Inspect
@@ -172,7 +172,7 @@ export function CompaniesClient() {
                   <div className="pt-1">
                     <Link
                       href={`/admin/companies/${c.id}`}
-                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 text-xs font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA] transition-colors"
+                      className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-white px-3 font-heading text-xs font-bold text-[#7C3AED] hover:bg-[#FBBF24] hover:text-[#1E293B] transition-colors"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       Inspect Company

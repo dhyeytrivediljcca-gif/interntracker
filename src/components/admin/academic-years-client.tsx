@@ -235,7 +235,7 @@ export function AcademicYearsClient({
           <Card key={y.id}>
             <CardHeader className="flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2.5">
-                <CalendarDays className="h-4 w-4 text-[#2563EB] dark:text-[#60A5FA]" />
+                <CalendarDays className="h-4 w-4 text-[#7C3AED]" strokeWidth={2.5} />
                 <div>
                   <CardTitle className="text-base">{y.name}</CardTitle>
                   <p className="text-xs text-muted tabular-nums">
@@ -269,8 +269,8 @@ export function AcademicYearsClient({
                   onClick={() => toggleSemester(s.id, s.isActive)}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     s.isActive
-                      ? "border-[#BBF7D0] bg-[#ECFDF5] text-[#16A36A] dark:border-[#22C55E]/30 dark:bg-[#16A36A]/15 dark:text-[#4ADE80]"
-                      : "border-hairline bg-subtle text-muted hover:text-ink"
+                      ? "border-[#1E293B] bg-[#34D399]/30 text-[#1E293B] font-bold"
+                      : "border-[#CBD5E1] bg-[#F1F5F9] text-[#64748B] hover:border-[#1E293B] hover:text-[#1E293B]"
                   }`}
                 >
                   {s.name} ({s.isActive ? "Active" : "Inactive"})

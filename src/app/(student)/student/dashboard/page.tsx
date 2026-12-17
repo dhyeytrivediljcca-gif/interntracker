@@ -97,17 +97,17 @@ export default async function StudentDashboardPage() {
           {internship?.status === "APPROVED" ? (
             <Link
               href="/student/weekly-reports"
-              className="inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 text-xs font-medium text-white hover:bg-[#1D4ED8] shadow-[0_1px_2px_rgba(9,9,11,0.18)] transition-colors"
+              className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-[#7C3AED] px-4 font-heading text-xs font-bold text-white shadow-[2px_2px_0_#1E293B] hover:bg-[#6D28D9] transition-colors"
             >
-              <FileText className="h-3.5 w-3.5" />
+              <FileText className="h-3.5 w-3.5" strokeWidth={2.5} />
               Submit Weekly Report
             </Link>
           ) : (
             <Link
               href="/student/internship"
-              className="inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 text-xs font-medium text-white hover:bg-[#1D4ED8] shadow-[0_1px_2px_rgba(9,9,11,0.18)] transition-colors"
+              className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-[#7C3AED] px-4 font-heading text-xs font-bold text-white shadow-[2px_2px_0_#1E293B] hover:bg-[#6D28D9] transition-colors"
             >
-              <ClipboardList className="h-3.5 w-3.5" />
+              <ClipboardList className="h-3.5 w-3.5" strokeWidth={2.5} />
               {internship ? "View Internship" : "Register Internship"}
             </Link>
           )}
@@ -115,12 +115,12 @@ export default async function StudentDashboardPage() {
       </div>
 
       {profileIncomplete ? (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-4 text-sm text-[#92400E] dark:border-[#F59E0B]/30 dark:bg-[#D97706]/15 dark:text-[#FBBF24]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[16px] border-2 border-[#1E293B] bg-[#FBBF24]/25 p-4 text-sm text-[#1E293B] shadow-[2px_2px_0_#1E293B]">
           <div className="flex items-start gap-2.5">
-            <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5 text-[#D97706] dark:text-[#FBBF24]" />
+            <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5 text-[#D97706]" strokeWidth={2.5} />
             <div>
-              <p className="font-semibold">Complete your academic profile</p>
-              <p className="text-xs mt-0.5 opacity-90">
+              <p className="font-heading font-bold">Complete your academic profile</p>
+              <p className="text-xs mt-0.5 text-[#64748B]">
                 Add your enrollment number, department, and semester before
                 registering your internship.
               </p>
@@ -128,7 +128,7 @@ export default async function StudentDashboardPage() {
           </div>
           <Link
             href="/student/profile"
-            className="inline-flex h-10 sm:h-9 shrink-0 items-center rounded-lg bg-surface border border-[#FDE68A] dark:border-[#F59E0B]/30 px-3.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-subtle"
+            className="inline-flex h-11 sm:h-9 shrink-0 items-center rounded-full border-2 border-[#1E293B] bg-white px-4 font-heading text-xs font-bold text-[#1E293B] shadow-[2px_2px_0_#1E293B] hover:bg-[#FBBF24]"
           >
             Complete Profile
           </Link>
@@ -238,49 +238,49 @@ export default async function StudentDashboardPage() {
                   </div>
 
                   {/* Weekly Completion Progress Bar */}
-                  <div className="rounded-xl border border-hairline bg-subtle p-3.5 space-y-2">
+                  <div className="rounded-[12px] border-2 border-[#E2E8F0] bg-[#FFFDF5] p-3.5 space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-ink">
+                      <span className="font-heading font-bold text-[#1E293B]">
                         Weekly Reporting Progress
                       </span>
-                      <span className="font-mono text-[#2563EB] dark:text-[#60A5FA] font-semibold tabular-nums">
+                      <span className="font-mono text-[#7C3AED] font-bold tabular-nums">
                         {submittedCount} / {totalWeeks} weeks ({progressPct}%)
                       </span>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-hairline overflow-hidden">
+                    <div className="h-2.5 w-full rounded-full border border-[#1E293B] bg-[#F1F5F9] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#2563EB] transition-all duration-300"
+                        className="h-full rounded-full bg-[#7C3AED] transition-all duration-300"
                         style={{ width: `${progressPct}%` }}
                       />
                     </div>
                   </div>
 
                   {internship.adminRemarks ? (
-                    <div className="rounded-xl border border-[#BFDBFE]/70 bg-[#EFF6FF]/60 dark:border-[#3B82F6]/30 dark:bg-[#2563EB]/15 p-3.5 text-xs text-ink">
-                      <span className="font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+                    <div className="rounded-[12px] border-2 border-[#1E293B] bg-[#F3E8FF] p-3.5 text-xs text-[#1E293B]">
+                      <span className="font-heading font-bold text-[#7C3AED]">
                         Coordinator Remarks:{" "}
                       </span>
                       {internship.adminRemarks}
                     </div>
                   ) : null}
 
-                  <div className="flex flex-wrap items-center gap-4 pt-1 border-t border-hairline">
+                  <div className="flex flex-wrap items-center gap-4 pt-2 border-t-2 border-[#E2E8F0]">
                     <Link
                       href="/student/internship"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                      className="inline-flex items-center gap-1.5 font-heading text-xs font-bold text-[#7C3AED] hover:underline"
                     >
-                      Manage Registration <ArrowRight className="h-3.5 w-3.5" />
+                      Manage Registration <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
                     </Link>
                     <Link
                       href="/student/team"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                      className="inline-flex items-center gap-1.5 font-heading text-xs font-bold text-[#7C3AED] hover:underline"
                     >
-                      <Users className="h-3.5 w-3.5" />
+                      <Users className="h-3.5 w-3.5" strokeWidth={2.5} />
                       Team ({internship.members.length} / 6)
                     </Link>
                     <Link
                       href="/student/company"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#64748B] hover:text-[#1E293B]"
                     >
                       Company Details
                     </Link>
@@ -288,7 +288,7 @@ export default async function StudentDashboardPage() {
                 </div>
               ) : (
                 <div className="space-y-3 py-4">
-                  <p className="text-sm text-muted">
+                  <p className="text-sm text-[#64748B]">
                     You have not registered an internship for{" "}
                     {profile.academicYear?.name ?? "2026-2027"} yet. Complete
                     your profile and submit your internship, company, and team
@@ -296,10 +296,10 @@ export default async function StudentDashboardPage() {
                   </p>
                   <Link
                     href="/student/internship"
-                    className="inline-flex h-10 sm:h-9 items-center gap-2 rounded-lg bg-[#2563EB] px-4 text-xs font-medium text-white hover:bg-[#1D4ED8]"
+                    className="inline-flex h-11 sm:h-9 items-center gap-2 rounded-full border-2 border-[#1E293B] bg-[#7C3AED] px-4 font-heading text-xs font-bold text-white shadow-[2px_2px_0_#1E293B] hover:bg-[#6D28D9]"
                   >
                     Start Internship Registration
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
                   </Link>
                 </div>
               )}
@@ -312,7 +312,7 @@ export default async function StudentDashboardPage() {
                 <CardTitle>Pending Report Deadlines</CardTitle>
                 <Link
                   href="/student/weekly-reports"
-                  className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                  className="font-heading text-xs font-bold text-[#7C3AED] hover:underline"
                 >
                   Submit now →
                 </Link>
@@ -345,31 +345,31 @@ export default async function StudentDashboardPage() {
         <Card className="lg:col-span-5 flex flex-col" interactive>
           <CardHeader className="flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2">
-              <Bell className="h-4 w-4 text-[#2563EB] dark:text-[#60A5FA]" />
+              <Bell className="h-4 w-4 text-[#7C3AED]" strokeWidth={2.5} />
               Recent Notifications
             </CardTitle>
             <Link
               href="/student/notifications"
-              className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+              className="font-heading text-xs font-bold text-[#7C3AED] hover:underline"
             >
               View all
             </Link>
           </CardHeader>
           <CardContent>
             {recentNotifications.length === 0 ? (
-              <p className="text-sm text-muted py-4">
+              <p className="text-sm text-[#64748B] py-4">
                 No notifications yet.
               </p>
             ) : (
-              <div className="divide-y divide-hairline">
+              <div className="divide-y-2 divide-[#E2E8F0]">
                 {recentNotifications.map((n) => (
                   <div key={n.id} className="py-3 first:pt-0 last:pb-0">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-semibold text-ink">
+                      <p className="font-heading text-xs font-bold text-[#1E293B]">
                         {n.title}
                       </p>
                       {!n.isRead ? (
-                        <span className="h-2 w-2 rounded-full bg-[#2563EB]" />
+                        <span className="h-2.5 w-2.5 rounded-full border border-[#1E293B] bg-[#7C3AED]" />
                       ) : null}
                     </div>
                     <p className="mt-0.5 text-xs text-muted line-clamp-2">

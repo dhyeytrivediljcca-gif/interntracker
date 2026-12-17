@@ -13,8 +13,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="system"
-      enableSystem
+      defaultTheme="light"
+      enableSystem={false}
       disableTransitionOnChange
     >
       <SessionProvider>
@@ -29,10 +29,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
               closeButton
               toastOptions={{
                 style: {
-                  borderRadius: "12px",
-                  background: "var(--bg-surface)",
-                  color: "var(--text-primary)",
-                  borderColor: "var(--border)",
+                  borderRadius: "16px",
+                  border: "2px solid #1E293B",
+                  boxShadow: "4px 4px 0 #1E293B",
+                  background: "#FFFFFF",
+                  color: "#1E293B",
                 },
               }}
             />

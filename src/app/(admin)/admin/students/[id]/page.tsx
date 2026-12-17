@@ -75,7 +75,7 @@ export default async function AdminStudentDetailPage({
         <div className="space-y-1">
           <Link
             href="/admin/students"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+            className="inline-flex items-center gap-1 font-heading text-xs font-bold text-[#7C3AED] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Student Directory
@@ -134,7 +134,7 @@ export default async function AdminStudentDetailPage({
             {internship ? (
               <Link
                 href={`/admin/internships/${internship.id}`}
-                className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                className="font-heading text-xs font-bold text-[#7C3AED] hover:underline"
               >
                 Open Verification →
               </Link>

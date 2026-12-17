@@ -224,8 +224,8 @@ export function AdminSettingsClient({
         <Card className="h-full flex flex-col">
           <CardHeader className="flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
-                <Building2 className="h-4 w-4" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border-2 border-[#1E293B] bg-[#8B5CF6] text-white">
+                <Building2 className="h-4 w-4" strokeWidth={2.5} />
               </span>
               <div>
                 <CardTitle>College Configuration</CardTitle>
@@ -331,8 +331,8 @@ export function AdminSettingsClient({
           <Card className="h-full flex flex-col">
             <CardHeader>
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
-                  <Shield className="h-4 w-4" />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border-2 border-[#1E293B] bg-[#F472B6] text-[#1E293B]">
+                  <Shield className="h-4 w-4" strokeWidth={2.5} />
                 </span>
                 <div>
                   <CardTitle>Provision Staff Account</CardTitle>
@@ -459,7 +459,7 @@ export function AdminSettingsClient({
                 <EnterpriseTableRow key={u.id}>
                   <td className="px-4 py-2.5">
                     <div className="flex items-center gap-2.5">
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-xs font-semibold text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border-2 border-[#1E293B] bg-[#7C3AED] font-heading text-xs font-bold text-white">
                         {u.name.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">

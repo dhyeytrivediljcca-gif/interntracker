@@ -140,23 +140,23 @@ export function StudentsClient({
         <div className="flex flex-wrap gap-2">
           <a
             href={exportUrl("csv")}
-            className="inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3.5 text-xs font-medium text-ink hover:bg-subtle hover:border-hairline-strong shadow-[var(--shadow-card)] transition-colors"
+            className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-white px-4 font-heading text-xs font-bold text-[#1E293B] shadow-[2px_2px_0_#1E293B] hover:bg-[#FBBF24] transition-colors"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5" strokeWidth={2.5} />
             Export CSV
           </a>
           <a
             href={exportUrl("xlsx")}
-            className="inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 text-xs font-medium text-white hover:bg-[#1D4ED8] shadow-[0_1px_2px_rgba(9,9,11,0.18)] transition-colors"
+            className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-[#7C3AED] px-4 font-heading text-xs font-bold text-white shadow-[2px_2px_0_#1E293B] hover:bg-[#6D28D9] transition-colors"
           >
-            <FileSpreadsheet className="h-3.5 w-3.5" />
+            <FileSpreadsheet className="h-3.5 w-3.5" strokeWidth={2.5} />
             Export Excel
           </a>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="glass-surface grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 rounded-xl p-3 sm:p-3.5">
+      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 rounded-[16px] border-2 border-[#1E293B] bg-white p-3.5 shadow-[2px_2px_0_#E2E8F0]">
         <div className="relative">
           <Search className="h-3.5 w-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <Input
@@ -337,7 +337,7 @@ export function StudentsClient({
                       <td className="px-2.5 py-2 text-right whitespace-nowrap">
                         <Link
                           href={`/admin/students/${s.id}`}
-                          className="inline-flex h-7 items-center gap-1 rounded-md border border-hairline bg-surface px-2 text-[11px] font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA] transition-colors whitespace-nowrap"
+                          className="inline-flex h-8 items-center gap-1 rounded-full border-2 border-[#1E293B] bg-white px-2.5 font-heading text-[11px] font-bold text-[#7C3AED] hover:bg-[#FBBF24] hover:text-[#1E293B] transition-colors whitespace-nowrap"
                         >
                           <Eye className="h-3 w-3" />
                           View
@@ -382,7 +382,7 @@ export function StudentsClient({
                   <div className="pt-1">
                     <Link
                       href={`/admin/students/${s.id}`}
-                      className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                      className="font-heading text-xs font-bold text-[#7C3AED] hover:underline"
                     >
                       View complete details →
                     </Link>

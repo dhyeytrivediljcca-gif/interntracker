@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/shared/brand-logo";
-import { ThemeToggle } from "@/components/shared/theme-toggle";
 
 export default function AuthLayout({
   children,
@@ -8,24 +7,24 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative min-h-screen bg-canvas aura-canvas flex flex-col justify-center py-8 px-4 sm:px-6">
-      <div className="fixed top-4 right-4 z-20">
-        <ThemeToggle />
-      </div>
-      <div className="mx-auto w-full max-w-[420px]">
-        <Link href="/" className="mb-5 flex items-center justify-center">
+    <div className="relative min-h-screen bg-[#FFFDF5] flex flex-col justify-center pt-8 pb-32 sm:py-8 px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-[440px]">
+        <Link
+          href="/#home"
+          className="mb-6 flex items-center justify-center rounded-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+        >
           <BrandLogo
             width={185}
-            height={38}
+            height={36}
             priority
-            className="h-[34px] sm:h-[36px] w-auto object-contain"
+            className="h-[34px] sm:h-[38px] w-auto object-contain"
           />
         </Link>
-        <div className="overflow-hidden rounded-xl border border-hairline bg-surface shadow-[var(--shadow-float)]">
-          <div className="h-[2px] w-full bg-[#2563EB]" />
-          <div className="p-5 sm:p-6">{children}</div>
+        <div className="overflow-hidden rounded-[24px] border-2 border-[#1E293B] bg-white shadow-[2px_2px_0_#1E293B] sm:shadow-[6px_6px_0_#1E293B]">
+          <div className="h-[5px] w-full bg-[#7C3AED] border-b-2 border-[#1E293B]" />
+          <div className="p-6 sm:p-7">{children}</div>
         </div>
-        <p className="mt-4 text-center text-[11px] text-muted">
+        <p className="mt-5 text-center text-[12px] font-medium text-[#64748B]">
           InternTracker · College Internship Management &amp; Tracking System
         </p>
       </div>

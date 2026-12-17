@@ -1,4 +1,11 @@
 import * as React from "react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Clock,
+  FileEdit,
+  XCircle,
+} from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 
 export type BadgeTone =
@@ -9,50 +16,84 @@ export type BadgeTone =
   | "danger";
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral:
-    "bg-subtle text-muted border-hairline",
-  info:
-    "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]/80 dark:bg-[#2563EB]/15 dark:text-[#60A5FA] dark:border-[#3B82F6]/30",
-  success:
-    "bg-[#ECFDF5] text-[#16A36A] border-[#BBF7D0]/80 dark:bg-[#16A36A]/15 dark:text-[#4ADE80] dark:border-[#22C55E]/30",
-  warning:
-    "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]/80 dark:bg-[#D97706]/15 dark:text-[#FBBF24] dark:border-[#F59E0B]/30",
-  danger:
-    "bg-[#FEF2F2] text-[#DC3545] border-[#FECACA]/80 dark:bg-[#DC3545]/15 dark:text-[#F87171] dark:border-[#EF4444]/30",
+  neutral: "bg-[#F1F5F9] text-[#1E293B] border-[#1E293B]",
+  info: "bg-[#7C3AED] text-white border-[#1E293B]",
+  success: "bg-[#34D399] text-[#1E293B] border-[#1E293B]",
+  warning: "bg-[#FBBF24] text-[#1E293B] border-[#1E293B]",
+  danger: "bg-[#F472B6] text-[#1E293B] border-[#1E293B]",
 };
 
-const DOT_CLASSES: Record<BadgeTone, string> = {
-  neutral: "bg-[#71717A] dark:bg-[#A1A1AA]",
-  info: "bg-[#2563EB] dark:bg-[#60A5FA]",
-  success: "bg-[#16A36A] dark:bg-[#4ADE80]",
-  warning: "bg-[#D97706] dark:bg-[#FBBF24]",
-  danger: "bg-[#DC3545] dark:bg-[#F87171]",
-};
+function DefaultToneIcon({ tone }: { tone: BadgeTone }) {
+  switch (tone) {
+    case "success":
+      return <CheckCircle2 className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />;
+    case "info":
+      return <Clock className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />;
+    case "warning":
+      return <AlertCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />;
+    case "danger":
+      return <XCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />;
+    default:
+      return <FileEdit className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />;
+  }
+}
 
 export function Badge({
   tone = "neutral",
-  dot = false,
+  icon,
+  showIcon = true,
   className,
   children,
 }: {
   tone?: BadgeTone;
   dot?: boolean;
+  icon?: React.ReactNode;
+  showIcon?: boolean;
   className?: string;
   children: React.ReactNode;
 }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1 font-heading text-[12px] font-bold tracking-[0.01em] whitespace-nowrap shadow-[2px_2px_0_#1E293B]",
         TONE_CLASSES[tone],
         className
       )}
     >
-      {dot ? (
-        <span className={cn("h-1.5 w-1.5 rounded-full", DOT_CLASSES[tone])} />
-      ) : null}
-      {children}
+      {icon ? icon : showIcon ? <DefaultToneIcon tone={tone} /> : null}
+      <span>{children}</span>
     </span>
+  );
+}
+
+export type PlayfulStatus =
+  | "DRAFT"
+  | "UNDER_REVIEW"
+  | "APPROVED"
+  | "REVISION_REQUIRED";
+
+const STATUS_META: Record<
+  PlayfulStatus,
+  { tone: BadgeTone; label: string }
+> = {
+  DRAFT: { tone: "neutral", label: "Draft" },
+  UNDER_REVIEW: { tone: "info", label: "Under Review" },
+  APPROVED: { tone: "success", label: "Approved" },
+  REVISION_REQUIRED: { tone: "warning", label: "Needs Revision" },
+};
+
+export function StatusChip({
+  status,
+  className,
+}: {
+  status: PlayfulStatus;
+  className?: string;
+}) {
+  const meta = STATUS_META[status];
+  return (
+    <Badge tone={meta.tone} className={className}>
+      {meta.label}
+    </Badge>
   );
 }
 
@@ -78,6 +119,7 @@ export function getStatusBadgeTone(status: string): BadgeTone {
 }
 
 export function formatStatusLabel(status: string): string {
+  if (status === "REVISION_REQUIRED") return "Needs Revision";
   return status
     .toLowerCase()
     .split("_")

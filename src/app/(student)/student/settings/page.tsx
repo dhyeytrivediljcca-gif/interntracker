@@ -63,8 +63,8 @@ export default function StudentSettingsPage() {
         <Card className="lg:col-span-7 h-full flex flex-col">
           <CardHeader>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
-                <KeyRound className="h-4 w-4" />
+              <span className="flex h-9 w-9 items-center justify-center rounded-[10px] border-2 border-[#1E293B] bg-[#8B5CF6] text-white">
+                <KeyRound className="h-4 w-4" strokeWidth={2.5} />
               </span>
               <div>
                 <CardTitle>Change Password</CardTitle>
@@ -81,7 +81,7 @@ export default function StudentSettingsPage() {
             >
               <div className="space-y-4">
                 {serverError ? (
-                  <p className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#DC3545] dark:border-[#EF4444]/30 dark:bg-[#DC3545]/15 dark:text-[#F87171]">
+                  <p className="rounded-[12px] border-2 border-[#1E293B] bg-[#FFE4E6] p-3 text-xs font-semibold text-[#E11D48]">
                     {serverError}
                   </p>
                 ) : null}
@@ -152,7 +152,7 @@ export default function StudentSettingsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-xs text-muted">
-            <div className="surface-inset rounded-xl p-3.5 space-y-2">
+            <div className="rounded-[12px] border-2 border-[#E2E8F0] bg-[#FFFDF5] p-3.5 space-y-2">
               <p className="font-semibold text-ink">
                 Recommended Security Practices
               </p>

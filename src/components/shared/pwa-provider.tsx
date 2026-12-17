@@ -44,7 +44,7 @@ export function PwaProvider() {
                       window.location.reload();
                     },
                   },
-                  icon: <RefreshCw className="h-4 w-4 text-[#2563EB]" />,
+                  icon: <RefreshCw className="h-4 w-4 text-[#7C3AED]" strokeWidth={2.5} />,
                   duration: 12000,
                 });
               }
@@ -75,15 +75,15 @@ export function PwaProvider() {
   };
 
   return (
-    <div className="fixed bottom-16 lg:bottom-5 left-3 right-3 sm:left-auto sm:right-5 z-40 sm:w-full sm:max-w-[360px] rounded-xl border border-hairline glass-overlay p-3.5 flex items-center gap-3">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
-        <Download className="h-4 w-4" />
+    <div className="fixed bottom-16 lg:bottom-5 left-3 right-3 sm:left-auto sm:right-5 z-40 sm:w-full sm:max-w-[360px] rounded-[16px] border-2 border-[#1E293B] bg-white shadow-[2px_2px_0_#1E293B] sm:shadow-[4px_4px_0_#1E293B] p-3.5 flex items-center gap-3">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border-2 border-[#1E293B] bg-[#7C3AED] text-white">
+        <Download className="h-4 w-4" strokeWidth={2.5} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold text-ink truncate">
+        <p className="font-heading text-xs font-bold text-[#1E293B] truncate">
           Install InternTrack App
         </p>
-        <p className="text-[11px] text-muted leading-snug">
+        <p className="text-[11px] text-[#64748B] leading-snug">
           Faster access &amp; offline weekly drafts.
         </p>
       </div>
@@ -94,9 +94,9 @@ export function PwaProvider() {
         type="button"
         aria-label="Dismiss install prompt"
         onClick={() => setDismissed(true)}
-        className="shrink-0 rounded-md p-1 text-muted hover:bg-subtle hover:text-ink transition-colors cursor-pointer"
+        className="inline-flex h-12 w-12 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border-2 border-transparent text-[#64748B] hover:border-[#1E293B] hover:bg-[#FBBF24] hover:text-[#1E293B] transition-colors cursor-pointer"
       >
-        <X className="h-4 w-4" />
+        <X className="h-4 w-4" strokeWidth={2.5} />
       </button>
     </div>
   );

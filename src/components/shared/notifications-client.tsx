@@ -103,12 +103,12 @@ export function NotificationsClient({
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
                     {!item.isRead ? (
-                      <span className="h-2 w-2 rounded-full bg-[#2563EB]" />
+                      <span className="h-2.5 w-2.5 rounded-full border border-[#1E293B] bg-[#7C3AED]" />
                     ) : null}
-                    <p className="text-[13px] font-semibold text-ink">
+                    <p className="font-heading text-[14px] font-bold text-[#1E293B]">
                       {item.title}
                     </p>
-                    <Badge dot tone={item.isRead ? "neutral" : "info"}>
+                    <Badge tone={item.isRead ? "neutral" : "info"}>
                       {item.type.replaceAll("_", " ")}
                     </Badge>
                   </div>
@@ -121,7 +121,7 @@ export function NotificationsClient({
                   {item.linkUrl ? (
                     <Link
                       href={item.linkUrl}
-                      className="inline-flex h-8 items-center rounded-md border border-hairline bg-surface px-3 text-xs font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA] transition-colors"
+                      className="inline-flex h-9 items-center rounded-full border-2 border-[#1E293B] bg-white px-3.5 font-heading text-xs font-bold text-[#1E293B] shadow-[2px_2px_0_#1E293B] hover:bg-[#FBBF24] transition-colors"
                     >
                       Open
                     </Link>

@@ -66,7 +66,7 @@ export function ReportHistoryClient({
         </div>
         <Link
           href="/student/weekly-reports"
-          className="inline-flex h-10 sm:h-9 items-center rounded-lg bg-[#2563EB] px-4 text-xs font-medium text-white hover:bg-[#1D4ED8] shadow-[0_1px_2px_rgba(9,9,11,0.18)] transition-colors"
+          className="inline-flex h-11 sm:h-9 items-center rounded-full border-2 border-[#1E293B] bg-[#7C3AED] px-4 font-heading text-xs font-bold text-white shadow-[2px_2px_0_#1E293B] hover:bg-[#6D28D9] transition-colors"
         >
           Open Weekly Reporting
         </Link>
@@ -250,7 +250,7 @@ export function ReportHistoryClient({
                       href={`/api/documents/${d.id}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-[#2563EB] hover:bg-subtle dark:text-[#60A5FA]"
+                      className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E293B] bg-white px-3 py-1 font-heading text-xs font-bold text-[#7C3AED] hover:bg-[#FBBF24] hover:text-[#1E293B]"
                     >
                       <FileText className="h-3.5 w-3.5" />
                       {d.originalName}

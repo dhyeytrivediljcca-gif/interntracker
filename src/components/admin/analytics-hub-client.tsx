@@ -134,13 +134,13 @@ export function AnalyticsHubClient({
         </div>
         {loading ? (
           <div className="inline-flex items-center gap-2 text-xs text-muted">
-            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#2563EB] dark:text-[#60A5FA]" />
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#7C3AED]" />
             Updating charts...
           </div>
         ) : null}
       </div>
 
-      <div className="glass-surface grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 rounded-xl p-3">
+      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 rounded-[16px] border-2 border-[#1E293B] bg-white p-3.5 shadow-[2px_2px_0_#E2E8F0]">
         <Select
           value={academicYearId}
           onChange={(e) => {
@@ -211,14 +211,14 @@ export function AnalyticsHubClient({
               <div className="flex gap-2">
                 <a
                   href={buildExportUrl(r.type, "csv")}
-                  className="inline-flex flex-1 h-9 sm:h-8 items-center justify-center gap-1 rounded-md border border-hairline bg-surface text-xs font-medium text-ink hover:bg-subtle transition-colors"
+                  className="inline-flex flex-1 min-h-10 sm:min-h-8 items-center justify-center gap-1 rounded-full border-2 border-[#1E293B] bg-white font-heading text-xs font-bold text-[#1E293B] hover:bg-[#FBBF24] transition-colors"
                 >
-                  <Download className="h-3 w-3" />
+                  <Download className="h-3 w-3" strokeWidth={2.5} />
                   CSV
                 </a>
                 <a
                   href={buildExportUrl(r.type, "xlsx")}
-                  className="inline-flex flex-1 h-9 sm:h-8 items-center justify-center gap-1 rounded-md bg-[#2563EB] text-xs font-medium text-white hover:bg-[#1D4ED8] transition-colors"
+                  className="inline-flex flex-1 min-h-10 sm:min-h-8 items-center justify-center gap-1 rounded-full border-2 border-[#1E293B] bg-[#7C3AED] font-heading text-xs font-bold text-white shadow-[2px_2px_0_#1E293B] hover:bg-[#6D28D9] transition-colors"
                 >
                   <FileSpreadsheet className="h-3 w-3" />
                   Excel

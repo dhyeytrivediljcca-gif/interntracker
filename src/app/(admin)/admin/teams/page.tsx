@@ -70,14 +70,14 @@ export default async function AdminTeamsPage() {
                       className="flex items-center justify-between gap-2.5 py-2.5 first:pt-0 last:pb-0 text-xs"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[11px] font-semibold text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#60A5FA]">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border-2 border-[#1E293B] bg-[#8B5CF6] font-heading text-[11px] font-bold text-white">
                           {m.fullName.charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
                           <p className="font-medium text-ink truncate">
                             {m.fullName}{" "}
                             {m.isLeader ? (
-                              <span className="text-[#2563EB] dark:text-[#60A5FA]">(Leader)</span>
+                              <span className="font-bold text-[#7C3AED]">(Leader)</span>
                             ) : null}
                           </p>
                           <p className="text-[11px] text-muted truncate">
@@ -94,7 +94,7 @@ export default async function AdminTeamsPage() {
                 <div className="pt-3 border-t border-hairline">
                   <Link
                     href={`/admin/internships/${item.id}`}
-                    className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                    className="font-heading text-xs font-bold text-[#7C3AED] hover:underline"
                   >
                     Open Internship Record →
                   </Link>

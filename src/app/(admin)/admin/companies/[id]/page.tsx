@@ -115,7 +115,7 @@ export default async function AdminCompanyDetailPage({
       <div className="space-y-1">
         <Link
           href="/admin/companies"
-          className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+          className="inline-flex items-center gap-1 font-heading text-xs font-bold text-[#7C3AED] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Company Directory

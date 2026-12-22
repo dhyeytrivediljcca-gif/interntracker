@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { Download, FileSpreadsheet, Loader2 } from "lucide-react";
-import {
-  AnalyticsChartsGrid,
-  type AnalyticsChartsData,
-} from "@/components/charts/analytics-charts";
+import type { AnalyticsChartsData } from "@/components/charts/analytics-charts";
 import {
   Card,
   CardContent,
@@ -14,6 +12,23 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Select } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+
+const AnalyticsChartsGrid = dynamic(
+  () =>
+    import("@/components/charts/analytics-charts").then(
+      (mod) => mod.AnalyticsChartsGrid
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Skeleton className="h-[320px] w-full rounded-[16px]" />
+        <Skeleton className="h-[320px] w-full rounded-[16px]" />
+      </div>
+    ),
+  }
+);
 
 const EXPORT_REPORTS = [
   {
@@ -79,12 +94,19 @@ export function AnalyticsHubClient({
   const [companyId, setCompanyId] = useState("");
   const [status, setStatus] = useState("");
 
+  const hasMountedRef = useRef(false);
+
   const semesters = academicYearId
     ? academicYears.find((y) => y.id === academicYearId)?.semesters ?? []
     : academicYears.flatMap((y) => y.semesters);
 
   useEffect(() => {
-    let active = true;
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+
+    const controller = new AbortController();
     const p = new URLSearchParams();
     if (academicYearId) p.set("academicYearId", academicYearId);
     if (semesterId) p.set("semesterId", semesterId);
@@ -92,20 +114,23 @@ export function AnalyticsHubClient({
     if (status) p.set("status", status);
 
     queueMicrotask(() => {
-      if (!active) return;
+      if (controller.signal.aborted) return;
       setLoading(true);
-      fetch(`/api/admin/analytics?${p.toString()}`)
+      fetch(`/api/admin/analytics?${p.toString()}`, {
+        signal: controller.signal,
+      })
         .then((r) => r.json())
         .then((res) => {
-          if (active && res?.charts) setCharts(res.charts);
+          if (res?.charts) setCharts(res.charts);
         })
+        .catch(() => undefined)
         .finally(() => {
-          if (active) setLoading(false);
+          if (!controller.signal.aborted) setLoading(false);
         });
     });
 
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [academicYearId, semesterId, companyId, status]);
 

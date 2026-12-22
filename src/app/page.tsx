@@ -7,8 +7,6 @@ import { HeroSection } from "@/components/landing/hero-section";
 import { HowItWorksSection } from "@/components/landing/how-it-works";
 import { LandingNavbar } from "@/components/landing/navbar";
 import { MarqueeStrip } from "@/components/landing/marquee-strip";
-import { auth } from "@/lib/auth/auth";
-import { isAdminRole } from "@/lib/permissions";
 
 export const metadata: Metadata = {
   title: "InternTracker — Manage Internships. Track Progress. Build Careers.",
@@ -31,26 +29,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function HomePage() {
-  const session = await auth();
-  const portalHref = session?.user
-    ? isAdminRole(session.user.role)
-      ? "/admin/dashboard"
-      : "/student/dashboard"
-    : null;
-
+export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#FFFDF5] text-[#1E293B] flex flex-col">
-      <LandingNavbar portalHref={portalHref} />
+      <LandingNavbar portalHref={null} />
       <main className="flex-1">
-        <HeroSection portalHref={portalHref} />
+        <HeroSection portalHref={null} />
         <MarqueeStrip />
         <FeaturesSection />
         <HowItWorksSection />
-        <BenefitsSection portalHref={portalHref} />
+        <BenefitsSection portalHref={null} />
         <FaqSection />
       </main>
-      <FinalCtaAndFooter portalHref={portalHref} />
+      <FinalCtaAndFooter portalHref={null} />
     </div>
   );
 }

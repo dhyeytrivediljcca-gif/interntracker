@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Building2,
   Loader2,
@@ -25,7 +25,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Select } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   EnterpriseTable,
   EnterpriseTableHead,
@@ -45,25 +44,38 @@ interface AdminUserRow {
   } | null;
 }
 
+interface SettingsInitialData {
+  settings: {
+    collegeName: string;
+    weeklyReportDeadlineDay: string;
+    allowStudentSelfRegistration: boolean;
+  };
+  adminUsers: AdminUserRow[];
+}
+
 export function AdminSettingsClient({
   currentUserRole,
+  initialData,
 }: {
   currentUserRole: string;
+  initialData: SettingsInitialData;
 }) {
   const isSuperAdmin = currentUserRole === "SUPER_ADMIN";
-  const [loading, setLoading] = useState(true);
 
-  const [savedSettings, setSavedSettings] = useState({
-    collegeName: "",
-    weeklyReportDeadlineDay: "Sunday",
-    allowStudentSelfRegistration: true,
-  });
+  const [savedSettings, setSavedSettings] = useState(initialData.settings);
 
-  const [collegeName, setCollegeName] = useState("");
-  const [weeklyReportDeadlineDay, setWeeklyReportDeadlineDay] =
-    useState("Sunday");
-  const [allowSelfReg, setAllowSelfReg] = useState(true);
-  const [adminUsers, setAdminUsers] = useState<AdminUserRow[]>([]);
+  const [collegeName, setCollegeName] = useState(
+    initialData.settings.collegeName
+  );
+  const [weeklyReportDeadlineDay, setWeeklyReportDeadlineDay] = useState(
+    initialData.settings.weeklyReportDeadlineDay
+  );
+  const [allowSelfReg, setAllowSelfReg] = useState(
+    initialData.settings.allowStudentSelfRegistration
+  );
+  const [adminUsers, setAdminUsers] = useState<AdminUserRow[]>(
+    initialData.adminUsers
+  );
   const [savingSettings, setSavingSettings] = useState(false);
 
   const [newName, setNewName] = useState("");
@@ -73,21 +85,6 @@ export function AdminSettingsClient({
   const [newDept, setNewDept] = useState("");
   const [newEmpCode, setNewEmpCode] = useState("");
   const [creatingAdmin, setCreatingAdmin] = useState(false);
-
-  useEffect(() => {
-    fetch("/api/admin/settings")
-      .then((r) => r.json())
-      .then((data) => {
-        if (data.settings) {
-          setSavedSettings(data.settings);
-          setCollegeName(data.settings.collegeName);
-          setWeeklyReportDeadlineDay(data.settings.weeklyReportDeadlineDay);
-          setAllowSelfReg(data.settings.allowStudentSelfRegistration);
-        }
-        setAdminUsers(data.adminUsers ?? []);
-      })
-      .finally(() => setLoading(false));
-  }, []);
 
   const hasUnsavedConfig =
     collegeName !== savedSettings.collegeName ||
@@ -180,19 +177,6 @@ export function AdminSettingsClient({
       setCreatingAdmin(false);
     }
   };
-
-  if (loading) {
-    return (
-      <div className="space-y-5">
-        <Skeleton className="h-20 w-full" />
-        <div className="grid gap-5 lg:grid-cols-2">
-          <Skeleton className="h-64 w-full" />
-          <Skeleton className="h-64 w-full" />
-        </div>
-        <Skeleton className="h-56 w-full" />
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-5">

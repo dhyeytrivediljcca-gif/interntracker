@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { Prisma } from "@prisma/client";
 import { SITE_CONFIG } from "@/config/site";
 import { prisma } from "@/lib/db/prisma";
@@ -15,7 +16,8 @@ const ACTIVE_INTERNSHIP_STATUSES = [
   "REVISION_REQUIRED",
 ] as const;
 
-export async function getStudentCurrentInternship(studentProfileId: string) {
+export const getStudentCurrentInternship = cache(
+  async (studentProfileId: string) => {
   const internship = await prisma.internship.findFirst({
     where: {
       status: { not: "REJECTED" },
@@ -55,7 +57,7 @@ export async function getStudentCurrentInternship(studentProfileId: string) {
   });
 
   return internship;
-}
+});
 
 export async function registerOrUpdateInternship(params: {
   actorUserId: string;

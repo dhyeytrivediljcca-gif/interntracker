@@ -1,5 +1,4 @@
 import { AppShell, type NavItem } from "@/components/shared/app-shell";
-import { prisma } from "@/lib/db/prisma";
 import { requireStudentPage } from "@/lib/permissions";
 
 const STUDENT_NAV: NavItem[] = [
@@ -26,10 +25,7 @@ export default async function StudentLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user } = await requireStudentPage();
-  const unreadCount = await prisma.notification.count({
-    where: { userId: user.id, isRead: false },
-  });
+  const { user, unreadNotifications } = await requireStudentPage();
 
   return (
     <AppShell
@@ -37,7 +33,7 @@ export default async function StudentLayout({
       userName={user.name}
       userEmail={user.email}
       userRoleLabel="Student"
-      unreadNotifications={unreadCount}
+      unreadNotifications={unreadNotifications}
       profileHref="/student/profile"
       settingsHref="/student/settings"
       navItems={STUDENT_NAV}

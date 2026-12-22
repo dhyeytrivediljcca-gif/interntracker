@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
   Eye,
@@ -67,14 +67,20 @@ interface AdminReportRow {
 }
 
 export function AdminReportsClient({
+  initialData,
   companies,
 }: {
+  initialData: {
+    items: AdminReportRow[];
+    pagination: { page: number; pageSize: number; total: number; totalPages: number };
+  };
   companies: Array<{ id: string; name: string }>;
 }) {
-  const [items, setItems] = useState<AdminReportRow[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  const [items, setItems] = useState<AdminReportRow[]>(initialData.items);
+  const [loading, setLoading] = useState(false);
+  const [page, setPage] = useState(initialData.pagination.page);
+  const [totalPages, setTotalPages] = useState(initialData.pagination.totalPages);
+  const hasMountedRef = useRef(false);
 
   const [search, setSearch] = useState("");
   const [companyId, setCompanyId] = useState("");
@@ -85,28 +91,45 @@ export function AdminReportsClient({
   const [comment, setComment] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const loadReports = useCallback(() => {
-    const p = new URLSearchParams();
-    p.set("page", String(page));
-    if (search.trim()) p.set("search", search.trim());
-    if (companyId) p.set("companyId", companyId);
-    if (weekNumber.trim()) p.set("weekNumber", weekNumber.trim());
-    if (status) p.set("status", status);
+  const loadReports = useCallback(
+    (signal?: AbortSignal) => {
+      const p = new URLSearchParams();
+      p.set("page", String(page));
+      if (search.trim()) p.set("search", search.trim());
+      if (companyId) p.set("companyId", companyId);
+      if (weekNumber.trim()) p.set("weekNumber", weekNumber.trim());
+      if (status) p.set("status", status);
 
-    setLoading(true);
-    fetch(`/api/admin/reports?${p.toString()}`)
-      .then((r) => r.json())
-      .then((data) => {
-        setItems(data.items ?? []);
-        setTotalPages(data.pagination?.totalPages ?? 1);
-      })
-      .finally(() => setLoading(false));
-  }, [page, search, companyId, weekNumber, status]);
+      setLoading(true);
+      fetch(`/api/admin/reports?${p.toString()}`, { signal })
+        .then((r) => r.json())
+        .then((data) => {
+          setItems(data.items ?? []);
+          setTotalPages(data.pagination?.totalPages ?? 1);
+        })
+        .catch(() => undefined)
+        .finally(() => {
+          if (!signal?.aborted) setLoading(false);
+        });
+    },
+    [page, search, companyId, weekNumber, status]
+  );
 
   useEffect(() => {
-    const timer = setTimeout(loadReports, 200);
-    return () => clearTimeout(timer);
-  }, [loadReports]);
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    const controller = new AbortController();
+    const timer = window.setTimeout(
+      () => loadReports(controller.signal),
+      search.trim() || weekNumber.trim() ? 180 : 0
+    );
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [loadReports, search, weekNumber]);
 
   const handleAction = async (
     action: "UNDER_REVIEW" | "APPROVED" | "REVISION_REQUIRED" | "REOPEN"

@@ -1,5 +1,4 @@
 import { AppShell, type NavItem } from "@/components/shared/app-shell";
-import { prisma } from "@/lib/db/prisma";
 import { requireAdminPage } from "@/lib/permissions";
 
 const ADMIN_NAV: NavItem[] = [
@@ -33,10 +32,7 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user } = await requireAdminPage();
-  const unreadCount = await prisma.notification.count({
-    where: { userId: user.id, isRead: false },
-  });
+  const { user, unreadNotifications } = await requireAdminPage();
 
   return (
     <AppShell
@@ -44,7 +40,7 @@ export default async function AdminLayout({
       userName={user.name}
       userEmail={user.email}
       userRoleLabel={user.role === "SUPER_ADMIN" ? "Super Admin" : "Admin / Faculty"}
-      unreadNotifications={unreadCount}
+      unreadNotifications={unreadNotifications}
       settingsHref="/admin/settings"
       navItems={ADMIN_NAV}
       mobileBottomItems={MOBILE_BOTTOM}

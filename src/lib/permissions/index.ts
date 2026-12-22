@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
 import type { UserRole } from "@prisma/client";
@@ -16,11 +17,14 @@ export function isAdminRole(role?: UserRole | string | null): boolean {
   return role === "ADMIN" || role === "SUPER_ADMIN";
 }
 
+const getCachedAuth = cache(async () => auth());
+
 /**
  * Server Component guard: requires an authenticated active user.
+ * Memoized per request so layouts and pages share a single DB lookup.
  */
-export async function requirePageSession() {
-  const session = await auth();
+export const requirePageSession = cache(async () => {
+  const session = await getCachedAuth();
   if (!session?.user?.id) {
     redirect("/login");
   }
@@ -32,27 +36,51 @@ export async function requirePageSession() {
     redirect("/login");
   }
   return dbUser;
-}
+});
 
-export async function requireStudentPage() {
-  const user = await requirePageSession();
-  if (user.role !== "STUDENT") {
-    redirect("/admin/dashboard");
+export const requireStudentPage = cache(async () => {
+  const session = await getCachedAuth();
+  if (!session?.user?.id) {
+    redirect("/login");
   }
-  let profile = await prisma.studentProfile.findUnique({
-    where: { userId: user.id },
-    include: {
-      academicYear: true,
-      semester: true,
+
+  const dbUser = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      role: true,
+      isActive: true,
+      studentProfile: {
+        include: {
+          academicYear: true,
+          semester: true,
+        },
+      },
+      _count: {
+        select: {
+          notifications: { where: { isRead: false } },
+        },
+      },
     },
   });
+
+  if (!dbUser || !dbUser.isActive) {
+    redirect("/login");
+  }
+  if (dbUser.role !== "STUDENT") {
+    redirect("/admin/dashboard");
+  }
+
+  let profile = dbUser.studentProfile;
   if (!profile) {
     const defaultYear = await prisma.academicYear.findFirst({
       where: { isDefault: true },
     });
     profile = await prisma.studentProfile.create({
       data: {
-        userId: user.id,
+        userId: dbUser.id,
         academicYearId: defaultYear?.id ?? null,
       },
       include: {
@@ -61,24 +89,73 @@ export async function requireStudentPage() {
       },
     });
   }
-  return { user, profile };
-}
 
-export async function requireAdminPage() {
-  const user = await requirePageSession();
-  if (!isAdminRole(user.role)) {
+  const user = {
+    id: dbUser.id,
+    name: dbUser.name,
+    email: dbUser.email,
+    role: dbUser.role,
+    isActive: dbUser.isActive,
+  };
+
+  return {
+    user,
+    profile,
+    unreadNotifications: dbUser._count.notifications,
+  };
+});
+
+export const requireAdminPage = cache(async () => {
+  const session = await getCachedAuth();
+  if (!session?.user?.id) {
+    redirect("/login");
+  }
+
+  const dbUser = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      role: true,
+      isActive: true,
+      adminProfile: true,
+      _count: {
+        select: {
+          notifications: { where: { isRead: false } },
+        },
+      },
+    },
+  });
+
+  if (!dbUser || !dbUser.isActive) {
+    redirect("/login");
+  }
+  if (!isAdminRole(dbUser.role)) {
     redirect("/student/dashboard");
   }
-  let profile = await prisma.adminProfile.findUnique({
-    where: { userId: user.id },
-  });
+
+  let profile = dbUser.adminProfile;
   if (!profile) {
     profile = await prisma.adminProfile.create({
-      data: { userId: user.id },
+      data: { userId: dbUser.id },
     });
   }
-  return { user, profile };
-}
+
+  const user = {
+    id: dbUser.id,
+    name: dbUser.name,
+    email: dbUser.email,
+    role: dbUser.role,
+    isActive: dbUser.isActive,
+  };
+
+  return {
+    user,
+    profile,
+    unreadNotifications: dbUser._count.notifications,
+  };
+});
 
 /**
  * Route Handler / API guard: returns authenticated user or throws HttpError.

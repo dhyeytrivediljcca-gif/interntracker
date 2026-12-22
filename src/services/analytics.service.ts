@@ -63,7 +63,16 @@ export async function getAdminAnalytics(filters: AnalyticsFilterInput = {}) {
     }),
     prisma.internship.findMany({
       where: internshipWhere,
-      include: {
+      select: {
+        id: true,
+        status: true,
+        type: true,
+        isChargeable: true,
+        stipendApplicable: true,
+        stipendAmount: true,
+        startDate: true,
+        endDate: true,
+        studentId: true,
         company: { select: { id: true, name: true } },
         semester: { select: { id: true, name: true, number: true } },
         members: {
@@ -72,7 +81,6 @@ export async function getAdminAnalytics(filters: AnalyticsFilterInput = {}) {
         },
         weeklyReports: {
           select: {
-            id: true,
             studentId: true,
             weekNumber: true,
             status: true,
@@ -178,6 +186,9 @@ export async function getAdminAnalytics(filters: AnalyticsFilterInput = {}) {
         .filter((id): id is string => Boolean(id));
       const participantIds =
         memberIds.length > 0 ? memberIds : [item.studentId];
+      const reportStatusByKey = new Map(
+        item.weeklyReports.map((r) => [`${r.studentId}:${r.weekNumber}`, r.status])
+      );
 
       for (const win of windows) {
         if (win.isPastDue || win.isCurrent) {
@@ -188,10 +199,8 @@ export async function getAdminAnalytics(filters: AnalyticsFilterInput = {}) {
         }
         if (win.isPastDue) {
           for (const pid of participantIds) {
-            const report = item.weeklyReports.find(
-              (r) => r.studentId === pid && r.weekNumber === win.weekNumber
-            );
-            if (!report || report.status === "NOT_SUBMITTED") {
+            const reportStatus = reportStatusByKey.get(`${pid}:${win.weekNumber}`);
+            if (!reportStatus || reportStatus === "NOT_SUBMITTED") {
               calculatedMissingPastDueReports += 1;
             }
           }

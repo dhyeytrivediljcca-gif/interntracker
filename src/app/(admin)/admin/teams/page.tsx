@@ -17,11 +17,22 @@ export default async function AdminTeamsPage() {
 
   const internships = await prisma.internship.findMany({
     orderBy: { createdAt: "desc" },
-    include: {
+    select: {
+      id: true,
+      title: true,
+      status: true,
       company: { select: { name: true } },
       semester: { select: { name: true } },
       members: {
         orderBy: [{ isLeader: "desc" }, { createdAt: "asc" }],
+        select: {
+          id: true,
+          fullName: true,
+          enrollmentNo: true,
+          assignedRole: true,
+          isLeader: true,
+          invitationStatus: true,
+        },
       },
     },
   });

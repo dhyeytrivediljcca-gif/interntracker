@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { handleApiError, requireApiUser } from "@/lib/permissions";
 import { createAdminSchema } from "@/lib/validations/admin";
+import { getAdminSettingsOverview } from "@/services/admin-queries.service";
 import { logAudit } from "@/services/audit.service";
 
 const settingsUpdateSchema = z.object({
@@ -15,42 +16,8 @@ const settingsUpdateSchema = z.object({
 export async function GET() {
   try {
     await requireApiUser(["ADMIN", "SUPER_ADMIN"]);
-    const [rawSettings, adminUsers] = await Promise.all([
-      prisma.systemSetting.findMany(),
-      prisma.user.findMany({
-        where: { role: { in: ["ADMIN", "SUPER_ADMIN"] } },
-        orderBy: { createdAt: "asc" },
-        select: {
-          id: true,
-          name: true,
-          email: true,
-          role: true,
-          isActive: true,
-          lastLoginAt: true,
-          adminProfile: {
-            select: {
-              employeeCode: true,
-              department: true,
-              designation: true,
-            },
-          },
-        },
-      }),
-    ]);
-
-    const settingsMap = Object.fromEntries(
-      rawSettings.map((s) => [s.key, s.value])
-    );
-
-    return NextResponse.json({
-      settings: {
-        collegeName: settingsMap.collegeName ?? "Engineering College Internship Cell",
-        weeklyReportDeadlineDay: settingsMap.weeklyReportDeadlineDay ?? "Sunday",
-        allowStudentSelfRegistration:
-          (settingsMap.allowStudentSelfRegistration ?? "true") === "true",
-      },
-      adminUsers,
-    });
+    const overview = await getAdminSettingsOverview();
+    return NextResponse.json(overview);
   } catch (error) {
     return handleApiError(error);
   }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpDown,
@@ -45,9 +45,14 @@ interface StudentRow {
 }
 
 export function StudentsClient({
+  initialData,
   academicYears,
   companies,
 }: {
+  initialData: {
+    items: StudentRow[];
+    pagination: { page: number; pageSize: number; total: number; totalPages: number };
+  };
   academicYears: Array<{
     id: string;
     name: string;
@@ -55,11 +60,12 @@ export function StudentsClient({
   }>;
   companies: Array<{ id: string; name: string }>;
 }) {
-  const [items, setItems] = useState<StudentRow[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [total, setTotal] = useState(0);
+  const [items, setItems] = useState<StudentRow[]>(initialData.items);
+  const [loading, setLoading] = useState(false);
+  const [page, setPage] = useState(initialData.pagination.page);
+  const [totalPages, setTotalPages] = useState(initialData.pagination.totalPages);
+  const [total, setTotal] = useState(initialData.pagination.total);
+  const hasMountedRef = useRef(false);
 
   const [search, setSearch] = useState("");
   const [academicYearId, setAcademicYearId] = useState("");
@@ -99,19 +105,34 @@ export function StudentsClient({
   );
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
       setLoading(true);
-      fetch(`/api/admin/students?${buildQueryString(true)}`)
+      fetch(`/api/admin/students?${buildQueryString(true)}`, {
+        signal: controller.signal,
+      })
         .then((r) => r.json())
         .then((data) => {
           setItems(data.items ?? []);
           setTotal(data.pagination?.total ?? 0);
           setTotalPages(data.pagination?.totalPages ?? 1);
         })
-        .finally(() => setLoading(false));
-    }, 200);
-    return () => clearTimeout(timer);
-  }, [buildQueryString]);
+        .catch(() => undefined)
+        .finally(() => {
+          if (!controller.signal.aborted) setLoading(false);
+        });
+    }, search.trim() ? 180 : 0);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [buildQueryString, search]);
 
   const toggleSort = (col: string) => {
     if (sortBy === col) {

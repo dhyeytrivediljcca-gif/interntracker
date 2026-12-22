@@ -4,31 +4,13 @@ import { handleApiError, requireApiUser } from "@/lib/permissions";
 import { sanitizeText } from "@/lib/security/sanitize";
 import { studentProfileSchema } from "@/lib/validations/profile";
 import { logAudit } from "@/services/audit.service";
+import { getStudentProfilePageData } from "@/services/student-profile.service";
 
 export async function GET() {
   try {
     const apiUser = await requireApiUser(["STUDENT"]);
-    const profile = await prisma.studentProfile.findUnique({
-      where: { userId: apiUser.id },
-      include: {
-        user: {
-          select: { id: true, name: true, email: true, emailVerified: true },
-        },
-        academicYear: true,
-        semester: true,
-      },
-    });
-    const academicYears = await prisma.academicYear.findMany({
-      orderBy: [{ isDefault: "desc" }, { name: "desc" }],
-      include: {
-        semesters: {
-          where: { isActive: true },
-          orderBy: { number: "asc" },
-        },
-      },
-    });
-
-    return NextResponse.json({ profile, academicYears });
+    const data = await getStudentProfilePageData(apiUser.id);
+    return NextResponse.json(data);
   } catch (error) {
     return handleApiError(error);
   }

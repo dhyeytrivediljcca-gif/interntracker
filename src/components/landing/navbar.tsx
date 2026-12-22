@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { SessionProvider, useSession } from "next-auth/react";
 import { Menu } from "lucide-react";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import {
@@ -30,7 +31,27 @@ export function LandingNavbar({
 }: {
   portalHref: string | null;
 }) {
+  return (
+    <SessionProvider refetchOnWindowFocus={false}>
+      <LandingNavbarInner portalHref={portalHref} />
+    </SessionProvider>
+  );
+}
+
+function LandingNavbarInner({
+  portalHref,
+}: {
+  portalHref: string | null;
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { data: session } = useSession();
+  const role = session?.user?.role;
+  const sessionPortalHref = session?.user
+    ? role === "ADMIN" || role === "SUPER_ADMIN"
+      ? "/admin/dashboard"
+      : "/student/dashboard"
+    : null;
+  const resolvedPortalHref = portalHref ?? sessionPortalHref;
 
   return (
     <>
@@ -64,8 +85,11 @@ export function LandingNavbar({
           </nav>
 
           <div className="hidden md:flex items-center gap-3 shrink-0">
-            {portalHref ? (
-              <Link href={portalHref} className={PLAYFUL_PRIMARY_CTA_CLASSES}>
+            {resolvedPortalHref ? (
+              <Link
+                href={resolvedPortalHref}
+                className={PLAYFUL_PRIMARY_CTA_CLASSES}
+              >
                 <span>Open Dashboard</span>
                 <ButtonArrowCircle />
               </Link>
@@ -127,9 +151,9 @@ export function LandingNavbar({
             </nav>
 
             <div className="flex flex-col gap-3 border-t-2 border-[#1E293B] pt-5">
-              {portalHref ? (
+              {resolvedPortalHref ? (
                 <Link
-                  href={portalHref}
+                  href={resolvedPortalHref}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     PLAYFUL_PRIMARY_CTA_CLASSES,

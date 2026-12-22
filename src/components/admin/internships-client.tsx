@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ClipboardList, Eye, Search } from "lucide-react";
 import {
@@ -41,9 +41,14 @@ interface InternshipRow {
 }
 
 export function InternshipsClient({
+  initialData,
   academicYears,
   companies,
 }: {
+  initialData: {
+    items: InternshipRow[];
+    pagination: { page: number; pageSize: number; total: number; totalPages: number };
+  };
   academicYears: Array<{
     id: string;
     name: string;
@@ -51,10 +56,11 @@ export function InternshipsClient({
   }>;
   companies: Array<{ id: string; name: string }>;
 }) {
-  const [items, setItems] = useState<InternshipRow[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  const [items, setItems] = useState<InternshipRow[]>(initialData.items);
+  const [loading, setLoading] = useState(false);
+  const [page, setPage] = useState(initialData.pagination.page);
+  const [totalPages, setTotalPages] = useState(initialData.pagination.totalPages);
+  const hasMountedRef = useRef(false);
 
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
@@ -67,7 +73,13 @@ export function InternshipsClient({
     : academicYears.flatMap((y) => y.semesters);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
       const p = new URLSearchParams();
       p.set("page", String(page));
       if (search.trim()) p.set("search", search.trim());
@@ -77,15 +89,24 @@ export function InternshipsClient({
       if (companyId) p.set("companyId", companyId);
 
       setLoading(true);
-      fetch(`/api/admin/internships?${p.toString()}`)
+      fetch(`/api/admin/internships?${p.toString()}`, {
+        signal: controller.signal,
+      })
         .then((r) => r.json())
         .then((data) => {
           setItems(data.items ?? []);
           setTotalPages(data.pagination?.totalPages ?? 1);
         })
-        .finally(() => setLoading(false));
-    }, 200);
-    return () => clearTimeout(timer);
+        .catch(() => undefined)
+        .finally(() => {
+          if (!controller.signal.aborted) setLoading(false);
+        });
+    }, search.trim() ? 180 : 0);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, [page, search, status, academicYearId, semesterId, companyId]);
 
   return (

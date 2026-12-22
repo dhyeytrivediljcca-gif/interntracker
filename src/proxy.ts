@@ -19,6 +19,15 @@ export default auth((req) => {
   const role = session?.user?.role;
   const isAdmin = role === "ADMIN" || role === "SUPER_ADMIN";
 
+  if (pathname === "/portal") {
+    if (!isLoggedIn) {
+      return NextResponse.redirect(new URL("/login", nextUrl));
+    }
+    return NextResponse.redirect(
+      new URL(isAdmin ? "/admin/dashboard" : "/student/dashboard", nextUrl)
+    );
+  }
+
   if (pathname.startsWith("/student")) {
     if (!isLoggedIn) {
       const loginUrl = new URL("/login", nextUrl);
@@ -52,6 +61,7 @@ export default auth((req) => {
 
 export const config = {
   matcher: [
+    "/portal",
     "/student/:path*",
     "/admin/:path*",
     "/login",

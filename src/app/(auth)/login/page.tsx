@@ -2,8 +2,7 @@
 
 import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { getSession, signIn } from "next-auth/react";
+import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
@@ -12,9 +11,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PasswordInput } from "@/components/ui/password-input";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
+import { loginAction } from "./actions";
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const registered = searchParams.get("registered");
   const verified = searchParams.get("verified");
@@ -32,31 +31,28 @@ function LoginForm() {
 
   const onSubmit = async (values: LoginInput) => {
     setServerError(null);
-    const res = await signIn("credentials", {
-      email: values.email,
-      password: values.password,
-      redirect: false,
-    });
-
-    if (res?.error) {
-      setServerError("Invalid email address or password.");
-      return;
+    try {
+      const result = await loginAction({
+        email: values.email,
+        password: values.password,
+        callbackUrl,
+      });
+      if (result?.error) {
+        setServerError(result.error);
+      }
+    } catch (error) {
+      // Next.js redirect() inside Server Action throws a framework redirect error during navigation
+      if (
+        error &&
+        typeof error === "object" &&
+        "digest" in error &&
+        typeof (error as { digest?: unknown }).digest === "string" &&
+        (error as { digest: string }).digest.startsWith("NEXT_REDIRECT")
+      ) {
+        throw error;
+      }
+      setServerError("Unable to sign in right now. Please try again.");
     }
-
-    const session = await getSession();
-    const role = session?.user?.role;
-    const isAdmin = role === "ADMIN" || role === "SUPER_ADMIN";
-    const destination =
-      callbackUrl &&
-      ((isAdmin && callbackUrl.startsWith("/admin")) ||
-        (!isAdmin && callbackUrl.startsWith("/student")))
-        ? callbackUrl
-        : isAdmin
-          ? "/admin/dashboard"
-          : "/student/dashboard";
-
-    router.push(destination);
-    router.refresh();
   };
 
   return (

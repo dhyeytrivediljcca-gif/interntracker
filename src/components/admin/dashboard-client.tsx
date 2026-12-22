@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -17,10 +18,7 @@ import {
   RotateCcw,
   ShieldCheck,
 } from "lucide-react";
-import {
-  AnalyticsChartsGrid,
-  type AnalyticsChartsData,
-} from "@/components/charts/analytics-charts";
+import type { AnalyticsChartsData } from "@/components/charts/analytics-charts";
 import { StaggerGrid, StaggerItem } from "@/components/shared/motion";
 import { StatCard } from "@/components/shared/stat-card";
 import { Badge } from "@/components/ui/badge";
@@ -34,7 +32,24 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import { formatDateTime } from "@/lib/utils/format";
+
+const AnalyticsChartsGrid = dynamic(
+  () =>
+    import("@/components/charts/analytics-charts").then(
+      (mod) => mod.AnalyticsChartsGrid
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Skeleton className="h-[320px] w-full rounded-[16px]" />
+        <Skeleton className="h-[320px] w-full rounded-[16px]" />
+      </div>
+    ),
+  }
+);
 
 interface FilterOptions {
   academicYears: Array<{
@@ -85,6 +100,8 @@ export function AdminDashboardClient({
   const [companyId, setCompanyId] = useState("");
   const [status, setStatus] = useState("");
 
+  const hasMountedRef = useRef(false);
+
   const hasFilters = Boolean(
     academicYearId || semesterId || department.trim() || companyId || status
   );
@@ -95,31 +112,39 @@ export function AdminDashboardClient({
     : filterOptions.academicYears.flatMap((y) => y.semesters);
 
   useEffect(() => {
-    let active = true;
-    const params = new URLSearchParams();
-    if (academicYearId) params.set("academicYearId", academicYearId);
-    if (semesterId) params.set("semesterId", semesterId);
-    if (department.trim()) params.set("department", department.trim());
-    if (companyId) params.set("companyId", companyId);
-    if (status) params.set("status", status);
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
 
-    queueMicrotask(() => {
-      if (!active) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      const params = new URLSearchParams();
+      if (academicYearId) params.set("academicYearId", academicYearId);
+      if (semesterId) params.set("semesterId", semesterId);
+      if (department.trim()) params.set("department", department.trim());
+      if (companyId) params.set("companyId", companyId);
+      if (status) params.set("status", status);
+
       setLoading(true);
-      fetch(`/api/admin/analytics?${params.toString()}`)
+      fetch(`/api/admin/analytics?${params.toString()}`, {
+        signal: controller.signal,
+      })
         .then((r) => r.json())
         .then((res) => {
-          if (active && res?.kpis && res?.charts) {
+          if (res?.kpis && res?.charts) {
             setData(res);
           }
         })
+        .catch(() => undefined)
         .finally(() => {
-          if (active) setLoading(false);
+          if (!controller.signal.aborted) setLoading(false);
         });
-    });
+    }, department.trim() ? 200 : 0);
 
     return () => {
-      active = false;
+      window.clearTimeout(timer);
+      controller.abort();
     };
   }, [academicYearId, semesterId, department, companyId, status]);
 

@@ -1,13 +1,15 @@
 import { StudentsClient } from "@/components/admin/students-client";
 import { prisma } from "@/lib/db/prisma";
 import { requireAdminPage } from "@/lib/permissions";
+import { queryAdminStudents } from "@/services/admin-queries.service";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminStudentsPage() {
   await requireAdminPage();
 
-  const [academicYears, companies] = await Promise.all([
+  const [initialData, academicYears, companies] = await Promise.all([
+    queryAdminStudents({ page: 1, pageSize: 15 }),
     prisma.academicYear.findMany({
       orderBy: [{ isDefault: "desc" }, { name: "desc" }],
       select: {
@@ -25,5 +27,11 @@ export default async function AdminStudentsPage() {
     }),
   ]);
 
-  return <StudentsClient academicYears={academicYears} companies={companies} />;
+  return (
+    <StudentsClient
+      initialData={initialData}
+      academicYears={academicYears}
+      companies={companies}
+    />
+  );
 }

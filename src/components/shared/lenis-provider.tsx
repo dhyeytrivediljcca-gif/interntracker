@@ -25,7 +25,7 @@ export function LenisProvider() {
 
     const startLenis = () => {
       cleanup();
-      if (media.matches) return;
+      if (media.matches || pathname !== "/") return;
 
       const instance = new Lenis({
         duration: 0.9,
@@ -46,7 +46,7 @@ export function LenisProvider() {
     startLenis();
 
     const onMotionChange = () => {
-      if (media.matches) {
+      if (media.matches || pathname !== "/") {
         cleanup();
       } else {
         startLenis();
@@ -95,7 +95,7 @@ export function LenisProvider() {
       document.removeEventListener("click", onAnchorClick, true);
       cleanup();
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const hash = window.location.hash;

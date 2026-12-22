@@ -1,13 +1,15 @@
 import { InternshipsClient } from "@/components/admin/internships-client";
 import { prisma } from "@/lib/db/prisma";
 import { requireAdminPage } from "@/lib/permissions";
+import { queryAdminInternships } from "@/services/admin-queries.service";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminInternshipsPage() {
   await requireAdminPage();
 
-  const [academicYears, companies] = await Promise.all([
+  const [initialData, academicYears, companies] = await Promise.all([
+    queryAdminInternships({ page: 1, pageSize: 15 }),
     prisma.academicYear.findMany({
       orderBy: [{ isDefault: "desc" }, { name: "desc" }],
       select: {
@@ -26,6 +28,10 @@ export default async function AdminInternshipsPage() {
   ]);
 
   return (
-    <InternshipsClient academicYears={academicYears} companies={companies} />
+    <InternshipsClient
+      initialData={initialData}
+      academicYears={academicYears}
+      companies={companies}
+    />
   );
 }

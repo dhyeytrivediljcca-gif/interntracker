@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Building2, Eye, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -29,24 +29,45 @@ interface CompanyDirectoryItem {
   pendingInternships: number;
 }
 
-export function CompaniesClient() {
-  const [companies, setCompanies] = useState<CompanyDirectoryItem[]>([]);
-  const [loading, setLoading] = useState(true);
+export function CompaniesClient({
+  initialCompanies,
+}: {
+  initialCompanies: CompanyDirectoryItem[];
+}) {
+  const [companies, setCompanies] =
+    useState<CompanyDirectoryItem[]>(initialCompanies);
+  const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
   const [verified, setVerified] = useState("");
+  const hasMountedRef = useRef(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
       const p = new URLSearchParams();
       if (search.trim()) p.set("search", search.trim());
       if (verified) p.set("verified", verified);
       setLoading(true);
-      fetch(`/api/admin/companies?${p.toString()}`)
+      fetch(`/api/admin/companies?${p.toString()}`, {
+        signal: controller.signal,
+      })
         .then((r) => r.json())
         .then((d) => setCompanies(d.companies ?? []))
-        .finally(() => setLoading(false));
-    }, 200);
-    return () => clearTimeout(timer);
+        .catch(() => undefined)
+        .finally(() => {
+          if (!controller.signal.aborted) setLoading(false);
+        });
+    }, search.trim() ? 180 : 0);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, [search, verified]);
 
   return (

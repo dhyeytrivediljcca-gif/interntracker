@@ -31,6 +31,7 @@ const serwist = new Serwist({
     // Never cache private student/admin/auth API responses
     {
       matcher: ({ url }) =>
+        url.pathname === "/portal" ||
         url.pathname.startsWith("/api/") ||
         url.pathname.startsWith("/student/") ||
         url.pathname.startsWith("/admin/"),

@@ -30,7 +30,15 @@ export default async function AdminStudentDetailPage({
   const student = await prisma.studentProfile.findUnique({
     where: { id },
     include: {
-      user: true,
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          isActive: true,
+          lastLoginAt: true,
+        },
+      },
       academicYear: true,
       semester: true,
       ledInternships: {

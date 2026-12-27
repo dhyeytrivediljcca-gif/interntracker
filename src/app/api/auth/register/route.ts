@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
+import { after } from "next/server";
 import { prisma } from "@/lib/db/prisma";
 import { getAppUrl } from "@/config/site";
 import { sendEmail } from "@/lib/email";
@@ -89,35 +90,40 @@ export async function POST(req: Request) {
       return created;
     });
 
-    // Optional email verification token when EMAIL_PROVIDER is configured
-    const rawToken = crypto.randomBytes(32).toString("hex");
-    const tokenHash = crypto
-      .createHash("sha256")
-      .update(rawToken)
-      .digest("hex");
-    await prisma.emailVerificationToken.create({
-      data: {
-        userId: user.id,
-        tokenHash,
-        expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
-      },
-    });
-
     const appUrl = getAppUrl(req);
-    const verifyUrl = `${appUrl}/api/auth/verify-email?token=${rawToken}`;
-    await sendEmail({
-      to: user.email,
-      subject: "Welcome to InternTrack — Verify Your Email",
-      text: `Hello ${user.name},\n\nWelcome to InternTrack! Verify your email here: ${verifyUrl}`,
-      html: `<p>Hello ${user.name},</p><p>Welcome to <strong>InternTrack</strong>.</p><p><a href="${verifyUrl}">Verify your email address</a></p>`,
-    }).catch(() => undefined);
+    after(async () => {
+      try {
+        const rawToken = crypto.randomBytes(32).toString("hex");
+        const tokenHash = crypto
+          .createHash("sha256")
+          .update(rawToken)
+          .digest("hex");
+        await prisma.emailVerificationToken.create({
+          data: {
+            userId: user.id,
+            tokenHash,
+            expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+          },
+        });
 
-    await logAudit({
-      actorId: user.id,
-      action: "STUDENT_REGISTERED",
-      entityType: "User",
-      entityId: user.id,
-      ipAddress: ip,
+        const verifyUrl = `${appUrl}/api/auth/verify-email?token=${rawToken}`;
+        await sendEmail({
+          to: user.email,
+          subject: "Welcome to InternTrack — Verify Your Email",
+          text: `Hello ${user.name},\n\nWelcome to InternTrack! Verify your email here: ${verifyUrl}`,
+          html: `<p>Hello ${user.name},</p><p>Welcome to <strong>InternTrack</strong>.</p><p><a href="${verifyUrl}">Verify your email address</a></p>`,
+        }).catch(() => undefined);
+
+        await logAudit({
+          actorId: user.id,
+          action: "STUDENT_REGISTERED",
+          entityType: "User",
+          entityId: user.id,
+          ipAddress: ip,
+        });
+      } catch (bgErr) {
+        console.error("[Register Post-Tasks Error]", bgErr);
+      }
     });
 
     return NextResponse.json(
@@ -126,9 +132,21 @@ export async function POST(req: Request) {
     );
   } catch (error) {
     console.error("[Register Error]", error);
+    const errName = error instanceof Error ? error.name : "";
+    const errMsg = error instanceof Error ? error.message : "";
+    const isDbUnreachable =
+      errName === "PrismaClientInitializationError" ||
+      errMsg.includes("Can't reach database server") ||
+      errMsg.includes("ENOTFOUND") ||
+      errMsg.includes("P1001");
+
     return NextResponse.json(
-      { error: "Unable to complete registration." },
-      { status: 500 }
+      {
+        error: isDbUnreachable
+          ? "Cannot reach the database from this network. Try setting DNS to 8.8.8.8 / 1.1.1.1 or test on your live Vercel deployment."
+          : "Unable to complete registration.",
+      },
+      { status: isDbUnreachable ? 503 : 500 }
     );
   }
 }

@@ -28,6 +28,8 @@ export async function GET(req: Request) {
         email: true,
         website: true,
         contactPerson: true,
+        contactPersonPhone: true,
+        contactPersonEmail: true,
         isVerified: true,
       },
     });

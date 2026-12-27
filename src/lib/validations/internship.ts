@@ -36,11 +36,25 @@ export const companyInputSchema = z.object({
     .optional()
     .or(z.literal("")),
   companyContactPerson: z.string().trim().max(100).optional().or(z.literal("")),
+  companyContactPersonPhone: z
+    .string()
+    .trim()
+    .max(25)
+    .optional()
+    .or(z.literal("")),
+  companyContactPersonEmail: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .email("Valid contact person email is required")
+    .optional()
+    .or(z.literal("")),
 });
 
 export const internshipRegistrationSchema = z
   .object({
     internshipId: z.string().optional(),
+    participationType: z.enum(["SOLO", "TEAM"]).optional(),
     title: z.string().trim().min(3, "Internship title is required").max(150),
     role: z.string().trim().min(2, "Role/designation is required").max(120),
     type: z.enum(["PAID", "UNPAID"]),
@@ -85,7 +99,7 @@ export const internshipRegistrationSchema = z
         path: ["endDate"],
       });
     }
-    if (data.stipendApplicable) {
+    if (data.type === "PAID" && data.stipendApplicable) {
       if (data.stipendAmount === null || data.stipendAmount === undefined || data.stipendAmount <= 0) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
@@ -93,6 +107,13 @@ export const internshipRegistrationSchema = z
           path: ["stipendAmount"],
         });
       }
+    }
+    if (data.participationType === "TEAM" && data.members.length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Add at least 1 team member or select Solo Internship",
+        path: ["members"],
+      });
     }
     if (data.isChargeable) {
       if (data.chargesAmount === null || data.chargesAmount === undefined || data.chargesAmount <= 0) {

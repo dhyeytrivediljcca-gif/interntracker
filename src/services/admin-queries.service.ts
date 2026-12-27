@@ -363,6 +363,8 @@ export async function queryAdminCompanies(filters: {
       email: true,
       website: true,
       contactPerson: true,
+      contactPersonPhone: true,
+      contactPersonEmail: true,
       registrationDate: true,
       isVerified: true,
       internships: {
@@ -412,6 +414,8 @@ export async function queryAdminCompanies(filters: {
       email: company.email,
       website: company.website,
       contactPerson: company.contactPerson,
+      contactPersonPhone: company.contactPersonPhone,
+      contactPersonEmail: company.contactPersonEmail,
       registrationDate: company.registrationDate
         ? company.registrationDate.toISOString()
         : null,

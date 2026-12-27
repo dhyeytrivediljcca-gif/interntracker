@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import { BrandedLoader } from "@/components/shared/branded-loader";
 import { LenisProvider } from "@/components/shared/lenis-provider";
 import { PwaProvider } from "@/components/shared/pwa-provider";
+import { RefreshLoader } from "@/components/shared/refresh-loader";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -19,6 +20,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <MotionConfig reducedMotion="user">
         <TooltipProvider delayDuration={180}>
           <LenisProvider />
+          <RefreshLoader />
           <BrandedLoader />
           {children}
           <Toaster

@@ -168,6 +168,7 @@ export async function GET(req: Request) {
         { header: "Mode", key: "mode", width: 12 },
         { header: "Start Date", key: "startDate", width: 14 },
         { header: "End Date", key: "endDate", width: 14 },
+        { header: "Days", key: "durationDays", width: 10 },
         { header: "Team Size", key: "teamSize", width: 12 },
         { header: "Status", key: "status", width: 18 },
       ];
@@ -207,6 +208,7 @@ export async function GET(req: Request) {
         mode: i.mode,
         startDate: formatDate(i.startDate),
         endDate: formatDate(i.endDate),
+        durationDays: i.durationDays,
         teamSize: Math.max(1, i.members.length),
         status: i.status,
       }));

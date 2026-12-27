@@ -56,16 +56,16 @@ function LandingNavbarInner({
   return (
     <>
       <header className="sticky top-0 z-40 border-b-2 border-[#1E293B] bg-[#FFFDF5]/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 sm:h-20 max-w-[72rem] items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 sm:h-16 max-w-[68rem] items-center justify-between gap-4 px-4 sm:px-6">
           <Link
             href="/#home"
             className="flex items-center shrink-0 rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
           >
             <BrandLogo
-              width={172}
-              height={34}
+              width={160}
+              height={32}
               priority
-              className="h-[30px] sm:h-[34px] w-auto object-contain"
+              className="h-[28px] sm:h-[31px] w-auto object-contain"
             />
           </Link>
 
@@ -77,14 +77,14 @@ function LandingNavbarInner({
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3.5 py-2 text-[14px] font-semibold text-[#1E293B] transition-colors duration-200 hover:bg-[#FBBF24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+                className="rounded-full px-3 py-1.5 text-[13.5px] font-semibold text-[#1E293B] transition-colors duration-200 hover:bg-[#FBBF24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3 shrink-0">
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
             {resolvedPortalHref ? (
               <Link
                 href={resolvedPortalHref}

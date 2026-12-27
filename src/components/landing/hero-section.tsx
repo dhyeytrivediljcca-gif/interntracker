@@ -1,4 +1,8 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Link from "next/link";
+import gsap from "gsap";
 import {
   Building2,
   Calendar,
@@ -40,35 +44,109 @@ const WEEKLY_ROWS = [
 ];
 
 export function HeroSection({ portalHref }: { portalHref: string | null }) {
+  const heroRef = useRef<HTMLElement>(null);
+  const squigglePathRef = useRef<SVGPathElement>(null);
+
+  useEffect(() => {
+    const root = heroRef.current;
+    const squiggle = squigglePathRef.current;
+    if (!root) return;
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const items = gsap.utils.toArray<HTMLElement>(
+        root.querySelectorAll("[data-hero-reveal]")
+      );
+      const stickers = gsap.utils.toArray<HTMLElement>(
+        root.querySelectorAll("[data-hero-sticker]")
+      );
+
+      const loaderActive = Boolean(
+        document.querySelector('[aria-label="Loading InternTracker"]')
+      );
+      const tl = gsap.timeline({ delay: loaderActive ? 2.45 : 0 });
+
+      if (items.length > 0) {
+        tl.from(items, {
+          y: 22,
+          opacity: 0,
+          duration: 0.48,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+      }
+
+      if (squiggle) {
+        const len = squiggle.getTotalLength();
+        gsap.set(squiggle, { strokeDasharray: len, strokeDashoffset: len });
+        tl.to(
+          squiggle,
+          {
+            strokeDashoffset: 0,
+            duration: 0.55,
+            ease: "power2.out",
+            clearProps: "strokeDasharray,strokeDashoffset",
+          },
+          "-=0.25"
+        );
+      }
+
+      if (stickers.length > 0) {
+        tl.from(
+          stickers,
+          {
+            scale: 0.72,
+            opacity: 0,
+            duration: 0.36,
+            stagger: 0.08,
+            ease: "back.out(1.8)",
+            clearProps: "transform,opacity",
+          },
+          "-=0.28"
+        );
+      }
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
       id="home"
-      className="relative overflow-x-clip border-b-2 border-[#1E293B] bg-[#FFFDF5] py-10 sm:py-16 lg:py-24"
+      ref={heroRef}
+      className="relative overflow-x-clip border-b-2 border-[#1E293B] bg-[#FFFDF5] py-8 sm:py-12 lg:py-16"
     >
-      <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <div className="mx-auto max-w-[68rem] px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
           {/* LEFT: Headline + Big Amber Circle + Squiggle Under "Careers" */}
           <div className="relative z-10 min-w-0 lg:col-span-6">
             {/* Big decorative amber circle behind the headline */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-0 -top-2 sm:-left-10 sm:-top-10 h-36 w-36 sm:h-64 sm:w-64 rounded-full border-2 border-[#1E293B] bg-[#FBBF24] -z-10"
+              className="pointer-events-none absolute left-0 -top-2 sm:-left-8 sm:-top-8 h-28 w-28 sm:h-48 sm:w-48 rounded-full border-2 border-[#1E293B] bg-[#FBBF24] -z-10"
             />
 
             {/* Small geometric sticker accent on desktop */}
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden sm:flex absolute right-4 -top-6 h-10 w-10 rotate-12 items-center justify-center rounded-[8px] border-2 border-[#1E293B] bg-[#34D399] shadow-[2px_2px_0_#1E293B] -z-10"
+              className="pointer-events-none hidden sm:flex absolute right-4 -top-5 h-9 w-9 rotate-12 items-center justify-center rounded-[8px] border-2 border-[#1E293B] bg-[#34D399] shadow-[2px_2px_0_#1E293B] -z-10"
             >
-              <Sparkles className="h-5 w-5 text-[#1E293B]" strokeWidth={2.5} />
+              <Sparkles className="h-4 w-4 text-[#1E293B]" strokeWidth={2.5} />
             </div>
 
-            <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border-2 border-[#1E293B] bg-white px-3.5 py-1.5 font-heading text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.06em] text-[#1E293B] shadow-[2px_2px_0_#1E293B] mb-5">
-              <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-[#F472B6] border border-[#1E293B]" />
+            <div
+              data-hero-reveal
+              className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border-2 border-[#1E293B] bg-white px-3 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.06em] text-[#1E293B] shadow-[2px_2px_0_#1E293B] mb-4"
+            >
+              <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#F472B6] border border-[#1E293B]" />
               <span>LJCCA Internship Tracker · 2026–2027</span>
             </div>
 
-            <h1 className="font-heading text-[36px] sm:text-[49px] lg:text-[61px] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#1E293B] break-words">
+            <h1
+              data-hero-reveal
+              className="font-heading text-[28px] sm:text-[38px] lg:text-[46px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#1E293B] break-words"
+            >
               Manage Internships.{" "}
               <span className="block sm:inline">Track Progress.</span>{" "}
               <span className="block">
@@ -80,9 +158,10 @@ export function HeroSection({ portalHref }: { portalHref: string | null }) {
                     viewBox="0 0 220 20"
                     fill="none"
                     preserveAspectRatio="none"
-                    className="absolute left-0 bottom-0 h-3.5 w-full overflow-visible"
+                    className="absolute left-0 bottom-0 h-3 w-full overflow-visible"
                   >
                     <path
+                      ref={squigglePathRef}
                       d="M3 13 C 28 3, 52 18, 78 9 C 104 0, 128 17, 154 8 C 180 0, 200 15, 217 7"
                       stroke="#7C3AED"
                       strokeWidth="5"
@@ -94,14 +173,20 @@ export function HeroSection({ portalHref }: { portalHref: string | null }) {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-[16px] sm:text-[18px] font-medium leading-[1.6] text-[#64748B]">
+            <p
+              data-hero-reveal
+              className="mt-4 max-w-lg text-[14px] sm:text-[15.5px] font-medium leading-[1.6] text-[#64748B]"
+            >
               One unified platform for students and colleges to manage
               internships, collaborate with teams, submit weekly progress
               reports, and monitor internship activities.
             </p>
 
             {/* Primary & Secondary Pill CTAs */}
-            <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3.5">
+            <div
+              data-hero-reveal
+              className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3.5"
+            >
               <Link
                 href={portalHref ?? "/register"}
                 className={cn(
@@ -126,7 +211,7 @@ export function HeroSection({ portalHref }: { portalHref: string | null }) {
           </div>
 
           {/* RIGHT: Real Student Dashboard inside Blob Frame over Dot Grid + Floating Sticker Chips */}
-          <div className="relative min-w-0 lg:col-span-6">
+          <div data-hero-reveal className="relative min-w-0 lg:col-span-6">
             <div className="playful-dot-grid relative rounded-[24px] border-2 border-[#1E293B] p-3.5 sm:p-8 shadow-[2px_2px_0_#1E293B] sm:shadow-[6px_6px_0_#1E293B]">
               {/* Decorative Blob Frame Behind Dashboard */}
               <div
@@ -145,6 +230,7 @@ export function HeroSection({ portalHref }: { portalHref: string | null }) {
               {/* Desktop Floating Sticker Chip #1 (top-left) */}
               <div
                 aria-hidden="true"
+                data-hero-sticker
                 className="pointer-events-none hidden sm:inline-flex items-center gap-2 absolute -left-3 -top-4 z-20 -rotate-2 rounded-full border-2 border-[#1E293B] bg-[#FBBF24] px-3.5 py-1.5 font-heading text-[12px] font-bold text-[#1E293B] shadow-[4px_4px_0_#1E293B]"
               >
                 <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#1E293B] bg-white">
@@ -156,6 +242,7 @@ export function HeroSection({ portalHref }: { portalHref: string | null }) {
               {/* Desktop Floating Sticker Chip #2 (bottom-right) */}
               <div
                 aria-hidden="true"
+                data-hero-sticker
                 className="pointer-events-none hidden sm:inline-flex items-center gap-2 absolute -right-3 -bottom-4 z-20 rotate-2 rounded-full border-2 border-[#1E293B] bg-[#34D399] px-3.5 py-1.5 font-heading text-[12px] font-bold text-[#1E293B] shadow-[4px_4px_0_#1E293B]"
               >
                 <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#1E293B] bg-white">

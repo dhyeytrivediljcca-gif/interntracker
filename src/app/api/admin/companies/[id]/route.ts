@@ -7,6 +7,8 @@ import { logAudit } from "@/services/audit.service";
 const patchCompanySchema = z.object({
   isVerified: z.boolean().optional(),
   contactPerson: z.string().trim().max(100).optional(),
+  contactPersonPhone: z.string().trim().max(25).optional(),
+  contactPersonEmail: z.string().trim().toLowerCase().email().optional(),
 });
 
 export async function GET(

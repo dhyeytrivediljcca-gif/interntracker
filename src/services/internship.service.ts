@@ -88,10 +88,15 @@ export async function registerOrUpdateInternship(params: {
     );
   }
 
+  const effectiveMembersInput =
+    input.participationType === "SOLO" ? [] : input.members;
+  const effectiveStipendApplicable =
+    input.type === "PAID" ? input.stipendApplicable : false;
+
   // Ensure leader isn't duplicating self in additional members
   const leaderEmail = leaderProfile.user.email.toLowerCase();
   const leaderEnroll = leaderProfile.enrollmentNo.toUpperCase();
-  for (const m of input.members) {
+  for (const m of effectiveMembersInput) {
     if (
       m.email.toLowerCase() === leaderEmail ||
       m.enrollmentNo.toUpperCase() === leaderEnroll
@@ -102,7 +107,7 @@ export async function registerOrUpdateInternship(params: {
     }
   }
 
-  if (1 + input.members.length > SITE_CONFIG.maxTeamSize) {
+  if (1 + effectiveMembersInput.length > SITE_CONFIG.maxTeamSize) {
     throw new Error(
       `Maximum team size is ${SITE_CONFIG.maxTeamSize} students including the team leader.`
     );
@@ -156,11 +161,25 @@ export async function registerOrUpdateInternship(params: {
     }
 
     // 3. Resolve or create deduplicated Company
+    const contactName = input.company.companyContactPerson?.trim() || null;
+    const contactPhone = input.company.companyContactPersonPhone?.trim() || null;
+    const contactEmail =
+      input.company.companyContactPersonEmail?.trim().toLowerCase() || null;
+
     let companyId = input.company.companyId ?? null;
     if (companyId) {
       const found = await tx.company.findUnique({ where: { id: companyId } });
       if (!found) {
         companyId = null;
+      } else if (contactName || contactPhone || contactEmail) {
+        await tx.company.update({
+          where: { id: found.id },
+          data: {
+            contactPerson: contactName ?? found.contactPerson,
+            contactPersonPhone: contactPhone ?? found.contactPersonPhone,
+            contactPersonEmail: contactEmail ?? found.contactPersonEmail,
+          },
+        });
       }
     }
 
@@ -171,6 +190,18 @@ export async function registerOrUpdateInternship(params: {
       });
       if (existingCompany) {
         companyId = existingCompany.id;
+        if (contactName || contactPhone || contactEmail) {
+          await tx.company.update({
+            where: { id: existingCompany.id },
+            data: {
+              contactPerson: contactName ?? existingCompany.contactPerson,
+              contactPersonPhone:
+                contactPhone ?? existingCompany.contactPersonPhone,
+              contactPersonEmail:
+                contactEmail ?? existingCompany.contactPersonEmail,
+            },
+          });
+        }
       } else {
         const createdCompany = await tx.company.create({
           data: {
@@ -183,7 +214,9 @@ export async function registerOrUpdateInternship(params: {
             phone: input.company.companyPhone.trim(),
             email: input.company.companyEmail.trim().toLowerCase(),
             website: input.company.companyWebsite?.trim() || null,
-            contactPerson: input.company.companyContactPerson?.trim() || null,
+            contactPerson: contactName,
+            contactPersonPhone: contactPhone,
+            contactPersonEmail: contactEmail,
           },
         });
         companyId = createdCompany.id;
@@ -201,7 +234,7 @@ export async function registerOrUpdateInternship(params: {
       assignedRole: string;
     }> = [];
 
-    for (const member of input.members) {
+    for (const member of effectiveMembersInput) {
       const normalizedEmail = member.email.trim().toLowerCase();
       const normalizedEnrollment = member.enrollmentNo.trim().toUpperCase();
 
@@ -251,9 +284,11 @@ export async function registerOrUpdateInternship(params: {
       title: input.title.trim(),
       role: input.role.trim(),
       type: input.type,
-      stipendApplicable: input.stipendApplicable,
+      stipendApplicable: effectiveStipendApplicable,
       stipendAmount:
-        input.stipendApplicable && input.stipendAmount !== null && input.stipendAmount !== undefined
+        effectiveStipendApplicable &&
+        input.stipendAmount !== null &&
+        input.stipendAmount !== undefined
           ? new Prisma.Decimal(input.stipendAmount)
           : null,
       isChargeable: input.isChargeable,

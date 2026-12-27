@@ -112,9 +112,29 @@ export default async function StudentCompanyPage() {
             <div className="flex items-start gap-2.5">
               <User className="h-4 w-4 text-muted mt-0.5 shrink-0" />
               <div>
-                <p className="text-[11px] text-muted">Contact Person</p>
+                <p className="text-[11px] text-muted">Contact Person Name</p>
                 <p className="text-[13px] font-medium text-ink">
                   {company.contactPerson || "—"}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2.5">
+              <Phone className="h-4 w-4 text-muted mt-0.5 shrink-0" />
+              <div>
+                <p className="text-[11px] text-muted">Contact Person Phone</p>
+                <p className="text-[13px] font-medium text-ink tabular-nums">
+                  {company.contactPersonPhone || "—"}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2.5">
+              <Mail className="h-4 w-4 text-muted mt-0.5 shrink-0" />
+              <div>
+                <p className="text-[11px] text-muted">Contact Person Email</p>
+                <p className="text-[13px] font-medium text-ink">
+                  {company.contactPersonEmail || "—"}
                 </p>
               </div>
             </div>

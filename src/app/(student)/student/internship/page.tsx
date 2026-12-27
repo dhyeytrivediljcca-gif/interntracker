@@ -46,6 +46,8 @@ export default async function StudentInternshipPage() {
           email: internship.company.email,
           website: internship.company.website,
           contactPerson: internship.company.contactPerson,
+          contactPersonPhone: internship.company.contactPersonPhone,
+          contactPersonEmail: internship.company.contactPersonEmail,
         },
         members: internship.members.map((m) => ({
           id: m.id,

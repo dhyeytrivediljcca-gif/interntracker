@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { addDays, format } from "date-fns";
 import {
   AlertCircle,
   ArrowLeft,
@@ -14,6 +15,7 @@ import {
   Search,
   Trash2,
   Upload,
+  User,
   Users,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -46,6 +48,8 @@ interface CompanyOption {
   email: string;
   website: string | null;
   contactPerson: string | null;
+  contactPersonPhone: string | null;
+  contactPersonEmail: string | null;
 }
 
 interface TeamMemberDraft {
@@ -118,13 +122,21 @@ export function InternshipWizard({
   const [submitting, setSubmitting] = useState(false);
   const [uploading, setUploading] = useState(false);
 
+  const [participationType, setParticipationType] = useState<"SOLO" | "TEAM">(
+    initialInternship &&
+      initialInternship.members.filter((m) => !m.isLeader).length > 0
+      ? "TEAM"
+      : "SOLO"
+  );
   const [title, setTitle] = useState(initialInternship?.title ?? "");
   const [role, setRole] = useState(initialInternship?.role ?? "");
   const [type, setType] = useState<"PAID" | "UNPAID">(
     initialInternship?.type ?? "PAID"
   );
   const [stipendApplicable, setStipendApplicable] = useState<boolean>(
-    initialInternship?.stipendApplicable ?? true
+    initialInternship?.type === "UNPAID"
+      ? false
+      : (initialInternship?.stipendApplicable ?? true)
   );
   const [stipendAmount, setStipendAmount] = useState<string>(
     initialInternship?.stipendAmount ? String(initialInternship.stipendAmount) : ""
@@ -145,6 +157,9 @@ export function InternshipWizard({
   );
   const [endDate, setEndDate] = useState(
     initialInternship?.endDate ? initialInternship.endDate.slice(0, 10) : ""
+  );
+  const [daysInput, setDaysInput] = useState<string>(
+    initialInternship?.durationDays ? String(initialInternship.durationDays) : ""
   );
   const [offerLetterDoc, setOfferLetterDoc] = useState<{
     id: string;
@@ -183,6 +198,12 @@ export function InternshipWizard({
   );
   const [companyContactPerson, setCompanyContactPerson] = useState(
     initialInternship?.company.contactPerson ?? ""
+  );
+  const [companyContactPersonPhone, setCompanyContactPersonPhone] = useState(
+    initialInternship?.company.contactPersonPhone ?? ""
+  );
+  const [companyContactPersonEmail, setCompanyContactPersonEmail] = useState(
+    initialInternship?.company.contactPersonEmail ?? ""
   );
 
   const [members, setMembers] = useState<TeamMemberDraft[]>(
@@ -255,6 +276,8 @@ export function InternshipWizard({
     setCompanyEmail(company.email);
     setCompanyWebsite(company.website ?? "");
     setCompanyContactPerson(company.contactPerson ?? "");
+    setCompanyContactPersonPhone(company.contactPersonPhone ?? "");
+    setCompanyContactPersonEmail(company.contactPersonEmail ?? "");
     setCompanySearch("");
     setCompanyResults([]);
     toast.success(`Linked existing company record: ${company.name}`);
@@ -279,6 +302,55 @@ export function InternshipWizard({
     ]);
   };
 
+  const handleStartDateChange = (nextStart: string) => {
+    setStartDate(nextStart);
+    if (nextStart && endDate && new Date(endDate) >= new Date(nextStart)) {
+      const calc = calculateInternshipDuration(
+        new Date(nextStart),
+        new Date(endDate)
+      );
+      setDaysInput(String(calc.durationDays));
+    } else if (nextStart && daysInput && Number(daysInput) >= 1) {
+      const computedEnd = addDays(new Date(nextStart), Number(daysInput) - 1);
+      setEndDate(format(computedEnd, "yyyy-MM-dd"));
+    }
+  };
+
+  const handleEndDateChange = (nextEnd: string) => {
+    setEndDate(nextEnd);
+    if (startDate && nextEnd && new Date(nextEnd) >= new Date(startDate)) {
+      const calc = calculateInternshipDuration(
+        new Date(startDate),
+        new Date(nextEnd)
+      );
+      setDaysInput(String(calc.durationDays));
+    }
+  };
+
+  const handleDaysChange = (val: string) => {
+    setDaysInput(val);
+    const num = Number(val);
+    if (startDate && Number.isFinite(num) && num >= 1) {
+      const computedEnd = addDays(new Date(startDate), Math.floor(num) - 1);
+      setEndDate(format(computedEnd, "yyyy-MM-dd"));
+    }
+  };
+
+  const handleParticipationChange = (nextMode: "SOLO" | "TEAM") => {
+    setParticipationType(nextMode);
+    if (nextMode === "TEAM" && members.length === 0) {
+      setMembers([
+        {
+          fullName: "",
+          enrollmentNo: "",
+          email: "",
+          semesterLabel: student.semesterName ?? "Semester 8",
+          assignedRole: "Developer",
+        },
+      ]);
+    }
+  };
+
   const validateStep = (targetStep: number): boolean => {
     if (targetStep === 1) {
       if (title.trim().length < 3 || role.trim().length < 2) {
@@ -286,10 +358,14 @@ export function InternshipWizard({
         return false;
       }
       if (!startDate || !endDate || new Date(endDate) < new Date(startDate)) {
-        toast.error("Please enter valid start and end dates.");
+        toast.error("Please enter valid start and end dates (or days of internship).");
         return false;
       }
-      if (stipendApplicable && (!stipendAmount || Number(stipendAmount) <= 0)) {
+      if (
+        type === "PAID" &&
+        stipendApplicable &&
+        (!stipendAmount || Number(stipendAmount) <= 0)
+      ) {
         toast.error("Enter a stipend amount greater than 0.");
         return false;
       }
@@ -310,8 +386,22 @@ export function InternshipWizard({
         );
         return false;
       }
+      if (
+        companyContactPerson.trim().length < 2 ||
+        companyContactPersonPhone.trim().length < 7 ||
+        !companyContactPersonEmail.includes("@")
+      ) {
+        toast.error(
+          "Please provide the company contact person's name, phone number, and email."
+        );
+        return false;
+      }
     }
-    if (targetStep === 3) {
+    if (targetStep === 3 && participationType === "TEAM") {
+      if (members.length === 0) {
+        toast.error("Add at least 1 team member or select Solo Internship in Step 1.");
+        return false;
+      }
       for (let i = 0; i < members.length; i++) {
         const m = members[i];
         if (
@@ -332,13 +422,17 @@ export function InternshipWizard({
   const submitRegistration = async (action: "DRAFT" | "SUBMITTED") => {
     setSubmitting(true);
     try {
+      const effectiveStipendApplicable =
+        type === "PAID" ? stipendApplicable : false;
+      const effectiveMembers = participationType === "SOLO" ? [] : members;
       const payload = {
         internshipId: initialInternship?.id,
+        participationType,
         title,
         role,
         type,
-        stipendApplicable,
-        stipendAmount: stipendApplicable ? Number(stipendAmount) : null,
+        stipendApplicable: effectiveStipendApplicable,
+        stipendAmount: effectiveStipendApplicable ? Number(stipendAmount) : null,
         isChargeable,
         chargesAmount: isChargeable ? Number(chargesAmount) : null,
         mode,
@@ -354,8 +448,10 @@ export function InternshipWizard({
           companyEmail,
           companyWebsite,
           companyContactPerson,
+          companyContactPersonPhone,
+          companyContactPersonEmail,
         },
-        members,
+        members: effectiveMembers,
         action,
       };
 
@@ -519,6 +615,7 @@ export function InternshipWizard({
                 <p className="font-medium text-ink tabular-nums">
                   {formatDate(initialInternship.startDate)} –{" "}
                   {formatDate(initialInternship.endDate)} (
+                  {initialInternship.durationDays} days /{" "}
                   {initialInternship.durationWeeks} weeks)
                 </p>
               </div>
@@ -565,6 +662,24 @@ export function InternshipWizard({
                 <p className="text-xs text-muted">Address</p>
                 <p className="font-medium text-ink">
                   {initialInternship.company.address}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-muted">Contact Person</p>
+                <p className="font-medium text-ink">
+                  {initialInternship.company.contactPerson || "—"}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-muted">Contact Person Phone</p>
+                <p className="font-medium text-ink tabular-nums">
+                  {initialInternship.company.contactPersonPhone || "—"}
+                </p>
+              </div>
+              <div className="sm:col-span-2">
+                <p className="text-xs text-muted">Contact Person Email</p>
+                <p className="font-medium text-ink">
+                  {initialInternship.company.contactPersonEmail || "—"}
                 </p>
               </div>
             </CardContent>
@@ -640,26 +755,35 @@ export function InternshipWizard({
         {[
           { num: 1, label: "Internship Info" },
           { num: 2, label: "Company Details" },
-          { num: 3, label: "Team Members" },
+          {
+            num: 3,
+            label:
+              participationType === "SOLO" ? "Solo (Skipped)" : "Team Members",
+          },
           { num: 4, label: "Review & Submit" },
         ].map((item) => {
           const active = step === item.num;
-          const completed = step > item.num;
+          const isSkipped = participationType === "SOLO" && item.num === 3;
+          const completed = step > item.num || (isSkipped && step === 4);
           return (
             <button
               key={item.num}
               type="button"
+              disabled={isSkipped}
               onClick={() => {
+                if (isSkipped) return;
                 if (item.num < step || validateStep(step)) {
                   setStep(item.num as 1 | 2 | 3 | 4);
                 }
               }}
-              className={`flex min-h-[48px] items-center gap-2 rounded-[12px] border-2 px-3 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer ${
-                active
-                  ? "border-[#1E293B] bg-[#F3E8FF] text-[#1E293B] shadow-[2px_2px_0_#1E293B]"
-                  : completed
-                    ? "border-[#1E293B] bg-[#34D399]/25 text-[#1E293B]"
-                    : "border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#1E293B] hover:text-[#1E293B]"
+              className={`flex min-h-[48px] items-center gap-2 rounded-[12px] border-2 px-3 py-2.5 text-left text-xs font-bold transition-colors ${
+                isSkipped
+                  ? "border-[#E2E8F0] bg-[#F1F5F9] text-[#94A3B8] cursor-not-allowed opacity-75"
+                  : active
+                    ? "border-[#1E293B] bg-[#F3E8FF] text-[#1E293B] shadow-[2px_2px_0_#1E293B] cursor-pointer"
+                    : completed
+                      ? "border-[#1E293B] bg-[#34D399]/25 text-[#1E293B] cursor-pointer"
+                      : "border-[#E2E8F0] bg-white text-[#64748B] hover:border-[#1E293B] hover:text-[#1E293B] cursor-pointer"
               }`}
             >
               <span
@@ -693,6 +817,70 @@ export function InternshipWizard({
                 </p>
               </div>
 
+              {/* Solo vs Team Selector right at the start */}
+              <div className="space-y-2 rounded-[14px] border-2 border-[#1E293B] bg-[#FFFDF5] p-4">
+                <Label className="text-xs font-bold uppercase tracking-wider text-[#1E293B]">
+                  Participation Mode — Solo or Team?
+                </Label>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={() => handleParticipationChange("SOLO")}
+                    className={`flex items-center gap-3 rounded-[12px] border-2 p-3 text-left transition-all cursor-pointer ${
+                      participationType === "SOLO"
+                        ? "border-[#1E293B] bg-[#F3E8FF] shadow-[3px_3px_0_#1E293B]"
+                        : "border-[#E2E8F0] bg-white hover:border-[#1E293B]"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border-2 border-[#1E293B] ${
+                        participationType === "SOLO"
+                          ? "bg-[#7C3AED] text-white"
+                          : "bg-[#F1F5F9] text-[#64748B]"
+                      }`}
+                    >
+                      <User className="h-4 w-4" strokeWidth={2.5} />
+                    </span>
+                    <div>
+                      <p className="font-heading text-sm font-bold text-[#1E293B]">
+                        Solo Internship
+                      </p>
+                      <p className="text-[11px] text-[#64748B]">
+                        Working individually (1 student)
+                      </p>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleParticipationChange("TEAM")}
+                    className={`flex items-center gap-3 rounded-[12px] border-2 p-3 text-left transition-all cursor-pointer ${
+                      participationType === "TEAM"
+                        ? "border-[#1E293B] bg-[#F3E8FF] shadow-[3px_3px_0_#1E293B]"
+                        : "border-[#E2E8F0] bg-white hover:border-[#1E293B]"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border-2 border-[#1E293B] ${
+                        participationType === "TEAM"
+                          ? "bg-[#F472B6] text-[#1E293B]"
+                          : "bg-[#F1F5F9] text-[#64748B]"
+                      }`}
+                    >
+                      <Users className="h-4 w-4" strokeWidth={2.5} />
+                    </span>
+                    <div>
+                      <p className="font-heading text-sm font-bold text-[#1E293B]">
+                        Team Internship
+                      </p>
+                      <p className="text-[11px] text-[#64748B]">
+                        Collaborating with teammates (up to 6)
+                      </p>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="title">Internship Title</Label>
@@ -718,9 +906,16 @@ export function InternshipWizard({
                   <Select
                     id="type"
                     value={type}
-                    onChange={(e) =>
-                      setType(e.target.value as "PAID" | "UNPAID")
-                    }
+                    onChange={(e) => {
+                      const nextType = e.target.value as "PAID" | "UNPAID";
+                      setType(nextType);
+                      if (nextType === "UNPAID") {
+                        setStipendApplicable(false);
+                        setStipendAmount("");
+                      } else {
+                        setStipendApplicable(true);
+                      }
+                    }}
                   >
                     <option value="PAID">Paid</option>
                     <option value="UNPAID">Unpaid</option>
@@ -744,34 +939,42 @@ export function InternshipWizard({
                   </Select>
                 </div>
 
-                <div className="space-y-1.5">
-                  <Label htmlFor="stipendApplicable">Stipend Applicable?</Label>
-                  <Select
-                    id="stipendApplicable"
-                    value={stipendApplicable ? "YES" : "NO"}
-                    onChange={(e) =>
-                      setStipendApplicable(e.target.value === "YES")
-                    }
-                  >
-                    <option value="YES">Yes</option>
-                    <option value="NO">No</option>
-                  </Select>
-                </div>
+                {type === "PAID" ? (
+                  <>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="stipendApplicable">
+                        Stipend Applicable?
+                      </Label>
+                      <Select
+                        id="stipendApplicable"
+                        value={stipendApplicable ? "YES" : "NO"}
+                        onChange={(e) => {
+                          const applicable = e.target.value === "YES";
+                          setStipendApplicable(applicable);
+                          if (!applicable) setStipendAmount("");
+                        }}
+                      >
+                        <option value="YES">Yes</option>
+                        <option value="NO">No</option>
+                      </Select>
+                    </div>
 
-                {stipendApplicable ? (
-                  <div className="space-y-1.5">
-                    <Label htmlFor="stipendAmount">
-                      Monthly Stipend Amount (INR)
-                    </Label>
-                    <Input
-                      id="stipendAmount"
-                      type="number"
-                      min="1"
-                      placeholder="e.g. 25000"
-                      value={stipendAmount}
-                      onChange={(e) => setStipendAmount(e.target.value)}
-                    />
-                  </div>
+                    {stipendApplicable ? (
+                      <div className="space-y-1.5">
+                        <Label htmlFor="stipendAmount">
+                          Monthly Stipend Amount (INR)
+                        </Label>
+                        <Input
+                          id="stipendAmount"
+                          type="number"
+                          min="1"
+                          placeholder="e.g. 25000"
+                          value={stipendAmount}
+                          onChange={(e) => setStipendAmount(e.target.value)}
+                        />
+                      </div>
+                    ) : null}
+                  </>
                 ) : null}
 
                 <div className="space-y-1.5">
@@ -808,7 +1011,7 @@ export function InternshipWizard({
                     id="startDate"
                     type="date"
                     value={startDate}
-                    onChange={(e) => setStartDate(e.target.value)}
+                    onChange={(e) => handleStartDateChange(e.target.value)}
                   />
                 </div>
 
@@ -818,7 +1021,22 @@ export function InternshipWizard({
                     id="endDate"
                     type="date"
                     value={endDate}
-                    onChange={(e) => setEndDate(e.target.value)}
+                    onChange={(e) => handleEndDateChange(e.target.value)}
+                  />
+                </div>
+
+                <div className="space-y-1.5 sm:col-span-2">
+                  <Label htmlFor="durationDays">
+                    Days of Internship (Auto-calculated or enter total days)
+                  </Label>
+                  <Input
+                    id="durationDays"
+                    type="number"
+                    min="1"
+                    max="730"
+                    placeholder="e.g. 45, 90, 180"
+                    value={daysInput}
+                    onChange={(e) => handleDaysChange(e.target.value)}
                   />
                 </div>
               </div>
@@ -973,7 +1191,7 @@ export function InternshipWizard({
                     onChange={(e) => setCompanyEmail(e.target.value)}
                   />
                 </div>
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 sm:col-span-2">
                   <Label htmlFor="companyWebsite">
                     Company Website (Optional)
                   </Label>
@@ -984,15 +1202,51 @@ export function InternshipWizard({
                     onChange={(e) => setCompanyWebsite(e.target.value)}
                   />
                 </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="companyContactPerson">
-                    Company Contact Person (Optional)
-                  </Label>
-                  <Input
-                    id="companyContactPerson"
-                    value={companyContactPerson}
-                    onChange={(e) => setCompanyContactPerson(e.target.value)}
-                  />
+
+                <div className="sm:col-span-2 rounded-[12px] border-2 border-[#E2E8F0] bg-[#FFFDF5] p-4 space-y-3">
+                  <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#1E293B]">
+                    Company Contact Person Details
+                  </p>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <div className="space-y-1.5">
+                      <Label htmlFor="companyContactPerson">
+                        Contact Person Name
+                      </Label>
+                      <Input
+                        id="companyContactPerson"
+                        placeholder="e.g. Priya Mehta"
+                        value={companyContactPerson}
+                        onChange={(e) => setCompanyContactPerson(e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="companyContactPersonPhone">
+                        Contact Person Phone
+                      </Label>
+                      <Input
+                        id="companyContactPersonPhone"
+                        placeholder="e.g. +91 98XXXXXXXX"
+                        value={companyContactPersonPhone}
+                        onChange={(e) =>
+                          setCompanyContactPersonPhone(e.target.value)
+                        }
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="companyContactPersonEmail">
+                        Contact Person Email
+                      </Label>
+                      <Input
+                        id="companyContactPersonEmail"
+                        type="email"
+                        placeholder="contact@company.com"
+                        value={companyContactPersonEmail}
+                        onChange={(e) =>
+                          setCompanyContactPersonEmail(e.target.value)
+                        }
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1186,30 +1440,40 @@ export function InternshipWizard({
                   <p className="text-xs text-muted">Duration</p>
                   <p className="font-medium text-ink tabular-nums">
                     {formatDate(startDate)} – {formatDate(endDate)} (
+                    {computedDuration?.durationDays ?? 1} days /{" "}
                     {computedDuration?.durationWeeks ?? 1} weeks)
                   </p>
                 </div>
-                <div className="sm:col-span-2 border-t border-hairline pt-3">
-                  <p className="text-xs text-muted">Company</p>
+                <div className="sm:col-span-2 border-t border-hairline pt-3 space-y-1">
+                  <p className="text-xs text-muted">Company &amp; Contact Person</p>
                   <p className="font-medium text-ink">
                     {companyName} ({companyEmail} · {companyPhone})
                   </p>
                   <p className="text-xs text-muted">{companyAddress}</p>
+                  <p className="text-xs text-ink">
+                    Contact Person: <strong>{companyContactPerson}</strong> ·{" "}
+                    {companyContactPersonPhone} · {companyContactPersonEmail}
+                  </p>
                 </div>
                 <div className="sm:col-span-2 border-t border-hairline pt-3">
                   <p className="text-xs text-muted">
-                    Team ({1 + members.length} students)
+                    Participation:{" "}
+                    {participationType === "SOLO"
+                      ? "Solo Internship (1 student)"
+                      : `Team Internship (${1 + members.length} students)`}
                   </p>
                   <ul className="mt-1 space-y-1 text-xs text-ink">
                     <li>
                       1. {student.name} ({student.enrollmentNo}) — Team Leader
                     </li>
-                    {members.map((m, idx) => (
-                      <li key={idx}>
-                        {idx + 2}. {m.fullName} ({m.enrollmentNo}) —{" "}
-                        {m.assignedRole}
-                      </li>
-                    ))}
+                    {participationType === "TEAM"
+                      ? members.map((m, idx) => (
+                          <li key={idx}>
+                            {idx + 2}. {m.fullName} ({m.enrollmentNo}) —{" "}
+                            {m.assignedRole}
+                          </li>
+                        ))
+                      : null}
                   </ul>
                 </div>
               </div>
@@ -1222,7 +1486,12 @@ export function InternshipWizard({
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={() => setStep((s) => (s - 1) as 1 | 2 | 3 | 4)}
+                  onClick={() =>
+                    setStep((s) => {
+                      if (s === 4 && participationType === "SOLO") return 2;
+                      return (s - 1) as 1 | 2 | 3 | 4;
+                    })
+                  }
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Previous
@@ -1261,7 +1530,10 @@ export function InternshipWizard({
                   type="button"
                   onClick={() => {
                     if (validateStep(step)) {
-                      setStep((s) => (s + 1) as 1 | 2 | 3 | 4);
+                      setStep((s) => {
+                        if (s === 2 && participationType === "SOLO") return 4;
+                        return (s + 1) as 1 | 2 | 3 | 4;
+                      });
                     }
                   }}
                 >

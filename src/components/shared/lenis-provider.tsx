@@ -2,7 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function LenisProvider() {
   const pathname = usePathname();
@@ -35,6 +39,7 @@ export function LenisProvider() {
       });
 
       lenisRef.current = instance;
+      instance.on("scroll", ScrollTrigger.update);
 
       const raf = (time: number) => {
         instance.raf(time);

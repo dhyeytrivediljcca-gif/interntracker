@@ -130,7 +130,7 @@
   }
 
   html {
-    font-size: 16px;
+    font-size: 14.5px;
   }
 
   html,
@@ -231,6 +231,127 @@ table,
 
 .pg-marquee-track:hover {
   animation-play-state: paused;
+}
+
+@keyframes pg-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pg-spin-slow-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes pg-loader-card {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pg-loader-sweep {
+  0% {
+    clip-path: inset(0 78% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes pg-loader-bar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pg-gravity-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  10% {
+    transform: translate3d(0, -10px, 0) rotate(-4deg);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 115vh, 0) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pg-loader-exit {
+  0%,
+  82% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0.96;
+  }
+}
+
+.pg-spin-slow {
+  animation: pg-spin-slow 16s linear infinite;
+}
+
+.pg-spin-slow-reverse {
+  animation: pg-spin-slow-reverse 20s linear infinite;
+}
+
+@keyframes pg-float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(6deg);
+  }
+}
+
+.pg-float-gentle {
+  animation: pg-float-gentle 4s ease-in-out infinite;
+}
+
+.pg-gravity-fall {
+  animation: pg-gravity-fall 0.85s cubic-bezier(0.55, 0.05, 0.75, 0.15) forwards;
+  will-change: transform, opacity;
+}
+
+.pg-loader-overlay {
+  animation: pg-loader-exit 3s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.pg-loader-card {
+  animation: pg-loader-card 0.65s var(--ease-playful) both;
+}
+
+.pg-loader-sweep {
+  animation: pg-loader-sweep 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+.pg-loader-bar {
+  transform-origin: left center;
+  animation: pg-loader-bar 2s cubic-bezier(0.4, 0, 0.2, 1) 0.22s both;
 }
 
 @media (prefers-reduced-motion: reduce) {

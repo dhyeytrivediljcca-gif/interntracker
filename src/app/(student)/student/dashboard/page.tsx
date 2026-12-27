@@ -232,6 +232,7 @@ export default async function StudentDashboardPage() {
                         <Calendar className="h-3.5 w-3.5 text-muted" />
                         {formatDate(internship.startDate)} –{" "}
                         {formatDate(internship.endDate)} (
+                        {internship.durationDays} days /{" "}
                         {internship.durationWeeks} wks)
                       </p>
                     </div>

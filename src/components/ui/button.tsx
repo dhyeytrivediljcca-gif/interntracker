@@ -4,21 +4,21 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 
 export const PLAYFUL_PRIMARY_CTA_CLASSES =
-  "group inline-flex min-h-12 sm:min-h-11 items-center justify-center gap-2.5 whitespace-nowrap rounded-full border-2 border-[#1E293B] bg-[#7C3AED] px-5 py-2 font-heading text-[15px] font-bold text-white shadow-[2px_2px_0_#1E293B] sm:shadow-[4px_4px_0_#1E293B] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-[#6D28D9] sm:hover:-translate-x-0.5 sm:hover:-translate-y-0.5 sm:hover:shadow-[6px_6px_0_#1E293B] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0_#1E293B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF5]";
+  "group inline-flex min-h-10 sm:min-h-9.5 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-[#1E293B] bg-[#7C3AED] px-4 py-1.5 font-heading text-[13.5px] font-bold text-white shadow-[2px_2px_0_#1E293B] sm:shadow-[3px_3px_0_#1E293B] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-[#6D28D9] sm:hover:-translate-x-0.5 sm:hover:-translate-y-0.5 sm:hover:shadow-[5px_5px_0_#1E293B] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0_#1E293B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF5]";
 
 export const PLAYFUL_SECONDARY_CTA_CLASSES =
-  "group inline-flex min-h-12 sm:min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-[#1E293B] bg-transparent px-5 py-2 font-heading text-[15px] font-bold text-[#1E293B] shadow-[2px_2px_0_#1E293B] sm:shadow-[4px_4px_0_#1E293B] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-[#FBBF24] hover:text-[#1E293B] sm:hover:-translate-x-0.5 sm:hover:-translate-y-0.5 sm:hover:shadow-[6px_6px_0_#1E293B] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0_#1E293B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF5]";
+  "group inline-flex min-h-10 sm:min-h-9.5 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-[#1E293B] bg-transparent px-4 py-1.5 font-heading text-[13.5px] font-bold text-[#1E293B] shadow-[2px_2px_0_#1E293B] sm:shadow-[3px_3px_0_#1E293B] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-[#FBBF24] hover:text-[#1E293B] sm:hover:-translate-x-0.5 sm:hover:-translate-y-0.5 sm:hover:shadow-[5px_5px_0_#1E293B] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0_#1E293B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF5]";
 
 export function ButtonArrowCircle({ className }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#1E293B] bg-white text-[#1E293B] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-0.5",
+        "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-[#1E293B] bg-white text-[#1E293B] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-0.5",
         className
       )}
     >
-      <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+      <ArrowRight className="h-3 w-3" strokeWidth={2.5} />
     </span>
   );
 }

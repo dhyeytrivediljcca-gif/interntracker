@@ -85,25 +85,38 @@ export function FeaturesSection() {
 
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const heading = el.querySelector<HTMLElement>("[data-features-heading]");
       const cards = gsap.utils.toArray<HTMLElement>(
         el.querySelectorAll("[data-feature-card]")
       );
-      gsap.fromTo(
-        cards,
-        { scale: 0.92 },
-        {
-          scale: 1,
-          duration: 0.35,
-          stagger: 0.06,
-          ease: "back.out(1.5)",
-          clearProps: "transform",
+      if (heading) {
+        gsap.from(heading, {
+          y: 20,
+          opacity: 0,
+          duration: 0.45,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: el,
             start: "top 85%",
             once: true,
           },
-        }
-      );
+        });
+      }
+      gsap.from(cards, {
+        y: 20,
+        scale: 0.93,
+        opacity: 0,
+        duration: 0.42,
+        stagger: 0.065,
+        ease: "back.out(1.45)",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 82%",
+          once: true,
+        },
+      });
     });
 
     return () => mm.revert();
@@ -113,25 +126,25 @@ export function FeaturesSection() {
     <section
       id="features"
       ref={sectionRef}
-      className="relative overflow-x-clip border-b-2 border-[#1E293B] bg-[#FFFDF5] py-16 sm:py-20 lg:py-24 scroll-mt-20"
+      className="relative overflow-x-clip border-b-2 border-[#1E293B] bg-[#FFFDF5] py-12 sm:py-14 lg:py-16 scroll-mt-16"
     >
-      <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
+      <div className="mx-auto max-w-[68rem] px-4 sm:px-6">
         {/* Heading */}
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center rounded-full border-2 border-[#1E293B] bg-[#F472B6] px-3.5 py-1 font-heading text-[12px] font-bold uppercase tracking-[0.06em] text-[#1E293B] shadow-[2px_2px_0_#1E293B]">
+        <div data-features-heading className="max-w-xl">
+          <span className="inline-flex items-center rounded-full border-2 border-[#1E293B] bg-[#F472B6] px-3 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.06em] text-[#1E293B] shadow-[2px_2px_0_#1E293B]">
             Features
           </span>
-          <h2 className="mt-4 font-heading text-[31px] sm:text-[39px] font-extrabold leading-[1.12] text-[#1E293B]">
+          <h2 className="mt-3 font-heading text-[24px] sm:text-[30px] font-extrabold leading-[1.12] text-[#1E293B]">
             Everything You Need to Manage Internships.
           </h2>
-          <p className="mt-3 text-[16px] sm:text-[18px] text-[#64748B]">
+          <p className="mt-2.5 text-[14px] sm:text-[15.5px] text-[#64748B]">
             Clean tools inside a stable grid, wrapped in tactile sticker cards so
             students and coordinators always know what comes next.
           </p>
         </div>
 
         {/* 6 Sticker Cards Grid + Dashed SVG Connector Line Behind on Desktop */}
-        <div className="relative mt-14">
+        <div className="relative mt-10">
           <svg
             aria-hidden="true"
             viewBox="0 0 1120 420"
@@ -160,14 +173,14 @@ export function FeaturesSection() {
                     className="h-full p-0 overflow-visible"
                   >
                     <div
-                      className={`rounded-t-[14px] border-b-2 border-[#1E293B] px-6 pt-8 pb-4 ${item.headerBg}`}
+                      className={`rounded-t-[14px] border-b-2 border-[#1E293B] px-5 pt-7 pb-3.5 ${item.headerBg}`}
                     >
-                      <h3 className="font-heading text-[20px] font-bold text-[#1E293B]">
+                      <h3 className="font-heading text-[17px] font-bold text-[#1E293B]">
                         {item.title}
                       </h3>
                     </div>
-                    <div className="p-6 pt-4">
-                      <p className="text-[15px] leading-[1.6] text-[#64748B]">
+                    <div className="p-5 pt-3.5">
+                      <p className="text-[13.5px] leading-[1.58] text-[#64748B]">
                         {item.description}
                       </p>
                     </div>

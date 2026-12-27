@@ -171,9 +171,11 @@ model Company {
   address          String
   phone            String
   email            String
-  website          String?
-  contactPerson    String?
-  isVerified       Boolean   @default(false)
+  website            String?
+  contactPerson      String?
+  contactPersonPhone String?
+  contactPersonEmail String?
+  isVerified         Boolean   @default(false)
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
 

@@ -175,6 +175,18 @@ export default async function AdminInternshipDetailPage({
               </p>
             </div>
             <div>
+              <p className="text-xs text-muted">Contact Person Phone</p>
+              <p className="font-medium text-ink tabular-nums">
+                {internship.company.contactPersonPhone ?? "—"}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted">Contact Person Email</p>
+              <p className="font-medium text-ink">
+                {internship.company.contactPersonEmail ?? "—"}
+              </p>
+            </div>
+            <div>
               <p className="text-xs text-muted">Website</p>
               <p className="font-medium text-ink truncate">
                 {internship.company.website ?? "—"}

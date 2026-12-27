@@ -68,8 +68,8 @@ export function StudentProfileClient({
       name: profile?.user?.name ?? "",
       enrollmentNo: profile?.enrollmentNo ?? "",
       contactNumber: profile?.contactNumber ?? "",
-      course: profile?.course ?? "B.Tech",
-      department: profile?.department ?? "",
+      course: "BCA",
+      department: "Computer Application",
       academicYearId: profile?.academicYearId ?? defaultYear?.id ?? "",
       semesterId: profile?.semesterId ?? defaultYear?.semesters?.[0]?.id ?? "",
       profilePhotoUrl: profile?.profilePhotoUrl ?? "",
@@ -133,12 +133,20 @@ export function StudentProfileClient({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="enrollmentNo">Enrollment Number</Label>
+                  <Label htmlFor="enrollmentNo">Enrollment Number (10 Digits)</Label>
                   <Input
                     id="enrollmentNo"
+                    inputMode="numeric"
+                    maxLength={10}
                     disabled={academicLocked}
-                    placeholder="e.g. 2024CE001"
-                    {...register("enrollmentNo")}
+                    placeholder="Enter 10-digit enrollment number"
+                    {...register("enrollmentNo", {
+                      onChange: (e) => {
+                        e.target.value = e.target.value
+                          .replace(/\D/g, "")
+                          .slice(0, 10);
+                      },
+                    })}
                   />
                   {errors.enrollmentNo ? (
                     <p className="text-xs text-[#DC3545]">
@@ -148,10 +156,14 @@ export function StudentProfileClient({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="contactNumber">Contact Number</Label>
+                  <Label htmlFor="contactNumber">
+                    Contact Number (10 Digits, optional +91)
+                  </Label>
                   <Input
                     id="contactNumber"
-                    placeholder="+91 98XXXXXXXX"
+                    inputMode="tel"
+                    maxLength={14}
+                    placeholder="+91 9876543210 or 9876543210"
                     {...register("contactNumber")}
                   />
                   {errors.contactNumber ? (
@@ -163,12 +175,13 @@ export function StudentProfileClient({
 
                 <div className="space-y-1.5">
                   <Label htmlFor="course">Course / Program</Label>
-                  <Input
+                  <Select
                     id="course"
                     disabled={academicLocked}
-                    placeholder="e.g. B.Tech"
                     {...register("course")}
-                  />
+                  >
+                    <option value="BCA">BCA</option>
+                  </Select>
                   {errors.course ? (
                     <p className="text-xs text-[#DC3545]">
                       {errors.course.message}
@@ -180,8 +193,8 @@ export function StudentProfileClient({
                   <Label htmlFor="department">Department</Label>
                   <Input
                     id="department"
-                    disabled={academicLocked}
-                    placeholder="e.g. Computer Engineering"
+                    readOnly
+                    className="bg-subtle cursor-not-allowed"
                     {...register("department")}
                   />
                   {errors.department ? (

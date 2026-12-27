@@ -1,14 +1,20 @@
 import { z } from "zod";
 import { SITE_CONFIG } from "@/config/site";
+import {
+  ENROLLMENT_NO_REGEX,
+  PHONE_10_REGEX,
+  isValidPhone10,
+} from "./common";
 
 export const teamMemberInputSchema = z.object({
   fullName: z.string().trim().min(2, "Member full name is required").max(100),
   enrollmentNo: z
     .string()
     .trim()
-    .toUpperCase()
-    .min(3, "Enrollment number is required")
-    .max(30),
+    .regex(
+      ENROLLMENT_NO_REGEX,
+      "Enrollment number must be exactly 10 digits"
+    ),
   email: z.string().trim().toLowerCase().email("Valid email is required"),
   semesterLabel: z.string().trim().min(1, "Semester is required").max(50),
   assignedRole: z.string().trim().min(2, "Assigned role is required").max(80),
@@ -22,8 +28,10 @@ export const companyInputSchema = z.object({
   companyPhone: z
     .string()
     .trim()
-    .min(7, "Company phone number is required")
-    .max(25),
+    .regex(
+      PHONE_10_REGEX,
+      "Enter a valid 10-digit company phone number (optional +91 prefix)"
+    ),
   companyEmail: z
     .string()
     .trim()
@@ -39,7 +47,10 @@ export const companyInputSchema = z.object({
   companyContactPersonPhone: z
     .string()
     .trim()
-    .max(25)
+    .refine(
+      (val) => !val || isValidPhone10(val),
+      "Enter a valid 10-digit phone number (optional +91 prefix)"
+    )
     .optional()
     .or(z.literal("")),
   companyContactPersonEmail: z

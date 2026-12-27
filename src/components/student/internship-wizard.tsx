@@ -38,6 +38,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { formatCurrency, formatDate } from "@/lib/utils/format";
 import { calculateInternshipDuration } from "@/lib/utils/week";
+import { isValidEnrollmentNo, isValidPhone10 } from "@/lib/validations/common";
 
 interface CompanyOption {
   id: string;
@@ -378,21 +379,31 @@ export function InternshipWizard({
       if (
         companyName.trim().length < 2 ||
         companyAddress.trim().length < 5 ||
-        companyPhone.trim().length < 7 ||
         !companyEmail.includes("@")
       ) {
         toast.error(
-          "Please provide complete company name, address, phone, and email."
+          "Please provide complete company name, address, and email."
+        );
+        return false;
+      }
+      if (!isValidPhone10(companyPhone)) {
+        toast.error(
+          "Enter a valid 10-digit company phone number (optional +91 prefix)."
         );
         return false;
       }
       if (
         companyContactPerson.trim().length < 2 ||
-        companyContactPersonPhone.trim().length < 7 ||
         !companyContactPersonEmail.includes("@")
       ) {
         toast.error(
-          "Please provide the company contact person's name, phone number, and email."
+          "Please provide the company contact person's name and email."
+        );
+        return false;
+      }
+      if (!isValidPhone10(companyContactPersonPhone)) {
+        toast.error(
+          "Enter a valid 10-digit contact person phone number (optional +91 prefix)."
         );
         return false;
       }
@@ -406,12 +417,17 @@ export function InternshipWizard({
         const m = members[i];
         if (
           !m.fullName.trim() ||
-          !m.enrollmentNo.trim() ||
           !m.email.includes("@") ||
           !m.semesterLabel.trim() ||
           !m.assignedRole.trim()
         ) {
           toast.error(`Please complete all fields for Team Member #${i + 2}.`);
+          return false;
+        }
+        if (!isValidEnrollmentNo(m.enrollmentNo)) {
+          toast.error(
+            `Team Member #${i + 2} enrollment number must be exactly 10 digits.`
+          );
           return false;
         }
       }
@@ -1175,9 +1191,14 @@ export function InternshipWizard({
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="companyPhone">Company Phone Number</Label>
+                  <Label htmlFor="companyPhone">
+                    Company Phone Number (10 Digits, optional +91)
+                  </Label>
                   <Input
                     id="companyPhone"
+                    inputMode="tel"
+                    maxLength={14}
+                    placeholder="+91 9876543210 or 9876543210"
                     value={companyPhone}
                     onChange={(e) => setCompanyPhone(e.target.value)}
                   />
@@ -1221,11 +1242,13 @@ export function InternshipWizard({
                     </div>
                     <div className="space-y-1.5">
                       <Label htmlFor="companyContactPersonPhone">
-                        Contact Person Phone
+                        Contact Person Phone (10 Digits, optional +91)
                       </Label>
                       <Input
                         id="companyContactPersonPhone"
-                        placeholder="e.g. +91 98XXXXXXXX"
+                        inputMode="tel"
+                        maxLength={14}
+                        placeholder="+91 9876543210 or 9876543210"
                         value={companyContactPersonPhone}
                         onChange={(e) =>
                           setCompanyContactPersonPhone(e.target.value)
@@ -1340,10 +1363,14 @@ export function InternshipWizard({
                           }}
                         />
                         <Input
-                          placeholder="Enrollment Number"
+                          inputMode="numeric"
+                          maxLength={10}
+                          placeholder="10-digit Enrollment Number"
                           value={m.enrollmentNo}
                           onChange={(e) => {
-                            const val = e.target.value.toUpperCase();
+                            const val = e.target.value
+                              .replace(/\D/g, "")
+                              .slice(0, 10);
                             setMembers((prev) =>
                               prev.map((item, i) =>
                                 i === idx

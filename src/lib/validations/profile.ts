@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ENROLLMENT_NO_REGEX, PHONE_10_REGEX } from "./common";
 
 export const studentProfileSchema = z.object({
   name: z
@@ -9,18 +10,20 @@ export const studentProfileSchema = z.object({
   enrollmentNo: z
     .string()
     .trim()
-    .toUpperCase()
-    .min(3, "Enrollment number is required")
-    .max(30, "Enrollment number is too long")
-    .regex(/^[A-Z0-9-]+$/, "Use letters, numbers, and hyphens only"),
+    .regex(ENROLLMENT_NO_REGEX, "Enrollment number must be exactly 10 digits"),
   contactNumber: z
     .string()
     .trim()
-    .min(7, "Contact number is required")
-    .max(20, "Contact number is too long")
-    .regex(/^[+\d\s()-]+$/, "Enter a valid phone number"),
-  course: z.string().trim().min(2, "Course/program is required").max(100),
-  department: z.string().trim().min(2, "Department is required").max(100),
+    .regex(
+      PHONE_10_REGEX,
+      "Enter a valid 10-digit phone number (optional +91 prefix)"
+    ),
+  course: z.enum(["BCA"], {
+    message: "Only BCA is available for Course / Program",
+  }),
+  department: z.enum(["Computer Application"], {
+    message: "Department is fixed to Computer Application",
+  }),
   semesterId: z.string().min(1, "Semester is required"),
   academicYearId: z.string().min(1, "Academic year is required"),
   profilePhotoUrl: z

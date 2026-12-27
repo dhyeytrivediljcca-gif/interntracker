@@ -4,10 +4,16 @@ import { prisma } from "@/lib/db/prisma";
 import { handleApiError, requireApiUser } from "@/lib/permissions";
 import { logAudit } from "@/services/audit.service";
 
+import { PHONE_10_REGEX } from "@/lib/validations/common";
+
 const patchCompanySchema = z.object({
   isVerified: z.boolean().optional(),
   contactPerson: z.string().trim().max(100).optional(),
-  contactPersonPhone: z.string().trim().max(25).optional(),
+  contactPersonPhone: z
+    .string()
+    .trim()
+    .regex(PHONE_10_REGEX, "Enter a valid 10-digit phone number (optional +91)")
+    .optional(),
   contactPersonEmail: z.string().trim().toLowerCase().email().optional(),
 });
 

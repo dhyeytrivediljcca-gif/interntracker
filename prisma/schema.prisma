@@ -314,9 +314,18 @@ model InternshipDocument {
   internship   Internship?   @relation(fields: [internshipId], references: [id], onDelete: Cascade)
   weeklyReport WeeklyReport? @relation(fields: [weeklyReportId], references: [id], onDelete: Cascade)
   uploadedBy   User          @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+  content      InternshipDocumentContent?
 
   @@index([internshipId])
   @@index([weeklyReportId])
+}
+
+/// File bytes, kept apart so listing documents never loads whole files.
+model InternshipDocumentContent {
+  documentId String @id
+  data       Bytes
+
+  document InternshipDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
 }
 
 model Notification {

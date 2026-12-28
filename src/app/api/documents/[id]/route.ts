@@ -5,7 +5,6 @@ import {
   isAdminRole,
   requireApiUser,
 } from "@/lib/permissions";
-import { readPrivateFile } from "@/lib/storage";
 
 export async function GET(
   _req: Request,
@@ -52,17 +51,18 @@ export async function GET(
       );
     }
 
-    let fileBuffer: Buffer;
-    try {
-      fileBuffer = await readPrivateFile(doc.storageKey);
-    } catch {
+    const content = await prisma.internshipDocumentContent.findUnique({
+      where: { documentId: doc.id },
+      select: { data: true },
+    });
+    if (!content) {
       return NextResponse.json(
-        { error: "Uploaded file is no longer available on this server." },
+        { error: "This file is no longer available. Please upload it again." },
         { status: 404 }
       );
     }
 
-    return new NextResponse(new Uint8Array(fileBuffer), {
+    return new NextResponse(new Uint8Array(content.data), {
       status: 200,
       headers: {
         "Content-Type": doc.mimeType,

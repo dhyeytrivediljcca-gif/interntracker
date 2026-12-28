@@ -252,13 +252,12 @@ export async function upsertStudentWeeklyReport(params: {
         },
       });
       if (attached.count > 0) {
-        // Unlink the attachment this one replaces
-        await tx.internshipDocument.updateMany({
+        // Remove the attachment this one replaces
+        await tx.internshipDocument.deleteMany({
           where: {
             weeklyReportId: report.id,
             id: { not: input.attachmentDocumentId },
           },
-          data: { internshipId: null, weeklyReportId: null },
         });
       }
     }

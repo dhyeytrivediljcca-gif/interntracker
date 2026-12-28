@@ -249,6 +249,11 @@ export function InternshipWizard({
   const handleOfferUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > SITE_CONFIG.maxUploadBytes) {
+      toast.error(`File must be ${SITE_CONFIG.maxUploadLabel} or smaller.`);
+      e.target.value = "";
+      return;
+    }
     setUploading(true);
     try {
       const fd = new FormData();
@@ -1072,7 +1077,10 @@ export function InternshipWizard({
               ) : null}
 
               <div className="space-y-2">
-                <Label>Offer Letter Upload (Optional — PDF or Image, max 5MB)</Label>
+                <Label>
+                  Offer Letter Upload (Optional — PDF or Image, max{" "}
+                  {SITE_CONFIG.maxUploadLabel})
+                </Label>
                 <div className="flex flex-wrap items-center gap-3">
                   <label className="inline-flex h-11 sm:h-10 cursor-pointer items-center gap-2 rounded-lg border border-hairline bg-surface px-4 text-xs font-medium text-ink hover:bg-subtle transition-colors">
                     {uploading ? (

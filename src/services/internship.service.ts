@@ -391,14 +391,13 @@ export async function registerOrUpdateInternship(params: {
         data: { internshipId: internship.id },
       });
       if (attached.count > 0) {
-        // Unlink the letter this one replaces
-        await tx.internshipDocument.updateMany({
+        // Remove the letter this one replaces
+        await tx.internshipDocument.deleteMany({
           where: {
             internshipId: internship.id,
             documentType: "OFFER_LETTER",
             id: { not: input.offerLetterDocumentId },
           },
-          data: { internshipId: null },
         });
       }
     }

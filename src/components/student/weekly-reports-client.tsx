@@ -31,6 +31,7 @@ import {
 import { EmptyState } from "@/components/ui/empty-state";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { SITE_CONFIG } from "@/config/site";
 import { cn } from "@/lib/utils/cn";
 import { formatDate } from "@/lib/utils/format";
 
@@ -234,6 +235,11 @@ export function WeeklyReportsClient({
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > SITE_CONFIG.maxUploadBytes) {
+      toast.error(`File must be ${SITE_CONFIG.maxUploadLabel} or smaller.`);
+      e.target.value = "";
+      return;
+    }
     setUploading(true);
     try {
       const fd = new FormData();
@@ -504,7 +510,7 @@ export function WeeklyReportsClient({
                       Attached: {attachmentDoc.originalName}
                     </a>
                   ) : (
-                    "PDF, PNG, JPEG, or WebP up to 5 MB"
+                    `PDF, PNG, JPEG, or WebP up to ${SITE_CONFIG.maxUploadLabel}`
                   )}
                 </p>
               </div>

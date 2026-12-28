@@ -5,7 +5,9 @@ export const SITE_CONFIG = {
   defaultAcademicYear: "2026-2027",
   maxTeamSize: 6,
   maxAdditionalMembers: 5,
-  maxUploadBytes: 5 * 1024 * 1024, // 5 MB
+  // Vercel rejects request bodies above 4.5 MB
+  maxUploadBytes: 4 * 1024 * 1024,
+  maxUploadLabel: "4 MB",
   allowedUploadMimeTypes: [
     "application/pdf",
     "image/png",

@@ -21,6 +21,9 @@ interface CompanyDirectoryItem {
   address: string;
   phone: string;
   email: string;
+  contactPerson: string | null;
+  contactPersonPhone: string | null;
+  contactPersonEmail: string | null;
   isVerified: boolean;
   internshipCount: number;
   totalStudents: number;
@@ -115,6 +118,7 @@ export function CompaniesClient({
                 <tr>
                   <th className="px-2.5 py-2 whitespace-nowrap">Company</th>
                   <th className="px-2.5 py-2 whitespace-nowrap">Contact</th>
+                  <th className="px-2.5 py-2 whitespace-nowrap">Contact Person</th>
                   <th className="px-2.5 py-2 whitespace-nowrap">Internships</th>
                   <th className="px-2.5 py-2 whitespace-nowrap">Students</th>
                   <th className="px-2.5 py-2 whitespace-nowrap">Active / Done</th>
@@ -136,6 +140,14 @@ export function CompaniesClient({
                     <td className="px-2.5 py-2 text-[11px] text-muted">
                       <p className="max-w-[160px] truncate" title={c.email}>{c.email}</p>
                       <p className="whitespace-nowrap tabular-nums">{c.phone}</p>
+                    </td>
+                    <td className="px-2.5 py-2 text-[11px] text-muted">
+                      <p className="max-w-[150px] truncate font-medium text-ink" title={c.contactPerson ?? undefined}>
+                        {c.contactPerson || "—"}
+                      </p>
+                      {c.contactPersonPhone ? (
+                        <p className="whitespace-nowrap tabular-nums">{c.contactPersonPhone}</p>
+                      ) : null}
                     </td>
                     <td className="px-2.5 py-2 font-medium tabular-nums text-ink">
                       {c.internshipCount}
@@ -181,6 +193,12 @@ export function CompaniesClient({
                       <p className="text-xs text-muted truncate">
                         {c.email}
                       </p>
+                      {c.contactPerson ? (
+                        <p className="text-xs text-muted truncate">
+                          Contact: {c.contactPerson}
+                          {c.contactPersonPhone ? ` · ${c.contactPersonPhone}` : ""}
+                        </p>
+                      ) : null}
                     </div>
                     <Badge dot tone={c.isVerified ? "success" : "neutral"}>
                       {c.isVerified ? "Verified" : "Unverified"}

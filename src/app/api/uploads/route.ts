@@ -1,9 +1,11 @@
+import crypto from "crypto";
 import { NextResponse } from "next/server";
 import type { DocumentType } from "@prisma/client";
 import { SITE_CONFIG } from "@/config/site";
 import { prisma } from "@/lib/db/prisma";
 import { handleApiError, requireApiUser } from "@/lib/permissions";
-import { savePrivateFile, verifyFileSignature } from "@/lib/storage";
+import { sanitizeFilename } from "@/lib/security/sanitize";
+import { verifyFileSignature } from "@/lib/storage";
 
 const ALLOWED_DOC_TYPES: DocumentType[] = [
   "OFFER_LETTER",
@@ -32,7 +34,7 @@ export async function POST(req: Request) {
 
     if (file.size <= 0 || file.size > SITE_CONFIG.maxUploadBytes) {
       return NextResponse.json(
-        { error: "File size must be between 1 byte and 5 MB." },
+        { error: `File size must be between 1 byte and ${SITE_CONFIG.maxUploadLabel}.` },
         { status: 400 }
       );
     }
@@ -67,21 +69,18 @@ export async function POST(req: Request) {
     };
 
     const documentType = rawType as DocumentType;
-    const stored = await savePrivateFile({
-      buffer,
-      originalName: file.name,
-      mimeType: file.type,
-      folder: folderMap[documentType],
-    });
+    const originalName = sanitizeFilename(file.name);
 
+    // The nested create writes metadata and file bytes in one transaction
     const doc = await prisma.internshipDocument.create({
       data: {
         uploadedById: user.id,
         documentType,
-        originalName: stored.originalName,
-        storageKey: stored.storageKey,
-        mimeType: stored.mimeType,
-        sizeBytes: stored.sizeBytes,
+        originalName,
+        storageKey: `${folderMap[documentType]}/${crypto.randomUUID()}-${originalName}`,
+        mimeType: file.type,
+        sizeBytes: buffer.byteLength,
+        content: { create: { data: buffer } },
       },
       select: {
         id: true,

@@ -160,6 +160,24 @@ export default async function AdminCompanyDetailPage({
 
       <Card>
         <CardHeader>
+          <CardTitle>Company Contact Person</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-3 sm:grid-cols-3 text-sm">
+          {[
+            ["Name", company.contactPerson],
+            ["Phone", company.contactPersonPhone],
+            ["Email", company.contactPersonEmail],
+          ].map(([label, value]) => (
+            <div key={label} className="min-w-0">
+              <p className="text-xs text-muted">{label}</p>
+              <p className="font-medium text-ink break-words">{value || "—"}</p>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
           <CardTitle>Associated Students &amp; Internships</CardTitle>
         </CardHeader>
         <CardContent className="p-0">

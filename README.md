@@ -31,7 +31,7 @@ InternTrack is a full-stack Progressive Web Application (PWA) built for college 
   - Duplicate `(internshipId, studentId, weekNumber)` rows are prevented at the database level.
   - Approved reports are automatically locked (`isLocked = true`) and cannot be edited by students unless explicitly reopened by an administrator.
 - **Private Document Storage**:
-  - Offer letters and weekly report attachments are validated by MIME type, file size (max 5 MB), and binary magic-byte signatures, then stored privately outside `public/` (default `.uploads/`) and served exclusively through authorized `/api/documents/[id]` checks.
+  - Offer letters and weekly report attachments are validated by MIME type, file size (max 4 MB, because Vercel rejects larger requests), and binary magic-byte signatures, then stored in PostgreSQL (`InternshipDocumentContent`) and served exclusively through authorized `/api/documents/[id]` checks.
 
 ---
 
@@ -45,7 +45,6 @@ Copy `.env.example` to `.env` and configure values for your environment:
 | `AUTH_SECRET` | **Yes** | Random 32+ byte secret (`npx auth secret` or `openssl rand -base64 32`) |
 | `NEXT_PUBLIC_APP_URL` | No | Optional canonical URL (auto-detected on Vercel via `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`) |
 | `AUTH_URL` | No | Optional Auth.js base URL override (`trustHost: true` handles Vercel domains automatically) |
-| `LOCAL_UPLOAD_DIR` | No | Optional upload path override (defaults to `.uploads` locally and `/tmp/.uploads` on Vercel) |
 | `EMAIL_PROVIDER` | No | `console` (default), `resend`, or `smtp` |
 | `EMAIL_FROM` | No | Sender address for transactional emails |
 | `RESEND_API_KEY` | If `resend` | Resend API key |
@@ -116,7 +115,6 @@ Copy `.env.example` to `.env` and configure values for your environment:
    - Generate a unique `AUTH_SECRET`.
    - Set `AUTH_URL` and `NEXT_PUBLIC_APP_URL` to your HTTPS domain (required for Auth.js cookies and PWA Service Worker installation).
    - Configure `EMAIL_PROVIDER` (`resend` or `smtp`) for password resets, email verification, and notification emails.
-   - For multi-instance or serverless deployments (e.g., Vercel), configure `STORAGE_PROVIDER="s3"` with `@aws-sdk/client-s3` or mount persistent volume storage for `LOCAL_UPLOAD_DIR`.
 3. **Run Migrations**:
    ```bash
    npx prisma migrate deploy

@@ -43,7 +43,7 @@ function ResetPasswordForm() {
       return;
     }
 
-    router.push("/login");
+    router.push("/login?reset=1");
   };
 
   if (!token) {

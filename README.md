@@ -50,7 +50,7 @@ Copy `.env.example` to `.env` and configure values for your environment:
 | `EMAIL_FROM` | No | Sender address for transactional emails |
 | `RESEND_API_KEY` | If `resend` | Resend API key |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE` | If `smtp` | SMTP relay credentials |
-| `SEED_DEFAULT_PASSWORD` | No | Optional local dev password used by `prisma/seed.ts` only |
+| `ADMIN_SEED_PASSWORD` | No | Password for the Super Admin created by `prisma/seed.ts` |
 
 ---
 
@@ -74,16 +74,13 @@ Copy `.env.example` to `.env` and configure values for your environment:
    ```
    *(For local iterative schema changes, use `npx prisma migrate dev`.)*
 
-4. **Seed initial demo data**:
+4. **Seed an empty database**:
    ```bash
    npm run db:seed
    ```
-   If `SEED_DEFAULT_PASSWORD` is set in `.env`, all seeded demo accounts use that password; otherwise, the seed script generates a random password and prints the demo emails and password to your terminal once.
+   > **Warning:** the seed script **deletes every existing record** (users, internships, reports, settings) before it runs. Never run it against a database that holds real data.
 
-   Seeded accounts:
-   - **Super Admin**: `superadmin@interntracker.edu`
-   - **Faculty Coordinator (Admin)**: `coordinator@interntracker.edu`
-   - **Students**: `aarav.sharma@student.edu`, `priya.patel@student.edu`, `rohan.verma@student.edu`, `ananya.iyer@student.edu`, `kabir.deshmukh@student.edu`, `sneha.nair@student.edu`
+   It creates the default academic year with Semesters 6-8, the system settings, and one Super Admin, `admin@intern.com`. Set `ADMIN_SEED_PASSWORD` in `.env` to choose the password; otherwise a publicly known default is used and must be changed immediately.
 
 5. **Run the development server**:
    ```bash
@@ -105,7 +102,7 @@ Copy `.env.example` to `.env` and configure values for your environment:
 1. Open your Supabase project dashboard (**Connect** → **ORMs** → **Prisma** or **Project Settings → Database**).
 2. Copy the **Transaction Pooler** connection string (`port 6543`, `?pgbouncer=true`) into `DATABASE_URL` and the **Session Pooler** connection string (`port 5432`) into `DIRECT_URL` inside `.env` (using your database password; URL-encode any special characters).
    > **Tip:** Using the **Session Pooler (`pooler.supabase.com:5432`)** for `DIRECT_URL` works over both IPv4 and IPv6 networks.
-3. Apply the Prisma schema, database triggers, and seed data to Supabase:
+3. Apply the Prisma schema and database triggers to Supabase, then seed it (new, empty databases only; seeding deletes existing data):
    ```bash
    npx prisma generate
    npx prisma migrate deploy

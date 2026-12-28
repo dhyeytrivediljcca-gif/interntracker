@@ -84,6 +84,7 @@ export async function getStudentWeeklyReportingContext(studentProfileId: string)
         },
       },
       documents: {
+        orderBy: { createdAt: "desc" },
         select: {
           id: true,
           originalName: true,
@@ -240,7 +241,7 @@ export async function upsertStudentWeeklyReport(params: {
         });
 
     if (input.attachmentDocumentId) {
-      await tx.internshipDocument.updateMany({
+      const attached = await tx.internshipDocument.updateMany({
         where: {
           id: input.attachmentDocumentId,
           uploadedById: actorUserId,
@@ -250,6 +251,16 @@ export async function upsertStudentWeeklyReport(params: {
           weeklyReportId: report.id,
         },
       });
+      if (attached.count > 0) {
+        // Unlink the attachment this one replaces
+        await tx.internshipDocument.updateMany({
+          where: {
+            weeklyReportId: report.id,
+            id: { not: input.attachmentDocumentId },
+          },
+          data: { internshipId: null, weeklyReportId: null },
+        });
+      }
     }
 
     return report;

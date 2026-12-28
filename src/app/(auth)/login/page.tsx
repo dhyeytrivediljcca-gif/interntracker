@@ -17,6 +17,8 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const registered = searchParams.get("registered");
   const verified = searchParams.get("verified");
+  const reset = searchParams.get("reset");
+  const inactive = searchParams.get("inactive");
   const callbackUrl = searchParams.get("callbackUrl");
 
   const [serverError, setServerError] = useState<string | null>(null);
@@ -77,6 +79,24 @@ function LoginForm() {
         <div className="flex items-start gap-2.5 rounded-[12px] border-2 border-[#1E293B] bg-[#34D399]/25 p-3 text-xs font-medium text-[#1E293B]">
           <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#059669]" strokeWidth={2.5} />
           <span>Email verified successfully.</span>
+        </div>
+      ) : null}
+
+      {reset ? (
+        <div className="flex items-start gap-2.5 rounded-[12px] border-2 border-[#1E293B] bg-[#34D399]/25 p-3 text-xs font-medium text-[#1E293B]">
+          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#059669]" strokeWidth={2.5} />
+          <span>Password updated. Please sign in with your new password.</span>
+        </div>
+      ) : null}
+
+      {!serverError && (inactive || verified === "expired" || verified === "invalid") ? (
+        <div className="flex items-start gap-2.5 rounded-[12px] border-2 border-[#1E293B] bg-[#FFE4E6] p-3 text-xs font-semibold text-[#E11D48]">
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" strokeWidth={2.5} />
+          <span>
+            {inactive
+              ? "Your account is no longer active. Please contact your internship cell."
+              : "This verification link is invalid or has expired."}
+          </span>
         </div>
       ) : null}
 

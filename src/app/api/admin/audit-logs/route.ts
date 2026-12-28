@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db/prisma";
 import { handleApiError, requireApiUser } from "@/lib/permissions";
+import { parsePositiveInt } from "@/lib/utils/query";
 
 export async function GET(req: Request) {
   try {
     await requireApiUser(["ADMIN", "SUPER_ADMIN"]);
     const { searchParams } = new URL(req.url);
-    const page = Math.max(1, Number(searchParams.get("page") ?? "1"));
+    const page = parsePositiveInt(searchParams.get("page"), 1);
     const pageSize = 25;
     const action = searchParams.get("action") || undefined;
 

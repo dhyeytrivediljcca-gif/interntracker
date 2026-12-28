@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
-import type { UserRole } from "@prisma/client";
+import { Prisma, type UserRole } from "@prisma/client";
 import { auth } from "@/lib/auth/auth";
 import { prisma } from "@/lib/db/prisma";
 
@@ -16,6 +16,9 @@ export class HttpError extends Error {
 export function isAdminRole(role?: UserRole | string | null): boolean {
   return role === "ADMIN" || role === "SUPER_ADMIN";
 }
+
+/** Clears the stale session cookie before showing the login page (see route). */
+const SESSION_ENDED_PATH = "/api/auth/session-ended";
 
 const getCachedAuth = cache(async () => auth());
 
@@ -33,7 +36,7 @@ export const requirePageSession = cache(async () => {
     select: { id: true, name: true, email: true, role: true, isActive: true },
   });
   if (!dbUser || !dbUser.isActive) {
-    redirect("/login");
+    redirect(SESSION_ENDED_PATH);
   }
   return dbUser;
 });
@@ -67,7 +70,7 @@ export const requireStudentPage = cache(async () => {
   });
 
   if (!dbUser || !dbUser.isActive) {
-    redirect("/login");
+    redirect(SESSION_ENDED_PATH);
   }
   if (dbUser.role !== "STUDENT") {
     redirect("/admin/dashboard");
@@ -129,7 +132,7 @@ export const requireAdminPage = cache(async () => {
   });
 
   if (!dbUser || !dbUser.isActive) {
-    redirect("/login");
+    redirect(SESSION_ENDED_PATH);
   }
   if (!isAdminRole(dbUser.role)) {
     redirect("/student/dashboard");
@@ -199,6 +202,13 @@ export async function requireApiUser(allowedRoles?: UserRole[]) {
   return user;
 }
 
+const UNIQUE_FIELD_MESSAGES: Record<string, string> = {
+  email: "This email address is already in use.",
+  employeeCode: "This employee code is already assigned to another account.",
+  enrollmentNo: "This enrollment number is already registered.",
+  number: "This semester number already exists for the selected academic year.",
+};
+
 export function handleApiError(error: unknown) {
   if (error instanceof HttpError) {
     return NextResponse.json(
@@ -206,9 +216,42 @@ export function handleApiError(error: unknown) {
       { status: error.status }
     );
   }
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    if (error.code === "P2002") {
+      const target = error.meta?.target;
+      const fields = Array.isArray(target) ? target.map(String) : [];
+      const known = fields.find((field) => field in UNIQUE_FIELD_MESSAGES);
+      return NextResponse.json(
+        {
+          error: known
+            ? UNIQUE_FIELD_MESSAGES[known]
+            : "A record with these details already exists.",
+        },
+        { status: 409 }
+      );
+    }
+    if (error.code === "P2025") {
+      return NextResponse.json({ error: "Record not found." }, { status: 404 });
+    }
+  }
   console.error("[API Error]", error);
   return NextResponse.json(
     { error: "An unexpected server error occurred" },
     { status: 500 }
   );
+}
+
+/**
+ * For routes whose services throw plain `Error`s with user-facing messages.
+ * Database errors still go through handleApiError so internals are not exposed.
+ */
+export function handleServiceError(error: unknown) {
+  if (
+    error instanceof Error &&
+    !(error instanceof HttpError) &&
+    !error.name.startsWith("PrismaClient")
+  ) {
+    return NextResponse.json({ error: error.message }, { status: 400 });
+  }
+  return handleApiError(error);
 }

@@ -26,6 +26,19 @@ export async function POST(req: Request) {
       );
     }
 
+    const selfRegistration = await prisma.systemSetting.findUnique({
+      where: { key: "allowStudentSelfRegistration" },
+    });
+    if (selfRegistration?.value === "false") {
+      return NextResponse.json(
+        {
+          error:
+            "Student self-registration is currently closed. Please contact your internship cell.",
+        },
+        { status: 403 }
+      );
+    }
+
     const body = await req.json().catch(() => null);
     const parsed = registerSchema.safeParse(body);
     if (!parsed.success) {

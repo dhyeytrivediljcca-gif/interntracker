@@ -16,48 +16,57 @@ const ACTIVE_INTERNSHIP_STATUSES = [
   "REVISION_REQUIRED",
 ] as const;
 
-export const getStudentCurrentInternship = cache(
-  async (studentProfileId: string) => {
-  const internship = await prisma.internship.findFirst({
-    where: {
-      status: { not: "REJECTED" },
-      OR: [
-        { studentId: studentProfileId },
-        {
-          members: {
-            some: {
-              studentId: studentProfileId,
-              invitationStatus: "CONFIRMED",
-            },
-          },
-        },
-      ],
-    },
-    orderBy: { createdAt: "desc" },
+const STUDENT_INTERNSHIP_INCLUDE = {
+  company: true,
+  academicYear: true,
+  semester: true,
+  leader: {
+    include: { user: { select: { id: true, name: true, email: true } } },
+  },
+  members: {
+    orderBy: [{ isLeader: "desc" }, { createdAt: "asc" }],
     include: {
-      company: true,
-      academicYear: true,
-      semester: true,
-      leader: {
+      student: {
         include: { user: { select: { id: true, name: true, email: true } } },
       },
-      members: {
-        orderBy: [{ isLeader: "desc" }, { createdAt: "asc" }],
-        include: {
-          student: {
-            include: { user: { select: { id: true, name: true, email: true } } },
-          },
-        },
-      },
-      documents: true,
-      reviewedBy: {
-        include: { user: { select: { name: true, email: true } } },
-      },
     },
-  });
+  },
+  documents: { orderBy: { createdAt: "desc" } },
+  reviewedBy: {
+    include: { user: { select: { name: true, email: true } } },
+  },
+} satisfies Prisma.InternshipInclude;
 
-  return internship;
-});
+export const getStudentCurrentInternship = cache(
+  async (studentProfileId: string) =>
+    prisma.internship.findFirst({
+      where: {
+        status: { not: "REJECTED" },
+        OR: [
+          { studentId: studentProfileId },
+          {
+            members: {
+              some: {
+                studentId: studentProfileId,
+                invitationStatus: "CONFIRMED",
+              },
+            },
+          },
+        ],
+      },
+      orderBy: { createdAt: "desc" },
+      include: STUDENT_INTERNSHIP_INCLUDE,
+    })
+);
+
+/** Latest rejected application led by this student, so they can read why and resubmit. */
+export function getLatestRejectedInternship(studentProfileId: string) {
+  return prisma.internship.findFirst({
+    where: { studentId: studentProfileId, status: "REJECTED" },
+    orderBy: { createdAt: "desc" },
+    include: STUDENT_INTERNSHIP_INCLUDE,
+  });
+}
 
 export async function registerOrUpdateInternship(params: {
   actorUserId: string;
@@ -318,8 +327,20 @@ export async function registerOrUpdateInternship(params: {
           data: internshipData,
         });
 
-    // Replace members atomically
+    // Replace members atomically, remembering who had already accepted
+    const confirmedBefore = new Map<string, Date | null>();
     if (existingInternship) {
+      const previousMembers = await tx.internshipMember.findMany({
+        where: {
+          internshipId: internship.id,
+          isLeader: false,
+          invitationStatus: "CONFIRMED",
+        },
+        select: { email: true, enrollmentNo: true, respondedAt: true },
+      });
+      for (const m of previousMembers) {
+        confirmedBefore.set(`${m.email}|${m.enrollmentNo}`, m.respondedAt);
+      }
       await tx.internshipMember.deleteMany({
         where: { internshipId: internship.id },
       });
@@ -340,7 +361,11 @@ export async function registerOrUpdateInternship(params: {
       },
     });
 
+    const newlyInvited: typeof resolvedMembers = [];
     for (const m of resolvedMembers) {
+      const memberKey = `${m.email}|${m.enrollmentNo}`;
+      const alreadyConfirmed = confirmedBefore.has(memberKey);
+      if (!alreadyConfirmed) newlyInvited.push(m);
       await tx.internshipMember.create({
         data: {
           internshipId: internship.id,
@@ -351,22 +376,34 @@ export async function registerOrUpdateInternship(params: {
           semesterLabel: m.semesterLabel,
           assignedRole: m.assignedRole,
           isLeader: false,
-          invitationStatus: "PENDING",
+          invitationStatus: alreadyConfirmed ? "CONFIRMED" : "PENDING",
+          respondedAt: confirmedBefore.get(memberKey) ?? null,
         },
       });
     }
 
     if (input.offerLetterDocumentId) {
-      await tx.internshipDocument.updateMany({
+      const attached = await tx.internshipDocument.updateMany({
         where: {
           id: input.offerLetterDocumentId,
           uploadedById: actorUserId,
         },
         data: { internshipId: internship.id },
       });
+      if (attached.count > 0) {
+        // Unlink the letter this one replaces
+        await tx.internshipDocument.updateMany({
+          where: {
+            internshipId: internship.id,
+            documentType: "OFFER_LETTER",
+            id: { not: input.offerLetterDocumentId },
+          },
+          data: { internshipId: null },
+        });
+      }
     }
 
-    return { internship, resolvedMembers, nextStatus };
+    return { internship, resolvedMembers, newlyInvited, nextStatus };
   });
 
   // Post-transaction notifications & audit
@@ -384,7 +421,7 @@ export async function registerOrUpdateInternship(params: {
     },
   });
 
-  for (const m of result.resolvedMembers) {
+  for (const m of result.newlyInvited) {
     if (m.userId) {
       await createNotification({
         userId: m.userId,

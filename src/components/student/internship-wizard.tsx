@@ -101,6 +101,7 @@ export interface ExistingInternshipView {
 export function InternshipWizard({
   student,
   initialInternship,
+  isLeader,
 }: {
   student: {
     name: string;
@@ -110,12 +111,15 @@ export function InternshipWizard({
     academicYearName: string | null;
   };
   initialInternship: ExistingInternshipView | null;
+  isLeader: boolean;
 }) {
+  // Only the team leader can change the registration
   const canEditExisting =
     !initialInternship ||
-    ["DRAFT", "REVISION_REQUIRED", "REJECTED"].includes(
-      initialInternship.status
-    );
+    (isLeader &&
+      ["DRAFT", "REVISION_REQUIRED", "REJECTED"].includes(
+        initialInternship.status
+      ));
 
   const [editing, setEditing] = useState(!initialInternship);
   const [submittedConfirmation, setSubmittedConfirmation] = useState(false);

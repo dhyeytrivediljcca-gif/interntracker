@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import type { WeeklyReportStatus } from "@prisma/client";
+import { WeeklyReportStatus } from "@prisma/client";
 import { handleApiError, requireApiUser } from "@/lib/permissions";
+import { parseEnum, parsePositiveInt } from "@/lib/utils/query";
 import { queryAdminReports } from "@/services/admin-queries.service";
 
 export async function GET(req: Request) {
@@ -11,14 +12,10 @@ export async function GET(req: Request) {
     const data = await queryAdminReports({
       search: searchParams.get("search") ?? "",
       companyId: searchParams.get("companyId") || undefined,
-      weekNumber: searchParams.get("weekNumber")
-        ? Number(searchParams.get("weekNumber"))
-        : undefined,
-      status: (searchParams.get("status") || undefined) as
-        | WeeklyReportStatus
-        | undefined,
-      page: Number(searchParams.get("page") ?? "1"),
-      pageSize: Number(searchParams.get("pageSize") ?? "15"),
+      weekNumber: parsePositiveInt(searchParams.get("weekNumber"), 0) || undefined,
+      status: parseEnum(WeeklyReportStatus, searchParams.get("status")),
+      page: parsePositiveInt(searchParams.get("page"), 1),
+      pageSize: parsePositiveInt(searchParams.get("pageSize"), 15),
     });
 
     return NextResponse.json(data);

@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { handleApiError, HttpError, requireApiUser } from "@/lib/permissions";
+import {
+  handleApiError,
+  handleServiceError,
+  HttpError,
+  requireApiUser,
+} from "@/lib/permissions";
 import { internshipRegistrationSchema } from "@/lib/validations/internship";
 import {
   getStudentCurrentInternship,
@@ -48,9 +53,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ internship }, { status: 201 });
   } catch (error) {
-    if (error instanceof Error && !(error instanceof HttpError)) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
-    }
-    return handleApiError(error);
+    return handleServiceError(error);
   }
 }

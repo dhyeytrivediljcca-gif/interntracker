@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import type { InternshipStatus } from "@prisma/client";
+import { InternshipStatus } from "@prisma/client";
 import { handleApiError, requireApiUser } from "@/lib/permissions";
+import { parseEnum, parsePositiveInt } from "@/lib/utils/query";
 import { queryAdminInternships } from "@/services/admin-queries.service";
 
 export async function GET(req: Request) {
@@ -9,14 +10,12 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const data = await queryAdminInternships({
       search: searchParams.get("search") ?? "",
-      status: (searchParams.get("status") || undefined) as
-        | InternshipStatus
-        | undefined,
+      status: parseEnum(InternshipStatus, searchParams.get("status")),
       academicYearId: searchParams.get("academicYearId") || undefined,
       semesterId: searchParams.get("semesterId") || undefined,
       companyId: searchParams.get("companyId") || undefined,
-      page: Number(searchParams.get("page") ?? "1"),
-      pageSize: Number(searchParams.get("pageSize") ?? "15"),
+      page: parsePositiveInt(searchParams.get("page"), 1),
+      pageSize: parsePositiveInt(searchParams.get("pageSize"), 15),
     });
 
     return NextResponse.json(data);

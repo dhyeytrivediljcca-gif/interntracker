@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import type { InternshipStatus } from "@prisma/client";
+import { InternshipStatus } from "@prisma/client";
 import { handleApiError, requireApiUser } from "@/lib/permissions";
+import { parseEnum } from "@/lib/utils/query";
 import { getAdminAnalytics } from "@/services/analytics.service";
 
 export async function GET(req: Request) {
@@ -13,9 +14,7 @@ export async function GET(req: Request) {
       semesterId: searchParams.get("semesterId") || undefined,
       department: searchParams.get("department") || undefined,
       companyId: searchParams.get("companyId") || undefined,
-      status: (searchParams.get("status") || undefined) as
-        | InternshipStatus
-        | undefined,
+      status: parseEnum(InternshipStatus, searchParams.get("status")),
     });
 
     return NextResponse.json(data);

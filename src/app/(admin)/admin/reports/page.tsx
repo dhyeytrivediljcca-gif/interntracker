@@ -5,15 +5,31 @@ import { queryAdminReports } from "@/services/admin-queries.service";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminReportsPage() {
+export default async function AdminReportsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
   await requireAdminPage();
-  const [initialData, companies] = await Promise.all([
+  // Notification links point at one report: /admin/reports?reportId=...
+  const { reportId } = await searchParams;
+  const linkedId = typeof reportId === "string" ? reportId : undefined;
+
+  const [initialData, companies, linked] = await Promise.all([
     queryAdminReports({ page: 1, pageSize: 15 }),
     prisma.company.findMany({
       orderBy: { name: "asc" },
       select: { id: true, name: true },
     }),
+    linkedId ? queryAdminReports({ id: linkedId }) : null,
   ]);
 
-  return <AdminReportsClient initialData={initialData} companies={companies} />;
+  return (
+    <AdminReportsClient
+      key={linkedId ?? "all"}
+      initialData={initialData}
+      companies={companies}
+      initialReport={linked?.items[0] ?? null}
+    />
+  );
 }

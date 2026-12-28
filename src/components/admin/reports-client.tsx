@@ -69,12 +69,14 @@ interface AdminReportRow {
 export function AdminReportsClient({
   initialData,
   companies,
+  initialReport = null,
 }: {
   initialData: {
     items: AdminReportRow[];
     pagination: { page: number; pageSize: number; total: number; totalPages: number };
   };
   companies: Array<{ id: string; name: string }>;
+  initialReport?: AdminReportRow | null;
 }) {
   const [items, setItems] = useState<AdminReportRow[]>(initialData.items);
   const [loading, setLoading] = useState(false);
@@ -87,7 +89,9 @@ export function AdminReportsClient({
   const [weekNumber, setWeekNumber] = useState("");
   const [status, setStatus] = useState("");
 
-  const [selected, setSelected] = useState<AdminReportRow | null>(null);
+  const [selected, setSelected] = useState<AdminReportRow | null>(
+    initialReport
+  );
   const [comment, setComment] = useState("");
   const [busy, setBusy] = useState(false);
 

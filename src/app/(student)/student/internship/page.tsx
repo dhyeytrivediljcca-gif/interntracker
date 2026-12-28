@@ -3,13 +3,18 @@ import {
   type ExistingInternshipView,
 } from "@/components/student/internship-wizard";
 import { requireStudentPage } from "@/lib/permissions";
-import { getStudentCurrentInternship } from "@/services/internship.service";
+import {
+  getLatestRejectedInternship,
+  getStudentCurrentInternship,
+} from "@/services/internship.service";
 
 export const dynamic = "force-dynamic";
 
 export default async function StudentInternshipPage() {
   const { user, profile } = await requireStudentPage();
-  const internship = await getStudentCurrentInternship(profile.id);
+  const internship =
+    (await getStudentCurrentInternship(profile.id)) ??
+    (await getLatestRejectedInternship(profile.id));
 
   const serialized: ExistingInternshipView | null = internship
     ? {
@@ -79,6 +84,7 @@ export default async function StudentInternshipPage() {
         academicYearName: profile.academicYear?.name ?? null,
       }}
       initialInternship={serialized}
+      isLeader={!internship || internship.studentId === profile.id}
     />
   );
 }

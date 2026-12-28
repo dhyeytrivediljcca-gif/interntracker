@@ -229,6 +229,7 @@ export async function queryAdminInternships(filters: {
 }
 
 export async function queryAdminReports(filters: {
+  id?: string;
   page?: number;
   pageSize?: number;
   search?: string;
@@ -241,6 +242,7 @@ export async function queryAdminReports(filters: {
   const search = (filters.search ?? "").trim();
 
   const where: Prisma.WeeklyReportWhereInput = {};
+  if (filters.id) where.id = filters.id;
   if (filters.status) where.status = filters.status;
   if (filters.weekNumber && !Number.isNaN(filters.weekNumber)) {
     where.weekNumber = filters.weekNumber;

@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
-import type { InternshipStatus, Prisma } from "@prisma/client";
+import { InternshipStatus, type Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db/prisma";
 import { handleApiError, requireApiUser } from "@/lib/permissions";
 import { formatDate } from "@/lib/utils/format";
+import { parseEnum } from "@/lib/utils/query";
 import {
   generateCsvBuffer,
   generateExcelBuffer,
@@ -19,9 +20,7 @@ export async function GET(req: Request) {
     const academicYearId = searchParams.get("academicYearId") || undefined;
     const semesterId = searchParams.get("semesterId") || undefined;
     const companyId = searchParams.get("companyId") || undefined;
-    const status = (searchParams.get("status") || undefined) as
-      | InternshipStatus
-      | undefined;
+    const status = parseEnum(InternshipStatus, searchParams.get("status"));
     const search = (searchParams.get("search") ?? "").trim();
 
     const internshipWhere: Prisma.InternshipWhereInput = {};
@@ -174,10 +173,8 @@ export async function GET(req: Request) {
       ];
 
       const internships = await prisma.internship.findMany({
-        where: {
-          ...internshipWhere,
-          ...(typeOverrides[reportType] ?? {}),
-        },
+        // AND keeps the search/status filters when an override also uses OR
+        where: { AND: [internshipWhere, typeOverrides[reportType] ?? {}] },
         orderBy: [{ semester: { number: "asc" } }, { createdAt: "desc" }],
         include: {
           company: { select: { name: true } },

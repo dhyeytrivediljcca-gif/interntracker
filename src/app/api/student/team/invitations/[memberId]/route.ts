@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { handleApiError, HttpError, requireApiUser } from "@/lib/permissions";
+import { handleServiceError, HttpError, requireApiUser } from "@/lib/permissions";
 import { respondToTeamInvitation } from "@/services/internship.service";
 
 const decisionSchema = z.object({
@@ -32,9 +32,6 @@ export async function POST(
 
     return NextResponse.json({ member });
   } catch (error) {
-    if (error instanceof Error && !(error instanceof HttpError)) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
-    }
-    return handleApiError(error);
+    return handleServiceError(error);
   }
 }
